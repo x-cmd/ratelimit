@@ -4,11 +4,25 @@ data:
   - name:
       en: tencent
       cn: 腾讯云
+      de: 'Tencent'
+      es: 'tencent'
+      ja: 'tencent'
+      ko: 'tencent'
+      pl: 'tencent'
+      pt-br: 'tencent'
+      pt-pt: 'tencent'
     qa:
       - id: tencent-default-qps
         question:
           en: What's Tencent Cloud API 3.0's default rate limit?
           cn: 腾讯云 API 3.0 的默认速率限制是多少？
+          de: 'Wie hoch ist das Standard-Rate-Limit von Tencent Cloud API 3.0?'
+          es: '¿Cuál es el rate limit por defecto de Tencent Cloud API 3.0?'
+          ja: 'Tencent Cloud API 3.0 のデフォルトのレート制限はいくつですか？'
+          ko: 'Tencent Cloud API 3.0의 기본 rate limit은 얼마입니까?'
+          pl: 'Jaki jest domyślny rate limit Tencent Cloud API 3.0?'
+          pt-br: 'Qual é o rate limit padrão da Tencent Cloud API 3.0?'
+          pt-pt: 'Qual é o rate limit predefinido da Tencent Cloud API 3.0?'
         answer:
           cn: |
             默认 **20 次/秒/用户/API**。窗口 1 秒。
@@ -24,6 +38,13 @@ data:
             Specific products may publish higher limits (CVM
             50-100 QPS, COS higher, etc.) — use
             DescribeApiRateLimit to read actual quotas.
+          de: 'Standardmäßig 20 Requests pro Sekunde pro Benutzer und API. Das Fenster beträgt 1 Sekunde. Das ist strenger als der Standardwert von 100 QPS bei Aliyun – plane für Tencent-Cloud-Integrationen mit 20 QPS als Basis, nicht mit optimistischen Werten. Einzelne Produkte veröffentlichen teils höhere Limits (CVM 50-100 QPS, COS höher usw.) – lies die tatsächlichen Kontingente mit DescribeApiRateLimit aus.'
+          es: 'Por defecto, 20 peticiones por segundo por usuario y por API. La ventana es de 1 segundo. Es más estricto que los 100 QPS por defecto de Aliyun: toma 20 QPS como referencia para las integraciones con Tencent Cloud, no valores optimistas. Algunos productos pueden publicar límites más altos (CVM 50-100 QPS, COS más, etc.); usa DescribeApiRateLimit para consultar las cuotas reales.'
+          ja: 'デフォルトでは、ユーザーごと・API ごとに毎秒 20 リクエストです。ウィンドウは 1 秒です。これは Aliyun のデフォルトの 100 QPS より厳しい値です。Tencent Cloud との連携では、楽観的な値ではなく 20 QPS を基準にしてください。製品によってはより高い上限が公開されています（CVM は 50-100 QPS、COS はさらに高いなど）。実際のクォータは DescribeApiRateLimit で確認してください。'
+          ko: '기본값은 사용자별, API별로 초당 20건입니다. 윈도우는 1초입니다. Aliyun의 기본값 100 QPS보다 빡빡하므로, Tencent Cloud 연동에서는 낙관적인 값이 아니라 20 QPS를 기준선으로 가정하시기 바랍니다. 제품에 따라 더 높은 한도(CVM 50-100 QPS, COS는 그 이상 등)를 공개하기도 합니다. 실제 쿼터는 DescribeApiRateLimit으로 확인하시기 바랍니다.'
+          pl: 'Domyślnie 20 żądań na sekundę na użytkownika na API. Okno wynosi 1 sekundę. To mniej niż domyślne 100 QPS w Aliyun — przy integracjach z Tencent Cloud przyjmuj 20 QPS jako punkt odniesienia, a nie optymistyczne wartości. Konkretne produkty mogą publikować wyższe limity (CVM 50-100 QPS, COS więcej itd.) — rzeczywiste limity odczytasz przez DescribeApiRateLimit.'
+          pt-br: '20 requisições por segundo por usuário por API, por padrão. A janela é de 1 segundo. É mais restrito que o padrão de 100 QPS da Aliyun: considere 20 QPS como base para integrações com a Tencent Cloud, sem valores otimistas. Alguns produtos podem publicar limites mais altos (CVM 50-100 QPS, COS ainda mais etc.); use DescribeApiRateLimit para consultar as cotas reais.'
+          pt-pt: 'Por predefinição, 20 pedidos por segundo por utilizador e por API. A janela é de 1 segundo. É mais restritivo do que os 100 QPS predefinidos da Aliyun: assume 20 QPS como base para integrações com a Tencent Cloud, e não valores otimistas. Alguns produtos podem publicar limites superiores (CVM 50-100 QPS, COS mais alto, etc.); usa DescribeApiRateLimit para ler as quotas reais.'
         confidence: 9
         reference:
           - docs/5-tencent.en.md
@@ -33,6 +54,13 @@ data:
         question:
           en: What's the DescribeApiRateLimit API for?
           cn: DescribeApiRateLimit API 有什么用？
+          de: 'Wozu dient die API DescribeApiRateLimit?'
+          es: '¿Para qué sirve la API DescribeApiRateLimit?'
+          ja: 'DescribeApiRateLimit API は何に使うのですか？'
+          ko: 'DescribeApiRateLimit API는 어디에 사용합니까?'
+          pl: 'Do czego służy API DescribeApiRateLimit?'
+          pt-br: 'Para que serve a API DescribeApiRateLimit?'
+          pt-pt: 'Para que serve a API DescribeApiRateLimit?'
         answer:
           cn: |
             返回你账号对任意 API 的**实际速率配置**：最大请求数、策略（RegionLevel / GlobalLevel 等）、窗口秒数。
@@ -49,6 +77,13 @@ data:
             verify the actual limit rather than the 20 QPS
             default, and (b) periodically as a monitoring check
             on your account-level aggregate quota.
+          de: 'Sie liefert die tatsächliche Rate-Limit-Konfiguration deines Accounts für jede API: maximale Requests, Strategie (RegionLevel, GlobalLevel usw.) und Fenster in Sekunden. Nutze sie (a) vor dem Start einer Integration, um das tatsächliche Limit statt des Standardwerts von 20 QPS zu prüfen, und (b) regelmäßig als Monitoring-Check für dein aggregiertes Kontingent auf Account-Ebene.'
+          es: 'Devuelve la configuración real de rate limit de tu cuenta para cualquier API: número máximo de peticiones, estrategia (RegionLevel, GlobalLevel, etc.) y ventana en segundos. Úsala (a) antes de lanzar una integración, para verificar el límite real en lugar de los 20 QPS por defecto, y (b) periódicamente, como comprobación de monitorización de la cuota agregada de tu cuenta.'
+          ja: '任意の API について、アカウントの実際のレート制限設定を返します：最大リクエスト数、戦略（RegionLevel、GlobalLevel など）、秒単位のウィンドウです。(a) 連携をリリースする前に、デフォルトの 20 QPS ではなく実際の上限を確認する用途と、(b) アカウントレベルの合計クォータを定期的に監視する用途に使います。'
+          ko: '모든 API에 대해 계정의 실제 rate limit 설정, 즉 최대 요청 수, 전략(RegionLevel, GlobalLevel 등), 초 단위 윈도우를 반환합니다. (a) 연동을 출시하기 전에 기본값 20 QPS가 아닌 실제 한도를 확인하는 데, (b) 계정 수준의 합산 쿼터를 주기적으로 모니터링하는 데 사용하시기 바랍니다.'
+          pl: 'Zwraca rzeczywistą konfigurację rate limit Twojego konta dla dowolnego API: maksymalną liczbę żądań, strategię (RegionLevel, GlobalLevel itd.) i okno w sekundach. Używaj go (a) przed uruchomieniem integracji, aby sprawdzić faktyczny limit zamiast domyślnych 20 QPS, oraz (b) okresowo, w ramach monitoringu łącznego limitu na poziomie konta.'
+          pt-br: 'Ela retorna a configuração real de rate limit da sua conta para qualquer API: máximo de requisições, estratégia (RegionLevel, GlobalLevel etc.) e janela em segundos. Use-a (a) antes de lançar uma integração, para verificar o limite real em vez do padrão de 20 QPS, e (b) periodicamente, como verificação de monitoramento da cota agregada no nível da conta.'
+          pt-pt: 'Devolve a configuração real de rate limit da tua conta para qualquer API: máximo de pedidos, estratégia (RegionLevel, GlobalLevel, etc.) e janela em segundos. Usa-a (a) antes de lançar a integração, para confirmar o limite real em vez dos 20 QPS predefinidos, e (b) periodicamente, como verificação de monitorização da tua quota agregada ao nível da conta.'
         confidence: 9
         reference:
           - docs/5-tencent.en.md
@@ -58,6 +93,13 @@ data:
         question:
           en: What do Tencent Cloud's X-RateLimit-* headers mean?
           cn: 腾讯云的 X-RateLimit-* 响应头是什么含义？
+          de: 'Was bedeuten die X-RateLimit-*-Header von Tencent Cloud?'
+          es: '¿Qué significan las cabeceras X-RateLimit-* de Tencent Cloud?'
+          ja: 'Tencent Cloud の X-RateLimit-* ヘッダーは何を意味しますか？'
+          ko: 'Tencent Cloud의 X-RateLimit-* 헤더는 무엇을 의미합니까?'
+          pl: 'Co oznaczają nagłówki X-RateLimit-* w Tencent Cloud?'
+          pt-br: 'O que significam os headers X-RateLimit-* da Tencent Cloud?'
+          pt-pt: 'O que significam os cabeçalhos X-RateLimit-* da Tencent Cloud?'
         answer:
           cn: |
             - **`X-RateLimit-Limit`** —— 当前窗口上限
@@ -73,6 +115,13 @@ data:
             seconds on 429 only (integer seconds). This matches
             the IETF RateLimit-* draft (RFC 9745) almost exactly,
             just with the historical X- prefix.
+          de: 'X-RateLimit-Limit = Obergrenze des aktuellen Fensters. X-RateLimit-Remaining = verbleibende Aufrufe im Fenster. X-RateLimit-Window = Fensterlänge in Sekunden. Retry-After = Backoff in Sekunden, nur bei 429 (ganzzahlige Sekunden). Das entspricht fast exakt dem IETF-Entwurf RateLimit-* (RFC 9745), nur mit dem historischen Präfix X-.'
+          es: 'X-RateLimit-Limit = límite máximo de la ventana actual. X-RateLimit-Remaining = llamadas restantes en la ventana. X-RateLimit-Window = duración de la ventana en segundos. Retry-After = segundos de backoff, solo en los 429 (segundos enteros). Coincide casi exactamente con el borrador RateLimit-* del IETF (RFC 9745), solo que con el prefijo histórico X-.'
+          ja: 'X-RateLimit-Limit = 現在のウィンドウの上限。X-RateLimit-Remaining = ウィンドウ内の残り呼び出し回数。X-RateLimit-Window = 秒単位のウィンドウ長。Retry-After = 429 の場合のみのバックオフ秒数（整数秒）。過去からの経緯による X- プレフィックスが付いている以外は、IETF の RateLimit-* ドラフト（RFC 9745）とほぼ完全に一致します。'
+          ko: 'X-RateLimit-Limit = 현재 윈도우의 상한. X-RateLimit-Remaining = 윈도우 내 남은 호출 수. X-RateLimit-Window = 초 단위 윈도우 길이. Retry-After = 429일 때만 제공되는 backoff 시간(정수 초). 과거부터 쓰인 X- 접두사가 붙는다는 점만 빼면 IETF RateLimit-* 초안(RFC 9745)과 거의 정확히 일치합니다.'
+          pl: 'X-RateLimit-Limit = limit w bieżącym oknie. X-RateLimit-Remaining = liczba pozostałych wywołań w oknie. X-RateLimit-Window = długość okna w sekundach. Retry-After = czas backoffu w sekundach, tylko przy 429 (liczba całkowita). Jest to niemal dokładnie zgodne z draftem IETF RateLimit-* (RFC 9745), tyle że z historycznym prefiksem X-.'
+          pt-br: 'X-RateLimit-Limit = teto da janela atual. X-RateLimit-Remaining = chamadas restantes na janela. X-RateLimit-Window = duração da janela em segundos. Retry-After = segundos de backoff, apenas em 429 (segundos inteiros). Isso corresponde quase exatamente ao draft RateLimit-* da IETF (RFC 9745), só que com o prefixo histórico X-.'
+          pt-pt: 'X-RateLimit-Limit = máximo da janela atual. X-RateLimit-Remaining = chamadas restantes na janela. X-RateLimit-Window = duração da janela em segundos. Retry-After = segundos de backoff, apenas em 429 (segundos inteiros). Isto corresponde quase exatamente ao draft RateLimit-* da IETF (RFC 9745), só que com o prefixo histórico X-.'
         confidence: 9
         reference:
           - docs/5-tencent.en.md
@@ -82,6 +131,13 @@ data:
         question:
           en: For a WeChat Mini Program backend, Tencent Cloud or Aliyun?
           cn: 微信小程序后端，选腾讯云还是阿里云？
+          de: 'Tencent Cloud oder Aliyun für das Backend eines WeChat Mini Program?'
+          es: 'Para el backend de un WeChat Mini Program, ¿Tencent Cloud o Aliyun?'
+          ja: 'WeChat ミニプログラムのバックエンドには、Tencent Cloud と Aliyun のどちらがよいですか？'
+          ko: 'WeChat 미니 프로그램 백엔드에는 Tencent Cloud와 Aliyun 중 어느 것이 좋습니까?'
+          pl: 'Tencent Cloud czy Aliyun na backend WeChat Mini Program?'
+          pt-br: 'Para o backend de um WeChat Mini Program, Tencent Cloud ou Aliyun?'
+          pt-pt: 'Para o backend de um WeChat Mini Program, Tencent Cloud ou Aliyun?'
         answer:
           cn: |
             **腾讯云有微信生态优势**。腾讯的 CloudBase (TCB)、Serverless Cloud Function (SCF)、API Gateway、COS 都有原生的微信小程序集成——官方的 `wx-server-sdk` 和小程序云函数模板都直接对接这些。如果你的小程序后端跟微信 API（登录、支付、订阅消息、客服 webhook）紧耦合，腾讯云的工具链深度和低摩擦有意义。
@@ -114,6 +170,48 @@ data:
             otherwise pile up against Tencent's per-user API
             limit; on Aliyun you typically size ECS or FC
             instances to the workload up-front.
+          de: |
+            **Tencent Cloud hat den Vorteil im WeChat-Ökosystem.** Tencents CloudBase (TCB), Serverless Cloud Function (SCF), API Gateway und COS bieten alle eine erstklassige Integration mit WeChat Mini Programs – das offizielle `wx-server-sdk` und die Cloud-Function-Vorlagen für Mini Programs zielen auf diese Dienste ab. Wenn dein Mini-Program-Backend eng an WeChat-APIs gekoppelt ist (Login, Zahlungen, Abo-Nachrichten, Kundenservice-Webhooks), fallen die Tooling-Tiefe und die geringere Reibung bei Tencent ins Gewicht.
+
+            **Aliyun hält beim allgemeinen Funktionsumfang chinesischer Clouds mit**, hat aber keine vergleichbaren WeChat-spezifischen Dienste. Wähle Aliyun, wenn du einen Stack über mehrere Regionen und Produkte standardisierst (ECS + RDS + OSS + CDN + WAF, alles in einer Konsole / auf einer Rechnung) und das Mini Program nur eine von mehreren Workloads ist.
+
+            **Auswirkung auf die Rate Limits:** Tencents Standardwert von 20 QPS ist strenger als die 100 QPS von Aliyun. Das Serverless-Modell von SCF / CloudBase fängt Burst-Traffic ab, der sich sonst am API-Limit pro Benutzer von Tencent stauen würde; bei Aliyun dimensionierst du ECS- oder FC-Instanzen üblicherweise vorab auf die Workload.
+          es: |
+            **Tencent Cloud tiene ventaja en el ecosistema WeChat.** CloudBase (TCB), Serverless Cloud Function (SCF), API Gateway y COS de Tencent cuentan con integración de primera clase con los WeChat Mini Programs: el `wx-server-sdk` oficial y las plantillas de funciones en la nube para Mini Programs apuntan a estos servicios. Si el backend de tu Mini Program está muy acoplado a las API de WeChat (inicio de sesión, pagos, mensajes de suscripción, webhooks de atención al cliente), la profundidad de las herramientas de Tencent y su menor fricción son relevantes.
+
+            **Aliyun iguala el conjunto general de funciones de las nubes chinas**, pero no ofrece servicios específicos para WeChat del mismo modo. Elige Aliyun si estás estandarizando un stack multirregión y multiproducto (ECS + RDS + OSS + CDN + WAF, todo en una sola consola / una sola factura) y el Mini Program es una de varias cargas de trabajo.
+
+            **Implicación en los rate limits:** el límite por defecto de Tencent, 20 QPS, es más estricto que los 100 QPS de Aliyun. El modelo serverless de SCF / CloudBase absorbe las ráfagas de tráfico que, de otro modo, se acumularían contra el límite de API por usuario de Tencent; en Aliyun lo normal es dimensionar de antemano las instancias ECS o FC según la carga.
+          ja: |
+            **Tencent Cloud は WeChat エコシステムで優位です。** Tencent の CloudBase（TCB）、Serverless Cloud Function（SCF）、API Gateway、COS はいずれも WeChat ミニプログラムとのファーストクラスの連携を備えており、公式の `wx-server-sdk` やミニプログラムのクラウド関数テンプレートもこれらのサービスを対象としています。ミニプログラムのバックエンドが WeChat API（ログイン、決済、サブスクライブメッセージ、カスタマーサービスの webhook）と密結合している場合、Tencent のツールの充実度と導入の手間の少なさは大きな利点です。
+
+            **Aliyun は中国系クラウドとして幅広い機能を同等に備えています**が、WeChat 専用のサービスは同じようには揃っていません。マルチリージョン・複数プロダクトのスタック（ECS + RDS + OSS + CDN + WAF を 1 つのコンソール／1 つの請求にまとめる）に標準化していて、ミニプログラムが複数のワークロードの 1 つである場合は、Aliyun を選んでください。
+
+            **レート制限への影響：** Tencent のデフォルトの 20 QPS は Aliyun の 100 QPS より厳しい値です。SCF / CloudBase のサーバーレスモデルは、そのままでは Tencent のユーザー単位の API 上限に積み上がってしまうバーストトラフィックを吸収します。Aliyun では通常、ワークロードに合わせて ECS や FC のインスタンスサイズを事前に決めます。
+          ko: |
+            **Tencent Cloud는 WeChat 생태계에서 강점이 있습니다.** Tencent의 CloudBase (TCB), Serverless Cloud Function (SCF), API Gateway, COS는 모두 WeChat 미니 프로그램과의 통합을 최우선으로 지원하며, 공식 `wx-server-sdk`와 미니 프로그램 클라우드 함수 템플릿도 이 서비스들을 대상으로 합니다. 미니 프로그램 백엔드가 WeChat API(로그인, 결제, 구독 메시지, 고객 상담 webhook)와 긴밀하게 결합되어 있다면, Tencent의 도구 완성도와 낮은 진입 마찰은 의미 있는 이점입니다.
+
+            **Aliyun은 중국 클라우드의 폭넓은 기능 구성에서는 뒤지지 않지만**, 같은 방식의 WeChat 전용 서비스는 없습니다. 여러 리전과 여러 제품에 걸친 스택(ECS + RDS + OSS + CDN + WAF를 하나의 콘솔 / 하나의 청구서로 관리)으로 표준화하고, 미니 프로그램이 여러 워크로드 중 하나라면 Aliyun을 선택하시기 바랍니다.
+
+            **rate limit 측면의 영향:** Tencent의 기본값 20 QPS는 Aliyun의 100 QPS보다 빡빡합니다. SCF / CloudBase의 서버리스 모델은 그렇지 않으면 Tencent의 사용자별 API 한도에 몰렸을 버스트 트래픽을 흡수합니다. Aliyun에서는 보통 ECS 또는 FC 인스턴스를 워크로드에 맞춰 미리 산정합니다.
+          pl: |
+            **Tencent Cloud ma przewagę w ekosystemie WeChat.** CloudBase (TCB), Serverless Cloud Function (SCF), API Gateway i COS od Tencenta mają pierwszorzędną integrację z WeChat Mini Program — właśnie na te usługi nastawione są oficjalny `wx-server-sdk` i szablony funkcji chmurowych Mini Program. Jeśli backend Mini Programu jest ściśle powiązany z API WeChat (logowanie, płatności, wiadomości subskrypcyjne, webhooki obsługi klienta), dopracowanie narzędzi Tencenta i mniejsze tarcie mają realne znaczenie.
+
+            **Aliyun dorównuje szerszemu zestawowi funkcji chińskich chmur**, ale nie ma w ten sam sposób usług dedykowanych WeChat. Wybierz Aliyun, jeśli standaryzujesz stos obejmujący wiele regionów i produktów (ECS + RDS + OSS + CDN + WAF w jednej konsoli / na jednym rachunku), a Mini Program jest jednym z kilku obciążeń.
+
+            **Konsekwencje dla rate limitów:** domyślne 20 QPS w Tencent to mniej niż 100 QPS w Aliyun. Model serverless SCF / CloudBase pochłania skoki ruchu, które w przeciwnym razie spiętrzałyby się na limicie API Tencenta liczonym na użytkownika; w Aliyun zwykle z góry dobierasz rozmiar instancji ECS lub FC do obciążenia.
+          pt-br: |
+            **A Tencent Cloud tem a vantagem do ecossistema WeChat.** O CloudBase (TCB), o Serverless Cloud Function (SCF), o API Gateway e o COS da Tencent têm integração nativa com WeChat Mini Programs: o `wx-server-sdk` oficial e os templates de cloud functions para Mini Programs são voltados para esses serviços. Se o backend do seu Mini Program é fortemente acoplado às APIs do WeChat (login, pagamentos, subscribe messages, webhooks de atendimento ao cliente), a profundidade das ferramentas e o menor atrito da Tencent fazem diferença.
+
+            **A Aliyun acompanha o conjunto de recursos das nuvens chinesas em geral**, mas não tem serviços específicos para o WeChat da mesma forma. Escolha a Aliyun se você está padronizando uma stack multirregião e multiproduto (ECS + RDS + OSS + CDN + WAF, tudo em um só console / uma só fatura) e o Mini Program é uma entre várias cargas de trabalho.
+
+            **Implicação no rate limit:** o padrão de 20 QPS da Tencent é mais restrito que os 100 QPS da Aliyun. O modelo serverless do SCF / CloudBase absorve picos de tráfego que, de outra forma, se acumulariam contra o limite de API por usuário da Tencent; na Aliyun, você normalmente dimensiona de antemão as instâncias ECS ou FC para a carga de trabalho.
+          pt-pt: |
+            **A Tencent Cloud tem vantagem no ecossistema WeChat.** O CloudBase (TCB), o Serverless Cloud Function (SCF), o API Gateway e o COS da Tencent têm integração de primeira classe com WeChat Mini Programs: o `wx-server-sdk` oficial e os modelos de cloud functions para Mini Programs são direcionados para estes serviços. Se o backend do teu Mini Program está fortemente acoplado às APIs do WeChat (início de sessão, pagamentos, mensagens de subscrição, webhooks de apoio ao cliente), a profundidade das ferramentas da Tencent e a menor fricção fazem diferença.
+
+            **A Aliyun acompanha o conjunto mais amplo de funcionalidades das clouds chinesas**, mas não tem serviços específicos para o WeChat da mesma forma. Escolhe a Aliyun se estás a uniformizar uma stack multirregião e multiproduto (ECS + RDS + OSS + CDN + WAF, tudo numa só consola / numa só fatura) e o Mini Program é uma de várias cargas de trabalho.
+
+            **Implicação de rate limit:** os 20 QPS predefinidos da Tencent são mais restritivos do que os 100 QPS da Aliyun. O modelo serverless do SCF / CloudBase absorve picos de tráfego que, de outra forma, se acumulariam contra o limite de API por utilizador da Tencent; na Aliyun, normalmente dimensionas à partida as instâncias ECS ou FC para a carga de trabalho.
         confidence: 8
         reference:
           - docs/5-tencent.en.md
@@ -123,6 +221,13 @@ data:
         question:
           en: Tencent CloudBase vs Aliyun FC for a Mini Program serverless backend?
           cn: 小程序 serverless 后端，腾讯 CloudBase 还是阿里 FC？
+          de: 'Tencent CloudBase oder Aliyun FC für das Serverless-Backend eines Mini Program?'
+          es: '¿Tencent CloudBase o Aliyun FC para el backend serverless de un Mini Program?'
+          ja: 'ミニプログラムのサーバーレスバックエンドには、Tencent CloudBase と Aliyun FC のどちらがよいですか？'
+          ko: '미니 프로그램 서버리스 백엔드에는 Tencent CloudBase와 Aliyun FC 중 어느 것이 좋습니까?'
+          pl: 'Tencent CloudBase czy Aliyun FC na backend serverless dla Mini Programu?'
+          pt-br: 'Tencent CloudBase ou Aliyun FC para o backend serverless de um Mini Program?'
+          pt-pt: 'Tencent CloudBase ou Aliyun FC para o backend serverless de um Mini Program?'
         answer:
           cn: |
             **腾讯 CloudBase (TCB)** 就是为小程序设计的——`wx.cloud.*` SDK 直接调它，不用 API Gateway。微信登录、支付、存储 SDK 开箱即用。
@@ -154,6 +259,48 @@ data:
             smoother. If you anticipate growth beyond Mini Programs
             into broader workloads, FC keeps you on a single
             platform.
+          de: |
+            **Tencent CloudBase (TCB)** ist speziell für Mini Programs gebaut – das SDK `wx.cloud.*` ruft den Dienst direkt auf, ohne API-Gateway-Einrichtung. SDKs für WeChat-Login, Zahlungen und Speicher sind von Haus aus dabei.
+
+            **Aliyun FC (Function Compute)** ist eine universelle Serverless-Plattform; für die Integration mit Mini Programs ergänzt du API Gateway + eigene Authentifizierung. Mehr Einrichtungsaufwand, dafür bekommst du eine einheitliche Abrechnung über FC, ECS, OSS und den restlichen Aliyun-Stack.
+
+            **Beim Rate Limiting** drosseln beide Plattformen die Nebenläufigkeit pro Funktion und die Request-Rate pro Account. Die Standardwerte von CloudBase sind auf die Traffic-Muster von Mini Programs ausgelegt (geringe Nebenläufigkeit, Bursts); die von FC sind allgemeiner. Ist das Traffic-Muster deines Mini Program klar definiert und begrenzt, läuft CloudBase reibungsloser. Erwartest du ein Wachstum über Mini Programs hinaus zu breiteren Workloads, bleibst du mit FC auf einer einzigen Plattform.
+          es: |
+            **Tencent CloudBase (TCB)** está diseñado específicamente para Mini Programs: el SDK `wx.cloud.*` lo llama directamente, sin configurar ningún API Gateway. Tienes de serie los SDK de inicio de sesión de WeChat, pagos y almacenamiento.
+
+            **Aliyun FC (Function Compute)** es una plataforma serverless de propósito general; para integrarla con un Mini Program tienes que añadir API Gateway + autenticación propia. Requiere más configuración, pero a cambio tienes facturación unificada para FC, ECS, OSS y el resto del stack de Aliyun.
+
+            **En cuanto a rate limits**, ambas plataformas limitan la concurrencia por función y la tasa de peticiones por cuenta. Los valores por defecto de CloudBase están pensados para los patrones de tráfico de los Mini Programs (baja concurrencia, en ráfagas); los de FC son más genéricos. Si el patrón de tráfico de tu Mini Program está bien definido y acotado, CloudBase es más fluido. Si prevés crecer más allá de los Mini Programs hacia cargas de trabajo más amplias, FC te permite seguir en una sola plataforma.
+          ja: |
+            **Tencent CloudBase（TCB）** はミニプログラム専用に作られています。`wx.cloud.*` SDK は、API Gateway の設定なしで直接呼び出せます。WeChat ログイン、決済、ストレージの SDK も最初から利用できます。
+
+            **Aliyun FC（Function Compute）** は汎用のサーバーレスプラットフォームです。ミニプログラムと連携するには、API Gateway と独自の認証を追加します。セットアップの手間は増えますが、FC、ECS、OSS など Aliyun スタック全体の請求を一本化できます。
+
+            **レート制限の面では**、どちらのプラットフォームも関数ごとの同時実行数と、アカウントごとのリクエストレートを制限します。CloudBase のデフォルト値はミニプログラムのトラフィックパターン（低い同時実行数、バースト性）を想定して設計されており、FC のデフォルト値はより汎用的です。ミニプログラムのトラフィックパターンが明確で範囲が限られているなら、CloudBase のほうがスムーズです。ミニプログラムを超えてより幅広いワークロードへの拡大を見込むなら、FC を使えば単一のプラットフォームにとどまれます。
+          ko: |
+            **Tencent CloudBase (TCB)**는 미니 프로그램을 위해 특별히 만들어졌습니다. `wx.cloud.*` SDK가 API Gateway 설정 없이 직접 호출합니다. WeChat 로그인, 결제, 스토리지 SDK를 바로 사용할 수 있습니다.
+
+            **Aliyun FC (Function Compute)**는 범용 서버리스 플랫폼입니다. 미니 프로그램과 통합하려면 API Gateway와 자체 인증을 추가해야 합니다. 설정할 것은 더 많지만, FC, ECS, OSS 및 나머지 Aliyun 스택을 통합 청구할 수 있습니다.
+
+            **rate limit 측면에서** 두 플랫폼 모두 함수별 동시성과 계정별 요청 속도를 제한합니다. CloudBase의 기본값은 미니 프로그램의 트래픽 패턴(낮은 동시성, 버스트성)에 맞춰 설계되었고, FC의 기본값은 더 범용적입니다. 미니 프로그램의 트래픽 패턴이 명확하고 범위가 한정되어 있다면 CloudBase가 더 매끄럽습니다. 미니 프로그램을 넘어 더 넓은 워크로드로 성장할 것으로 예상한다면 FC를 통해 단일 플랫폼을 유지할 수 있습니다.
+          pl: |
+            **Tencent CloudBase (TCB)** powstał specjalnie dla Mini Programów — SDK `wx.cloud.*` wywołuje go bezpośrednio, bez konfigurowania API Gateway. Od razu dostajesz SDK do logowania WeChat, płatności i storage.
+
+            **Aliyun FC (Function Compute)** to platforma serverless ogólnego przeznaczenia; do integracji z Mini Programem dodajesz API Gateway i własne uwierzytelnianie. Więcej konfiguracji, ale zyskujesz też wspólne rozliczenie FC, ECS, OSS i reszty stosu Aliyun.
+
+            **Pod względem rate limitów** obie platformy ograniczają współbieżność per funkcja i częstotliwość żądań per konto. Domyślne ustawienia CloudBase zaprojektowano pod wzorce ruchu Mini Programów (niska współbieżność, skoki); w FC są bardziej ogólne. Jeśli wzorzec ruchu Twojego Mini Programu jest dobrze określony i ograniczony, CloudBase będzie wygodniejszy. Jeśli spodziewasz się rozwoju poza Mini Programy, w stronę szerszych obciążeń, FC pozwoli Ci pozostać na jednej platformie.
+          pt-br: |
+            O **Tencent CloudBase (TCB)** foi criado especificamente para Mini Programs: o SDK `wx.cloud.*` chama o serviço diretamente, sem configurar API Gateway. Você já recebe prontos os SDKs de login, pagamentos e armazenamento do WeChat.
+
+            O **Aliyun FC (Function Compute)** é uma plataforma serverless de uso geral; para integrar um Mini Program, você adiciona API Gateway + autenticação própria. Dá mais trabalho de configuração, mas você também ganha faturamento unificado entre FC, ECS, OSS e o restante da stack da Aliyun.
+
+            **Quanto ao rate limit**, as duas plataformas limitam a concorrência por função e a taxa de requisições por conta. Os padrões do CloudBase são pensados para o perfil de tráfego de Mini Programs (baixa concorrência, em rajadas); os do FC são mais genéricos. Se o perfil de tráfego do seu Mini Program é bem definido e limitado, o CloudBase é mais tranquilo. Se você prevê crescer além de Mini Programs para cargas de trabalho mais amplas, o FC mantém você em uma única plataforma.
+          pt-pt: |
+            O **Tencent CloudBase (TCB)** foi criado especificamente para Mini Programs: o SDK `wx.cloud.*` faz chamadas diretamente para ele, sem configurar um API Gateway. Tens SDKs de início de sessão do WeChat, pagamentos e armazenamento prontos a usar.
+
+            A **Aliyun FC (Function Compute)** é uma plataforma serverless de uso geral; para a integração com um Mini Program, tens de adicionar um API Gateway + autenticação personalizada. Exige mais configuração, mas também tens faturação unificada entre FC, ECS, OSS e o resto da stack Aliyun.
+
+            **Em termos de rate limit**, ambas as plataformas limitam a concorrência por função e a taxa de pedidos por conta. As predefinições do CloudBase foram pensadas para os padrões de tráfego de Mini Programs (baixa concorrência, em picos); as do FC são mais genéricas. Se o padrão de tráfego do teu Mini Program está bem definido e delimitado, o CloudBase é mais simples. Se prevês crescer para além dos Mini Programs, para cargas de trabalho mais abrangentes, o FC mantém-te numa única plataforma.
         confidence: 7
         reference:
           - docs/5-tencent.en.md

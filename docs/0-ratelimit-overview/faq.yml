@@ -4,11 +4,25 @@ data:
   - name:
       en: rate-limit-fundamentals
       cn: 速率限制基础
+      de: 'Grundlagen zum Rate Limit'
+      es: 'fundamentos del rate limit'
+      ja: 'レート制限の基礎'
+      ko: 'rate limit 기초'
+      pl: 'podstawy rate limit'
+      pt-br: 'fundamentos de rate limit'
+      pt-pt: 'fundamentos de rate limit'
     qa:
       - id: what-is-rate-limit
         question:
           en: What is an API rate limit?
           cn: API 速率限制是什么？
+          de: 'Was ist ein API Rate Limit?'
+          es: '¿Qué es el rate limit de una API?'
+          ja: 'API のレート制限とは何ですか？'
+          ko: 'API rate limit이란 무엇입니까?'
+          pl: 'Czym jest rate limit w API?'
+          pt-br: 'O que é um rate limit de API?'
+          pt-pt: 'O que é o rate limit de uma API?'
         answer:
           cn: |
             速率限制是给客户端在**一个时间窗口内**的请求数设的上限。最常见的形式是 "X 次请求 / Y 秒（或分钟、小时）"。
@@ -33,6 +47,13 @@ data:
             (free vs paid). The rate is communicated via response
             headers (X-RateLimit-Limit etc.) or error codes
             (Aliyun's Throttling.* family).
+          de: 'Ein Rate Limit begrenzt, wie viele Anfragen ein Client innerhalb eines festgelegten Zeitfensters an eine API stellen kann. Meist in der Form „X Anfragen pro Y Sekunden/Minuten/Stunden“. Anbieter setzen sie aus zwei Gründen ein: (1) um den Dienst vor außer Kontrolle geratenen Clients bzw. DoS zu schützen; (2) um den Zugriff nach Tarif zu staffeln (kostenlos vs. kostenpflichtig). Das Limit wird über Response-Header (X-RateLimit-Limit usw.) oder Fehlercodes (die Throttling.*-Familie von Aliyun) mitgeteilt.'
+          es: 'Un rate limit restringe cuántas peticiones puede hacer un cliente a una API en una ventana de tiempo determinada. Lo más habitual es «X peticiones cada Y segundos/minutos/horas». Los proveedores los imponen por dos motivos: (1) proteger el servicio frente a clientes desbocados o ataques DoS; (2) escalonar el acceso según el plan (gratuito o de pago). El límite se comunica mediante cabeceras de respuesta (X-RateLimit-Limit, etc.) o códigos de error (la familia Throttling.* de Aliyun).'
+          ja: 'レート制限は、定められた時間枠内にクライアントが API へ送れるリクエスト数の上限です。最も一般的なのは「Y 秒／分／時間あたり X リクエスト」という形です。ベンダーが制限を設ける理由は 2 つあります。(1) 暴走したクライアントや DoS からサービスを保護するため、(2) プラン（無料と有料）ごとに利用枠を分けるためです。レートはレスポンスヘッダー（X-RateLimit-Limit など）やエラーコード（Aliyun の Throttling.* ファミリー）で通知されます。'
+          ko: 'rate limit은 클라이언트가 정해진 기간(window) 안에 API로 보낼 수 있는 요청 수의 상한입니다. 가장 흔한 형태는 "Y초/분/시간당 X회 요청"입니다. 벤더가 이를 두는 이유는 두 가지입니다. (1) 폭주하는 클라이언트나 DoS로부터 서비스를 보호하기 위해서이고, (2) 요금제(무료 vs 유료)에 따라 접근 수준을 나누기 위해서입니다. 한도는 응답 헤더(X-RateLimit-Limit 등)나 오류 코드(Aliyun의 Throttling.* 계열)로 전달됩니다.'
+          pl: 'Rate limit ogranicza liczbę żądań, które klient może wysłać do API w określonym oknie czasowym. Najczęściej ma postać „X żądań na Y sekund/minut/godzin”. Dostawcy wprowadzają limity z dwóch powodów: (1) aby chronić usługę przed niekontrolowanymi klientami / DoS; (2) aby różnicować dostęp w zależności od planu (darmowy lub płatny). Limit jest komunikowany w nagłówkach odpowiedzi (X-RateLimit-Limit itp.) lub przez kody błędów (rodzina Throttling.* w Aliyun).'
+          pt-br: 'Um rate limit restringe quantas requisições um cliente pode fazer a uma API dentro de uma janela definida. O formato mais comum é "X requisições a cada Y segundos/minutos/horas". Os fornecedores os impõem por dois motivos: (1) proteger o serviço contra clientes descontrolados / DoS; (2) diferenciar o acesso por plano (gratuito vs pago). O limite é comunicado por headers de resposta (X-RateLimit-Limit etc.) ou por códigos de erro (a família Throttling.* da Aliyun).'
+          pt-pt: 'Um rate limit limita o número de pedidos que um cliente pode fazer a uma API num intervalo definido. O mais comum é "X pedidos por cada Y segundos/minutos/horas". Os fornecedores impõem-nos por duas razões: (1) proteger o serviço de clientes descontrolados / DoS; (2) diferenciar o acesso por plano (gratuito vs. pago). O limite é comunicado através de cabeçalhos de resposta (X-RateLimit-Limit, etc.) ou de códigos de erro (a família Throttling.* da Aliyun).'
         confidence: 10
         reference:
           - docs/0-ratelimit-overview.en.md
@@ -42,6 +63,13 @@ data:
         question:
           en: What's a "rate limit window"?
           cn: 什么是"速率限制窗口"？
+          de: 'Was ist ein „Rate-Limit-Fenster“?'
+          es: '¿Qué es una «ventana de rate limit»?'
+          ja: '「レート制限ウィンドウ」とは何ですか？'
+          ko: '"rate limit window"란 무엇입니까?'
+          pl: 'Czym jest „okno rate limit”?'
+          pt-br: 'O que é uma "janela de rate limit"?'
+          pt-pt: 'O que é uma "janela de rate limit"?'
         answer:
           cn: |
             **窗口**就是请求被计数的时间段。常见三种：
@@ -64,6 +92,13 @@ data:
             1-hour windows; Cloudflare uses sliding 5-minute
             windows; Vercel uses GB-hours, which is a continuous
             budget rather than a windowed rate.
+          de: 'Das Fenster ist der Zeitraum, über den Anfragen gezählt werden. Gängige Formen: festes Fenster (z. B. 5000 Anfragen pro Stunde, Reset zur vollen Stunde), gleitendes Fenster (z. B. 5000 Anfragen in einem beliebigen 60-Minuten-Fenster) oder Token Bucket (kontinuierliches Auffüllen). GitHub verwendet feste 1-Stunden-Fenster, Cloudflare gleitende 5-Minuten-Fenster, Vercel rechnet in GB-Stunden – das ist eher ein fortlaufendes Budget als eine Rate pro Fenster.'
+          es: 'La ventana es el periodo de tiempo durante el que se cuentan las peticiones. Formas habituales: ventana fija (p. ej., 5000 peticiones por hora, que se reinicia al comenzar cada hora), ventana deslizante (p. ej., 5000 peticiones en cualquier ventana de 60 minutos) o token bucket (recarga continua). GitHub usa ventanas fijas de 1 hora; Cloudflare, ventanas deslizantes de 5 minutos; Vercel usa GB-hours, que es un presupuesto continuo más que un límite por ventana.'
+          ja: 'ウィンドウとは、リクエスト数を数える期間のことです。代表的な方式は、固定ウィンドウ（例: 1 時間あたり 5000 リクエストで、毎時 0 分にリセット）、スライディングウィンドウ（例: 任意の 60 分間で 5000 リクエスト）、トークンバケット（継続的に補充）です。GitHub は 1 時間の固定ウィンドウ、Cloudflare は 5 分間のスライディングウィンドウを採用しています。Vercel は GB-hours を使っており、これはウィンドウ単位のレートではなく継続的な予算です。'
+          ko: 'window는 요청 수를 집계하는 기간입니다. 흔한 형태로는 고정 window(예: 시간당 5000회 요청, 매시 정각에 초기화), 슬라이딩 window(예: 임의의 60분 구간 안에서 5000회 요청), token bucket(연속 충전)이 있습니다. GitHub는 1시간 고정 window를, Cloudflare는 5분 슬라이딩 window를 사용합니다. Vercel은 GB-hours를 사용하는데, 이는 window 기반 속도 제한이 아니라 연속적인 예산입니다.'
+          pl: 'Okno to czas, w którym zliczane są żądania. Typowe warianty: stałe okno (np. 5000 żądań na godzinę, reset o pełnej godzinie), przesuwne okno (np. 5000 żądań w dowolnym 60-minutowym przedziale) lub token bucket (ciągłe uzupełnianie). GitHub używa stałych okien 1-godzinnych, Cloudflare przesuwnych okien 5-minutowych, a Vercel rozlicza GB-godziny, czyli stale dostępny budżet zamiast limitu w oknie czasowym.'
+          pt-br: 'A janela é o período em que as requisições são contadas. Formatos comuns: janela fixa (por exemplo, 5000 requisições por hora, com reset na virada da hora), janela deslizante (por exemplo, 5000 requisições em qualquer janela de 60 minutos) ou token bucket (reposição contínua). O GitHub usa janelas fixas de 1 hora; a Cloudflare usa janelas deslizantes de 5 minutos; a Vercel usa GB-hours, que é um orçamento contínuo, e não uma taxa por janela.'
+          pt-pt: 'A janela é o período em que os pedidos são contados. Formas comuns: janela fixa (por exemplo, 5000 pedidos por hora, com reposição no início de cada hora), janela deslizante (por exemplo, 5000 pedidos em qualquer intervalo de 60 minutos) ou token bucket (reabastecimento contínuo). O GitHub usa janelas fixas de 1 hora; a Cloudflare usa janelas deslizantes de 5 minutos; a Vercel usa GB-horas, que é um orçamento contínuo e não um limite por janela.'
         confidence: 9
         reference:
           - docs/0-ratelimit-overview.en.md
@@ -73,6 +108,13 @@ data:
         question:
           en: Rate limit vs quota — what's the difference?
           cn: 速率限制 vs 配额 —— 有什么区别？
+          de: 'Rate Limit vs. Kontingent – was ist der Unterschied?'
+          es: 'Rate limit y cuota: ¿en qué se diferencian?'
+          ja: 'レート制限とクォータの違いは何ですか？'
+          ko: 'rate limit과 quota는 어떻게 다릅니까?'
+          pl: 'Rate limit a quota — jaka jest różnica?'
+          pt-br: 'Rate limit vs cota: qual é a diferença?'
+          pt-pt: 'Rate limit vs. quota: qual é a diferença?'
         answer:
           cn: |
             两个不同维度：
@@ -94,6 +136,13 @@ data:
             a monthly quota on the underlying resource. Vercel
             is the clearest example — 1 RPS API rate limit + 100
             GB-hours / month Serverless quota, both apply.
+          de: 'Rate Limit: Anzahl der Anfragen pro Zeitfenster (z. B. 5000 pro Stunde). Kontingent: Gesamtbudget über einen längeren Zeitraum (z. B. 100 GB-Stunden pro Monat). Ein Anbieter kann beides haben: ein Rate Limit pro Sekunde auf dem API-Endpunkt UND ein monatliches Kontingent für die zugrunde liegende Ressource. Vercel ist das deutlichste Beispiel – 1 RPS API Rate Limit + 100 GB-Stunden/Monat Serverless-Kontingent, beides gilt.'
+          es: 'Rate limit: número de peticiones por ventana de tiempo (p. ej., 5000 por hora). Cuota: presupuesto total en un periodo más largo (p. ej., 100 GB-hours al mes). Un proveedor puede tener ambos: un rate limit por segundo en el endpoint de la API Y una cuota mensual sobre el recurso subyacente. Vercel es el ejemplo más claro: rate limit de 1 RPS en la API + cuota Serverless de 100 GB-hours al mes; se aplican los dos.'
+          ja: 'レート制限は、一定の時間枠ごとのリクエスト数（例: 1 時間あたり 5000）です。クォータは、より長い期間の総予算（例: 月あたり 100 GB-hours）です。ベンダーが両方を設けていることもあります。API エンドポイントの秒単位のレート制限と、基盤リソースの月次クォータの両方です。最もわかりやすい例が Vercel で、1 RPS の API レート制限と、月 100 GB-hours の Serverless クォータの両方が適用されます。'
+          ko: 'rate limit은 시간 window당 요청 수입니다(예: 시간당 5000회). quota는 더 긴 기간에 걸친 총 예산입니다(예: 월 100 GB-hours). 벤더는 두 가지를 모두 적용할 수 있습니다. API 엔드포인트에는 초당 rate limit을, 기반 리소스에는 월간 quota를 두는 방식입니다. 가장 분명한 예가 Vercel로, 1 RPS의 API rate limit과 월 100 GB-hours의 Serverless quota가 모두 적용됩니다.'
+          pl: 'Rate limit to liczba żądań w oknie czasowym (np. 5000 na godzinę). Quota to łączny budżet na dłuższy okres (np. 100 GB-godzin miesięcznie). Dostawca może stosować oba mechanizmy: rate limit na sekundę dla endpointu API ORAZ miesięczną quotę na zasób, z którego korzysta. Najlepszym przykładem jest Vercel — obowiązują jednocześnie rate limit API 1 RPS i quota Serverless 100 GB-godzin / miesiąc.'
+          pt-br: 'Rate limit: número de requisições por janela de tempo (por exemplo, 5000 por hora). Cota: orçamento total em um período mais longo (por exemplo, 100 GB-hours por mês). Um fornecedor pode ter os dois: um rate limit por segundo no endpoint da API E uma cota mensal no recurso subjacente. A Vercel é o exemplo mais claro: rate limit de API de 1 RPS + cota Serverless de 100 GB-hours / mês, e os dois se aplicam.'
+          pt-pt: 'Rate limit: número de pedidos por janela de tempo (por exemplo, 5000 por hora). Quota: orçamento total num período mais longo (por exemplo, 100 GB-horas por mês). Um fornecedor pode ter ambos: um rate limit por segundo no endpoint da API E uma quota mensal no recurso subjacente. A Vercel é o exemplo mais claro: rate limit de 1 RPS na API + quota Serverless de 100 GB-horas / mês, aplicando-se os dois.'
         confidence: 9
         reference:
           - docs/6-vercel.en.md

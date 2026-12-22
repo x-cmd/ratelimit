@@ -4,11 +4,25 @@ data:
   - name:
       en: bandwagonhost
       cn: bandwagonhost
+      de: 'BandwagonHost'
+      es: 'bandwagonhost'
+      ja: 'bandwagonhost'
+      ko: 'bandwagonhost'
+      pl: 'bandwagonhost'
+      pt-br: 'bandwagonhost'
+      pt-pt: 'bandwagonhost'
     qa:
       - id: bandwagonhost-port-25
         question:
           en: Why can't I send email from my BandwagonHost VPS?
           cn: 为什么我的 BandwagonHost VPS 发不了邮件？
+          de: 'Warum kann ich von meinem BandwagonHost-VPS keine E-Mails versenden?'
+          es: '¿Por qué no puedo enviar correo desde mi VPS de BandwagonHost?'
+          ja: 'BandwagonHost の VPS からメールを送信できないのはなぜですか？'
+          ko: 'BandwagonHost VPS에서 이메일을 보낼 수 없는 이유는 무엇입니까?'
+          pl: 'Dlaczego nie mogę wysyłać e-maili z mojego VPS w BandwagonHost?'
+          pt-br: 'Por que não consigo enviar e-mail do meu VPS da BandwagonHost?'
+          pt-pt: 'Porque é que não consigo enviar e-mail a partir do meu VPS da BandwagonHost?'
         answer:
           cn: |
             BandwagonHost 所有 VPS 套餐默认**封禁出站 25 端口（SMTP）**——这是他们 TOS 里的反垃圾策略。
@@ -31,6 +45,13 @@ data:
             NOT blocked. (3) Use a provider's HTTP API — no SMTP
             at all. Trying custom ports or SMTP-via-Gmail relay is
             fragile and TOS-violating.
+          de: 'Der ausgehende Port 25 (SMTP) ist laut TOS bei allen VPS-Plänen von BandwagonHost standardmäßig gesperrt – eine Anti-Spam-Richtlinie. Drei Workarounds: (1) per Support-Ticket die Freischaltung beantragen, mit begründetem Anwendungsfall (Transaktions-E-Mails, kein Massenversand). (2) Einen Anbieter für Transaktions-E-Mails (SendGrid / Mailgun / Postmark / SES) über Port 587 (oder 465 + TLS) nutzen, der NICHT gesperrt ist. (3) Die HTTP-API eines Anbieters verwenden – ganz ohne SMTP. Eigene Ports oder ein SMTP-Relay über Gmail auszuprobieren, ist fragil und verstößt gegen die TOS.'
+          es: 'El puerto 25 (SMTP) de salida está bloqueado por defecto en todos los planes VPS de BandwagonHost, según sus condiciones de servicio (política antispam). Hay tres alternativas: (1) enviar una solicitud a soporte para desbloquearlo, con un caso de uso justificado (correo transaccional, no envíos masivos). (2) Usar un proveedor de correo transaccional (SendGrid / Mailgun / Postmark / SES) por el puerto 587 (o 465 + TLS), que NO está bloqueado. (3) Usar la API HTTP de un proveedor, sin SMTP. Probar con puertos personalizados o con un relay SMTP a través de Gmail es frágil e incumple las condiciones de servicio.'
+          ja: 'BandwagonHost のすべての VPS プランでは、TOS のスパム対策ポリシーにより、送信ポート 25（SMTP）がデフォルトでブロックされています。回避策は 3 つあります：(1) 正当な用途（一括配信ではなくトランザクションメール）を説明して、ブロック解除のサポートリクエストを送る。(2) トランザクションメールプロバイダー（SendGrid / Mailgun / Postmark / SES）を、ブロックされていないポート 587（または 465 + TLS）で利用する。(3) プロバイダーの HTTP API を使う（SMTP を一切使わない）。独自ポートの使用や Gmail 経由の SMTP リレーは不安定で、TOS にも違反します。'
+          ko: '아웃바운드 port 25(SMTP)는 TOS의 스팸 방지 정책에 따라 모든 BandwagonHost VPS 플랜에서 기본적으로 차단됩니다. 우회 방법은 세 가지입니다. (1) 정당한 사용 사례(대량 발송이 아닌 트랜잭션 이메일)를 제시하여 차단 해제를 요청하는 지원 티켓을 제출합니다. (2) 차단되지 않는 port 587(또는 465 + TLS)에서 트랜잭션 이메일 제공업체(SendGrid / Mailgun / Postmark / SES)를 사용합니다. (3) 제공업체의 HTTP API를 사용하면 SMTP가 아예 필요 없습니다. 커스텀 포트를 시도하거나 Gmail을 통해 SMTP를 릴레이하는 방식은 불안정하며 TOS 위반입니다.'
+          pl: 'Wychodzący port 25 (SMTP) jest domyślnie zablokowany we wszystkich planach VPS BandwagonHost zgodnie z ich TOS — to polityka antyspamowa. Trzy obejścia: (1) wyślij zgłoszenie do supportu o odblokowanie, z uzasadnionym przypadkiem użycia (e-maile transakcyjne, nie masowe). (2) Skorzystaj z dostawcy e-maili transakcyjnych (SendGrid / Mailgun / Postmark / SES) na porcie 587 (lub 465 + TLS), który NIE jest blokowany. (3) Użyj HTTP API dostawcy — w ogóle bez SMTP. Próby z niestandardowymi portami lub przekazywaniem SMTP przez Gmail są zawodne i naruszają TOS.'
+          pt-br: 'A porta 25 (SMTP) de saída é bloqueada por padrão em todos os planos de VPS da BandwagonHost, conforme os termos de serviço (TOS), como política antispam. Três soluções: (1) abrir um chamado no suporte pedindo o desbloqueio, com um caso de uso justificado (e-mail transacional, não em massa). (2) Usar um provedor de e-mail transacional (SendGrid / Mailgun / Postmark / SES) na porta 587 (ou 465 + TLS), que NÃO é bloqueada. (3) Usar a API HTTP de um provedor, sem SMTP nenhum. Tentar portas personalizadas ou relay SMTP via Gmail é frágil e viola os TOS.'
+          pt-pt: 'A porta 25 (SMTP) de saída está bloqueada por predefinição em todos os planos VPS da BandwagonHost, de acordo com os TOS (política anti-spam). Há três alternativas: (1) submeter um pedido ao suporte para a desbloquear, com um caso de uso justificado (e-mail transacional, não em massa). (2) Usar um fornecedor de e-mail transacional (SendGrid / Mailgun / Postmark / SES) na porta 587 (ou 465 + TLS), que NÃO está bloqueada. (3) Usar a API HTTP de um fornecedor, sem qualquer SMTP. Tentar portas personalizadas ou um relay SMTP via Gmail é frágil e viola os TOS.'
         confidence: 9
         reference:
           - docs/7-bandwagonhost.en.md
@@ -40,6 +61,13 @@ data:
         question:
           en: What happens if I exceed my monthly bandwidth?
           cn: 超出每月带宽配额会怎样？
+          de: 'Was passiert, wenn ich meine monatliche Bandbreite überschreite?'
+          es: '¿Qué ocurre si supero mi ancho de banda mensual?'
+          ja: '月間の帯域幅を超えるとどうなりますか？'
+          ko: '월간 대역폭을 초과하면 어떻게 됩니까?'
+          pl: 'Co się stanie, jeśli przekroczę miesięczny limit transferu?'
+          pt-br: 'O que acontece se eu exceder a largura de banda mensal?'
+          pt-pt: 'O que acontece se exceder a minha largura de banda mensal?'
         answer:
           cn: |
             带宽上限是**软限制**，不是硬切。
@@ -54,6 +82,13 @@ data:
             (cutting off service) is atypical. If your workload
             regularly hits the cap, upgrade to a higher-tier plan
             rather than expecting the cap to be raised.
+          de: 'Die Bandbreitenlimits sind weich, nicht hart. BandwagonHost benachrichtigt dich, wenn du dich dem Limit näherst; bei größeren Plänen können Überschreitungsgebühren anfallen. Eine harte Drosselung (Abschalten des Dienstes) ist unüblich. Erreicht deine Workload das Limit regelmäßig, wechsle zu einem höheren Plan, statt auf eine Anhebung des Limits zu hoffen.'
+          es: 'Los topes de ancho de banda son flexibles, no estrictos. BandwagonHost te avisa cuando te acercas al límite; los planes más grandes pueden cobrar excedentes. No es habitual un throttling estricto (cortar el servicio). Si tu carga de trabajo alcanza el tope con regularidad, pasa a un plan superior en lugar de esperar que te lo amplíen.'
+          ja: '帯域幅の上限は厳格なものではなく、緩やかな上限です。上限に近づくと BandwagonHost から通知があり、大きいプランでは超過料金が請求される場合があります。サービスを停止するような強制的な制限は一般的ではありません。ワークロードが定期的に上限に達する場合は、上限の引き上げを期待するのではなく、上位プランにアップグレードしてください。'
+          ko: '대역폭 상한은 하드 제한이 아닌 소프트 제한입니다. 한도에 가까워지면 BandwagonHost가 알려 주며, 큰 플랜에는 초과 요금이 부과될 수 있습니다. 서비스를 끊는 식의 강한 throttling은 일반적이지 않습니다. 워크로드가 정기적으로 상한에 도달한다면 상한이 올라가기를 기대하기보다 상위 플랜으로 업그레이드하시기 바랍니다.'
+          pl: 'Limity transferu są miękkie, nie twarde. BandwagonHost powiadamia Cię, gdy zbliżasz się do limitu; w większych planach mogą być naliczane opłaty za przekroczenie. Twarde dławienie (odcięcie usługi) jest nietypowe. Jeśli Twoje obciążenie regularnie dobija do limitu, przejdź na wyższy plan, zamiast liczyć na podniesienie limitu.'
+          pt-br: 'Os limites de largura de banda são flexíveis, não rígidos. A BandwagonHost avisa quando você se aproxima do limite; planos maiores podem cobrar taxas de excedente. Um bloqueio rígido (corte do serviço) é incomum. Se sua carga de trabalho atinge o limite com frequência, faça upgrade para um plano superior em vez de esperar que o limite seja aumentado.'
+          pt-pt: 'Os limites de largura de banda são flexíveis, não rígidos. A BandwagonHost notifica-te quando te aproximas do limite; os planos maiores podem cobrar taxas de excedente. Um corte rígido (suspensão do serviço) é invulgar. Se a tua carga de trabalho atinge o limite com regularidade, muda para um plano superior em vez de contares que o limite seja aumentado.'
         confidence: 8
         reference:
           - docs/7-bandwagonhost.en.md

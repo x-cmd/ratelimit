@@ -4,11 +4,25 @@ data:
   - name:
       en: rate limit basics
       cn: 速率限制基础
+      de: 'Grundlagen zum Rate Limit'
+      es: 'conceptos básicos de rate limit'
+      ja: 'rate limit の基本'
+      ko: 'rate limit 기초'
+      pl: 'podstawy rate limit'
+      pt-br: 'noções básicas de rate limit'
+      pt-pt: 'noções básicas de rate limit'
     qa:
       - id: cloudflare-api-rate-limit-numbers
         question:
           cn: "Cloudflare API 速率限制是多少？"
           en: "What are Cloudflare API rate limits?"
+          de: 'Welche Rate Limits hat die Cloudflare API?'
+          es: '¿Cuáles son los rate limits de la API de Cloudflare?'
+          ja: 'Cloudflare の API rate limit はどれくらいですか？'
+          ko: 'Cloudflare API rate limit은 무엇입니까?'
+          pl: 'Jakie są rate limit API Cloudflare?'
+          pt-br: 'Quais são os rate limits da API da Cloudflare?'
+          pt-pt: 'Quais são os rate limits da API da Cloudflare?'
         answer:
           cn: |
             Cloudflare REST API 默认配额：**1200 次 / 5 分钟 / API token**。
@@ -26,6 +40,55 @@ data:
             - **Enterprise**: custom (talk to sales)
 
             Per-product caps (Workers, KV, R2, D1) are **separate** from REST API quota.
+          de: |
+            Standard: **1200 req / 5 min / API-Token**.
+
+            - **Free / Pro / Business**: alle 1200 req / 5 min
+            - **Enterprise**: individuell (mit dem Vertrieb sprechen)
+
+            Die Obergrenzen einzelner Produkte (Workers, KV, R2, D1) sind **getrennt** vom Kontingent der REST API.
+          es: |
+            Por defecto: **1200 req / 5 min / token de API**.
+
+            - **Free / Pro / Business**: todos 1200 req / 5 min
+            - **Enterprise**: personalizado (habla con ventas)
+
+            Los límites por producto (Workers, KV, R2, D1) son **independientes** de la cuota de la REST API.
+          ja: |
+            デフォルト：**1200 req / 5 min / API token**。
+
+            - **Free / Pro / Business**：いずれも 1200 req / 5 min
+            - **Enterprise**：カスタム（営業に相談）
+
+            製品ごとの上限（Workers、KV、R2、D1）は REST API クォータとは**別枠**です。
+          ko: |
+            기본값: **1200 req / 5 min / API token**.
+
+            - **Free / Pro / Business**: 모두 1200 req / 5 min
+            - **Enterprise**: 맞춤 설정 (영업팀에 문의)
+
+            제품별 상한(Workers, KV, R2, D1)은 REST API 할당량과 **별개**입니다.
+          pl: |
+            Domyślnie: **1200 żądań / 5 min / token API**.
+
+            - **Free / Pro / Business**: wszystkie 1200 żądań / 5 min
+            - **Enterprise**: indywidualnie (skontaktuj się z działem sprzedaży)
+
+            Limity poszczególnych produktów (Workers, KV, R2, D1) są **niezależne** od limitu REST API.
+          pt-br: |
+            Padrão: **1200 req / 5 min / token de API**.
+
+            - **Free / Pro / Business**: todos com 1200 req / 5 min
+            - **Enterprise**: personalizado (fale com o time de vendas)
+
+            Os limites por produto (Workers, KV, R2, D1) são **separados** da cota da REST API.
+          pt-pt: |
+            Predefinição: **1200 pedidos / 5 min / token de API**.
+
+            - **Free / Pro / Business**: todos com 1200 pedidos / 5 min
+            - **Enterprise**: à medida (fala com a equipa comercial)
+
+            Os limites por produto (Workers, KV, R2, D1) são **separados** da quota da REST API.
         confidence: 10
         reference:
           - docs/3-cloudflare.en.md
@@ -35,6 +98,13 @@ data:
         question:
           cn: "Cloudflare 429 和 cf-mitigated 有什么区别？"
           en: "Cloudflare 429 vs cf-mitigated — what's the difference?"
+          de: 'Cloudflare 429 vs. cf-mitigated – was ist der Unterschied?'
+          es: 'Cloudflare 429 o cf-mitigated: ¿cuál es la diferencia?'
+          ja: 'Cloudflare の 429 と cf-mitigated の違いは何ですか？'
+          ko: 'Cloudflare 429와 cf-mitigated — 차이점은 무엇입니까?'
+          pl: 'Cloudflare: 429 a cf-mitigated — czym się różnią?'
+          pt-br: '429 da Cloudflare ou cf-mitigated — qual é a diferença?'
+          pt-pt: '429 da Cloudflare vs cf-mitigated — qual é a diferença?'
         answer:
           cn: |
             **两个完全不同的信号**：
@@ -64,6 +134,104 @@ data:
             - **cf-mitigated**: change cadence / User-Agent / IP (**don't auto-retry**, WAF is pattern-matching)
 
             Disambiguation: if the response has `cf-mitigated` header, it's NOT a rate limit.
+          de: |
+            **Zwei verschiedene Signale**:
+
+            | Signal | Bedeutung | Wo nachsehen |
+            |---|---|---|
+            | `HTTP 429` | Echtes Rate Limit (Kontingent erreicht) | Statuscode + `Retry-After` |
+            | `cf-mitigated: challenge\|block` | **KEIN Rate Limit** – die WAF hält dich für einen Bot | Beliebiger Status + Header `cf-mitigated` |
+
+            **Unterschiedliche Lösungen**:
+
+            - **429**: drosseln + Backoff (`Retry-After` beachten)
+            - **cf-mitigated**: Taktung / User-Agent / IP ändern (**kein automatischer Retry**, die WAF arbeitet mit Mustererkennung)
+
+            Zur Unterscheidung: Enthält die Antwort den Header `cf-mitigated`, ist es KEIN Rate Limit.
+          es: |
+            **Dos señales distintas**:
+
+            | Señal | Significado | Dónde mirar |
+            |---|---|---|
+            | `HTTP 429` | Rate limit real (cuota alcanzada) | Código de estado + `Retry-After` |
+            | `cf-mitigated: challenge\|block` | **NO es un rate limit**: el WAF cree que eres un bot | Cualquier estado + cabecera `cf-mitigated` |
+
+            **Soluciones distintas**:
+
+            - **429**: reduce el ritmo y aplica backoff (respeta `Retry-After`)
+            - **cf-mitigated**: cambia la cadencia / User-Agent / IP (**no reintentes automáticamente**, el WAF busca patrones)
+
+            Para distinguirlos: si la respuesta tiene la cabecera `cf-mitigated`, NO es un rate limit.
+          ja: |
+            **2 つは別々のシグナルです**。
+
+            | シグナル | 意味 | 確認する場所 |
+            |---|---|---|
+            | `HTTP 429` | 本当の rate limit（クォータ到達） | ステータスコード + `Retry-After` |
+            | `cf-mitigated: challenge\|block` | **rate limit ではありません** — WAF がボットと判断しています | 任意のステータス + `cf-mitigated` ヘッダー |
+
+            **対処法が異なります**：
+
+            - **429**：速度を落としてバックオフします（`Retry-After` に従います）
+            - **cf-mitigated**：リクエスト間隔／User-Agent／IP を変更します（WAF はパターンマッチングしているため、**自動リトライはしないでください**）
+
+            見分け方：レスポンスに `cf-mitigated` ヘッダーがあれば、rate limit ではありません。
+          ko: |
+            **서로 다른 두 가지 신호입니다**:
+
+            | 신호 | 의미 | 확인 위치 |
+            |---|---|---|
+            | `HTTP 429` | 실제 rate limit (할당량 도달) | 상태 코드 + `Retry-After` |
+            | `cf-mitigated: challenge\|block` | **rate limit이 아님** — WAF가 봇으로 판단 | 모든 상태 코드 + `cf-mitigated` 헤더 |
+
+            **해결 방법이 다릅니다**:
+
+            - **429**: 속도를 늦추고 백오프합니다 (`Retry-After` 준수)
+            - **cf-mitigated**: 요청 주기 / User-Agent / IP를 변경합니다 (**자동 재시도 금지**, WAF는 패턴 매칭을 합니다)
+
+            구분 방법: 응답에 `cf-mitigated` 헤더가 있으면 rate limit이 아닙니다.
+          pl: |
+            **To dwa różne sygnały**:
+
+            | Sygnał | Znaczenie | Gdzie szukać |
+            |---|---|---|
+            | `HTTP 429` | Prawdziwy rate limit (limit wyczerpany) | Kod statusu + `Retry-After` |
+            | `cf-mitigated: challenge\|block` | **To NIE rate limit** — WAF uznał Cię za bota | Dowolny status + nagłówek `cf-mitigated` |
+
+            **Różne rozwiązania**:
+
+            - **429**: zwolnij i zastosuj backoff (respektuj `Retry-After`)
+            - **cf-mitigated**: zmień rytm żądań / User-Agent / IP (**nie ponawiaj automatycznie**, WAF dopasowuje wzorce)
+
+            Jak rozróżnić: jeśli odpowiedź ma nagłówek `cf-mitigated`, to NIE jest rate limit.
+          pt-br: |
+            **Dois sinais diferentes**:
+
+            | Sinal | Significado | Onde olhar |
+            |---|---|---|
+            | `HTTP 429` | Rate limit de verdade (cota atingida) | Código de status + `Retry-After` |
+            | `cf-mitigated: challenge\|block` | **NÃO é rate limit** — o WAF acha que você é um bot | Qualquer status + header `cf-mitigated` |
+
+            **Soluções diferentes**:
+
+            - **429**: diminua o ritmo + faça backoff (respeite o `Retry-After`)
+            - **cf-mitigated**: mude a cadência / User-Agent / IP (**não faça retry automático**, o WAF trabalha por reconhecimento de padrões)
+
+            Para diferenciar: se a resposta tem o header `cf-mitigated`, NÃO é rate limit.
+          pt-pt: |
+            **Dois sinais diferentes**:
+
+            | Sinal | Significado | Onde ver |
+            |---|---|---|
+            | `HTTP 429` | Verdadeiro rate limit (quota atingida) | Código de estado + `Retry-After` |
+            | `cf-mitigated: challenge\|block` | **NÃO é rate limit** — o WAF acha que és um bot | Qualquer estado + cabeçalho `cf-mitigated` |
+
+            **Soluções diferentes**:
+
+            - **429**: abranda + aplica backoff (respeita o `Retry-After`)
+            - **cf-mitigated**: muda a cadência / User-Agent / IP (**não repitas automaticamente**, o WAF funciona por reconhecimento de padrões)
+
+            Para distinguir: se a resposta tiver o cabeçalho `cf-mitigated`, NÃO é um rate limit.
         confidence: 10
         reference:
           - docs/3-cloudflare.en.md
@@ -73,6 +241,13 @@ data:
         question:
           cn: "Cloudflare Free 和 Pro 的 API 配额一样吗？"
           en: "Is Cloudflare Free and Pro API quota different?"
+          de: 'Unterscheidet sich das API-Kontingent bei Cloudflare Free und Pro?'
+          es: '¿Es distinta la cuota de API en Cloudflare Free y Pro?'
+          ja: 'Cloudflare の Free と Pro で API クォータは異なりますか？'
+          ko: 'Cloudflare Free와 Pro의 API 할당량은 다릅니까?'
+          pl: 'Czy limit API w Cloudflare Free i Pro się różni?'
+          pt-br: 'A cota de API da Cloudflare é diferente entre Free e Pro?'
+          pt-pt: 'A quota da API é diferente nos planos Free e Pro da Cloudflare?'
         answer:
           cn: |
             **一样**：都是 1200 次 / 5 分钟 / API token。
@@ -92,6 +267,69 @@ data:
             - KV / R2 / D1 capacity
 
             **No difference on the operator-side API quota**.
+          de: |
+            **Gleich**: 1200 req / 5 min / API-Token.
+
+            Die Unterschiede zwischen den Plänen liegen auf der **Consumer-Seite**:
+            - HTTP-Anfragen / Zone / Tag (Free 100K vs. Pro 10M / Monat)
+            - Anfragekontingent für Workers
+            - Kapazität von KV / R2 / D1
+
+            **Kein Unterschied beim API-Kontingent auf Betreiberseite**.
+          es: |
+            **Es la misma**: 1200 req / 5 min / token de API.
+
+            Las diferencias entre planes están en el **lado del consumo**:
+            - HTTP requests / zona / día (Free 100K vs Pro 10M / mes)
+            - Cuota de requests de Workers
+            - Capacidad de KV / R2 / D1
+
+            **No hay diferencias en la cuota de API del lado del operador**.
+          ja: |
+            **同じです**：1200 req / 5 min / API token。
+
+            プランの違いは**利用者（エンドユーザー）側**にあります。
+            - HTTP リクエスト数 / zone / 日（Free 100K vs Pro 10M / 月）
+            - Workers のリクエストクォータ
+            - KV / R2 / D1 の容量
+
+            **運用者側の API クォータに違いはありません**。
+          ko: |
+            **동일합니다**: 1200 req / 5 min / API token.
+
+            요금제 차이는 **소비자 측**에 있습니다:
+            - zone당 일일 HTTP 요청 수 (Free 100K vs Pro 10M / mo)
+            - Workers 요청 할당량
+            - KV / R2 / D1 용량
+
+            **운영자 측 API 할당량에는 차이가 없습니다**.
+          pl: |
+            **Jest taki sam**: 1200 żądań / 5 min / token API.
+
+            Różnice między planami dotyczą **strony odbiorców**:
+            - Żądania HTTP na strefę dziennie (Free 100K vs Pro 10M / mies.)
+            - Limit żądań Workers
+            - Pojemność KV / R2 / D1
+
+            **Limit API po stronie operatora się nie różni**.
+          pt-br: |
+            **É a mesma**: 1200 req / 5 min / token de API.
+
+            As diferenças entre planos estão no **lado do consumidor**:
+            - Requisições HTTP / zona / dia (Free 100K vs. Pro 10M / mês)
+            - Cota de requisições dos Workers
+            - Capacidade de KV / R2 / D1
+
+            **Não há diferença na cota de API do lado do operador**.
+          pt-pt: |
+            **É igual**: 1200 pedidos / 5 min / token de API.
+
+            As diferenças entre planos estão do **lado do consumo**:
+            - Pedidos HTTP / zona / dia (Free 100K vs Pro 10M / mês)
+            - Quota de pedidos do Workers
+            - Capacidade de KV / R2 / D1
+
+            **Não há diferença na quota da API do lado do operador**.
         confidence: 10
         reference:
           - docs/3-cloudflare.en.md
@@ -101,6 +339,13 @@ data:
         question:
           cn: "Cloudflare 速率限制的'每用户'是什么意思？"
           en: "What does Cloudflare 'per user' rate limit mean?"
+          de: 'Was bedeutet das Rate Limit „per user“ bei Cloudflare?'
+          es: '¿Qué significa el rate limit ''per user'' de Cloudflare?'
+          ja: 'Cloudflare の「per user」の rate limit とはどういう意味ですか？'
+          ko: 'Cloudflare의 ''per user'' rate limit은 무엇을 의미합니까?'
+          pl: 'Co oznacza w Cloudflare rate limit „per user”?'
+          pt-br: 'O que significa o rate limit "per user" da Cloudflare?'
+          pt-pt: 'O que significa o rate limit «per user» da Cloudflare?'
         answer:
           cn: |
             "每用户" 实际是 **每 API token**，不是 Cloudflare 账号。
@@ -118,6 +363,62 @@ data:
             - CI pattern: one token per job for isolation
 
             Legacy **Global API Key** is one shared key for the whole account — replaced by API tokens. If your CI keeps hitting 429, you might still be on Global API Key.
+          de: |
+            „Per user“ heißt eigentlich **pro API-Token**, nicht pro Cloudflare-Account.
+
+            - **Ein Token = ein eigenes Kontingent von 1200/5min**
+            - Zwei Tokens = zwei unabhängige Kontingente
+            - CI-Muster: ein Token pro Job zur Isolation
+
+            Der alte **Global API Key** ist ein einziger gemeinsamer Schlüssel für den gesamten Account – er wurde durch API-Tokens ersetzt. Wenn deine CI ständig auf 429 läuft, verwendest du möglicherweise noch den Global API Key.
+          es: |
+            "Per user" significa en realidad **por token de API**, no por cuenta de Cloudflare.
+
+            - **Un token = una cuota independiente de 1200/5min**
+            - Dos tokens = dos cuotas independientes
+            - Patrón en CI: un token por job para aislarlos
+
+            La antigua **Global API Key** es una única clave compartida para toda la cuenta, sustituida por los tokens de API. Si tu CI recibe 429 continuamente, puede que sigas usando la Global API Key.
+          ja: |
+            「per user」の実際の意味は、Cloudflare アカウント単位ではなく **API token 単位**です。
+
+            - **1 つの token = 独立した 1200/5min のクォータ 1 つ**
+            - token が 2 つなら、独立したクォータも 2 つ
+            - CI のパターン：ジョブごとに token を 1 つ割り当てて分離します
+
+            旧来の **Global API Key** は、アカウント全体で共有する 1 つのキーで、現在は API token に置き換えられています。CI で 429 が頻発する場合は、まだ Global API Key を使っている可能性があります。
+          ko: |
+            "Per user"는 실제로는 Cloudflare 계정 단위가 아니라 **API token 단위**를 의미합니다.
+
+            - **token 하나 = 독립적인 1200/5min 할당량 하나**
+            - token 두 개 = 독립적인 할당량 두 개
+            - CI 패턴: 격리를 위해 job마다 token 하나를 사용합니다
+
+            기존의 **Global API Key**는 계정 전체가 공유하는 단일 키이며, API token으로 대체되었습니다. CI에서 429가 계속 발생한다면 아직 Global API Key를 사용하고 있을 수 있습니다.
+          pl: |
+            „Per user” w praktyce oznacza **na token API**, a nie na konto Cloudflare.
+
+            - **Jeden token = jeden niezależny limit 1200/5 min**
+            - Dwa tokeny = dwa niezależne limity
+            - Wzorzec w CI: jeden token na job, dla izolacji
+
+            Starszy **Global API Key** to jeden wspólny klucz dla całego konta — zastąpiły go tokeny API. Jeśli Twoje CI ciągle dostaje 429, być może nadal używasz Global API Key.
+          pt-br: |
+            "Per user" na verdade significa **por token de API**, não por conta da Cloudflare.
+
+            - **Um token = uma cota independente de 1200/5min**
+            - Dois tokens = duas cotas independentes
+            - Padrão em CI: um token por job, para isolamento
+
+            A antiga **Global API Key** é uma única chave compartilhada por toda a conta — foi substituída pelos tokens de API. Se o seu CI vive recebendo 429, talvez você ainda esteja usando a Global API Key.
+          pt-pt: |
+            «Per user» significa, na verdade, **por token de API**, não por conta Cloudflare.
+
+            - **Um token = uma quota independente de 1200/5min**
+            - Dois tokens = duas quotas independentes
+            - Padrão em CI: um token por job, para isolamento
+
+            A antiga **Global API Key** é uma única chave partilhada por toda a conta — foi substituída pelos tokens de API. Se o teu CI está sempre a receber 429, talvez ainda estejas a usar a Global API Key.
         confidence: 10
         reference:
           - docs/3-cloudflare.en.md
@@ -127,6 +428,13 @@ data:
         question:
           cn: "Cloudflare Retry-After header 格式？怎么读？"
           en: "Cloudflare Retry-After header format?"
+          de: 'Format des Retry-After-Headers bei Cloudflare?'
+          es: '¿Qué formato tiene la cabecera Retry-After de Cloudflare?'
+          ja: 'Cloudflare の Retry-After ヘッダーの形式は何ですか？'
+          ko: 'Cloudflare Retry-After 헤더의 형식은 무엇입니까?'
+          pl: 'Jaki format ma nagłówek Retry-After w Cloudflare?'
+          pt-br: 'Qual é o formato do header Retry-After da Cloudflare?'
+          pt-pt: 'Qual é o formato do cabeçalho Retry-After da Cloudflare?'
         answer:
           cn: |
             整数秒（如 `Retry-After: 60`）。在 429 响应里有。
@@ -144,6 +452,62 @@ data:
             Only reliable signal: **429 + `Retry-After`**. Watch status, not headers.
 
             If your code reads `X-RateLimit-Remaining` for quota pre-check, that header won't come from Cloudflare.
+          de: |
+            Ganzzahlige Sekunden (z. B. `Retry-After: 60`). In 429-Antworten enthalten.
+
+            **Cloudflare sendet KEINE `X-RateLimit-*` / `X-RateLimit-Reset`** wie GitHub.
+
+            Einziges verlässliches Signal: **429 + `Retry-After`**. Achte auf den Status, nicht auf die Header.
+
+            Wenn dein Code `X-RateLimit-Remaining` für eine Vorprüfung des Kontingents liest: Diesen Header liefert Cloudflare nicht.
+          es: |
+            Segundos en número entero (p. ej., `Retry-After: 60`). Presente en las respuestas 429.
+
+            **Cloudflare NO emite `X-RateLimit-*` / `X-RateLimit-Reset`** como GitHub.
+
+            La única señal fiable: **429 + `Retry-After`**. Vigila el estado, no las cabeceras.
+
+            Si tu código lee `X-RateLimit-Remaining` para comprobar la cuota de antemano, Cloudflare no enviará esa cabecera.
+          ja: |
+            整数の秒数です（例：`Retry-After: 60`）。429 レスポンスに含まれます。
+
+            **Cloudflare は GitHub のような `X-RateLimit-*` / `X-RateLimit-Reset` を返しません**。
+
+            信頼できるシグナルは **429 + `Retry-After`** だけです。ヘッダーではなくステータスを監視してください。
+
+            コードでクォータの事前チェックに `X-RateLimit-Remaining` を読んでいる場合、Cloudflare からはこのヘッダーは返されません。
+          ko: |
+            정수 초 단위입니다 (예: `Retry-After: 60`). 429 응답에 포함됩니다.
+
+            **Cloudflare는 GitHub처럼 `X-RateLimit-*` / `X-RateLimit-Reset`을 보내지 않습니다**.
+
+            신뢰할 수 있는 신호는 **429 + `Retry-After`**뿐입니다. 헤더가 아니라 상태 코드를 확인해야 합니다.
+
+            코드가 할당량 사전 확인을 위해 `X-RateLimit-Remaining`을 읽는다면, Cloudflare는 해당 헤더를 보내지 않습니다.
+          pl: |
+            Liczba całkowita sekund (np. `Retry-After: 60`). Występuje w odpowiedziach 429.
+
+            **Cloudflare NIE wysyła `X-RateLimit-*` / `X-RateLimit-Reset`**, w przeciwieństwie do GitHuba.
+
+            Jedyny wiarygodny sygnał: **429 + `Retry-After`**. Obserwuj status, nie nagłówki.
+
+            Jeśli Twój kod odczytuje `X-RateLimit-Remaining`, aby wstępnie sprawdzić limit, to Cloudflare nie przyśle tego nagłówka.
+          pt-br: |
+            Segundos em número inteiro (ex.: `Retry-After: 60`). Presente nas respostas 429.
+
+            **A Cloudflare NÃO envia `X-RateLimit-*` / `X-RateLimit-Reset`** como o GitHub.
+
+            O único sinal confiável: **429 + `Retry-After`**. Observe o status, não os headers.
+
+            Se o seu código lê `X-RateLimit-Remaining` para pré-verificar a cota, saiba que esse header não virá da Cloudflare.
+          pt-pt: |
+            Segundos em número inteiro (ex.: `Retry-After: 60`). Presente nas respostas 429.
+
+            **A Cloudflare NÃO emite `X-RateLimit-*` / `X-RateLimit-Reset`** como o GitHub.
+
+            O único sinal fiável: **429 + `Retry-After`**. Vigia o estado, não os cabeçalhos.
+
+            Se o teu código lê `X-RateLimit-Remaining` para verificar previamente a quota, esse cabeçalho não virá da Cloudflare.
         confidence: 9
         reference:
           - docs/3-cloudflare.en.md
@@ -152,11 +516,25 @@ data:
   - name:
       en: cf-mitigated recovery
       cn: cf-mitigated 恢复
+      de: 'Wiederherstellung nach cf-mitigated'
+      es: 'recuperación tras cf-mitigated'
+      ja: 'cf-mitigated からの復旧'
+      ko: 'cf-mitigated 복구'
+      pl: 'wychodzenie z blokady cf-mitigated'
+      pt-br: 'recuperação de cf-mitigated'
+      pt-pt: 'recuperação de cf-mitigated'
     qa:
       - id: cloudflare-cf-mitigated-recovery
         question:
           cn: "cf-mitigated 被 Cloudflare 挡住怎么恢复？"
           en: "How to recover from Cloudflare cf-mitigated block?"
+          de: 'Wie hebt man eine Cloudflare-Blockade mit cf-mitigated wieder auf?'
+          es: '¿Cómo recuperarse de un bloqueo cf-mitigated de Cloudflare?'
+          ja: 'Cloudflare の cf-mitigated ブロックから復旧するにはどうすればよいですか？'
+          ko: 'Cloudflare cf-mitigated 차단에서 복구하려면 어떻게 해야 합니까?'
+          pl: 'Jak wyjść z blokady cf-mitigated w Cloudflare?'
+          pt-br: 'Como se recuperar de um bloqueio cf-mitigated da Cloudflare?'
+          pt-pt: 'Como recuperar de um bloqueio cf-mitigated da Cloudflare?'
         answer:
           cn: |
             **别自动重试**。cf-mitigated 是 Cloudflare WAF / Bot Management 在**模式匹配**——同模式重试只会一直被挡。
@@ -182,6 +560,90 @@ data:
             5. **Switch network** — same IP may keep getting flagged
 
             **`cf-mitigated: block` has no recovery path** — must change client identity (UA, IP) or pattern.
+          de: |
+            **Kein automatischer Retry**. cf-mitigated ist die **Mustererkennung** von Cloudflares WAF / Bot Management – gleiches Muster = gleiche Blockade.
+
+            **Schritte zur Behebung** (nach Priorität):
+
+            1. **Drosseln + Jitter hinzufügen** — exakte 1-Sekunden-Intervalle lösen die Erkennung aus; füge menschenähnlichen Jitter hinzu (zufällig 0.5-2s)
+            2. **User-Agent ändern** — `python-requests/2.31.0`, `curl/8.4.0` sind eindeutige Signale; echte Browser senden `Mozilla/5.0 ...`
+            3. **IP rotieren** — Rechenzentrums-IPs, Tor-Exits, Residential Proxies mit schlechter Vorgeschichte
+            4. **Challenge lösen** — bei `cf-mitigated: challenge` (nicht `block`) das CAPTCHA / die JS-Challenge absolvieren
+            5. **Netzwerk wechseln** — dieselbe IP wird möglicherweise weiterhin markiert
+
+            **Für `cf-mitigated: block` gibt es keinen Weg zur Wiederherstellung** – du musst die Client-Identität (UA, IP) oder das Muster ändern.
+          es: |
+            **No reintentes automáticamente**. cf-mitigated es la **detección de patrones** del WAF / Bot Management de Cloudflare: mismo patrón = mismo bloqueo.
+
+            **Pasos para recuperarte** (por orden de prioridad):
+
+            1. **Reduce el ritmo y añade jitter** — los intervalos exactos de 1 segundo activan la detección; añade un jitter similar al humano (aleatorio de 0.5-2s)
+            2. **Cambia el User-Agent** — `python-requests/2.31.0` y `curl/8.4.0` te delatan claramente; los navegadores reales envían `Mozilla/5.0 ...`
+            3. **Rota la IP** — IP de centros de datos, nodos de salida de Tor, proxies residenciales con mal historial
+            4. **Resuelve el challenge** — con `cf-mitigated: challenge` (no `block`), completa el CAPTCHA / JS challenge
+            5. **Cambia de red** — la misma IP puede seguir marcada
+
+            **`cf-mitigated: block` no tiene vía de recuperación**: hay que cambiar la identidad del cliente (UA, IP) o el patrón.
+          ja: |
+            **自動リトライはしないでください**。cf-mitigated は Cloudflare の WAF / Bot Management による**パターンマッチング**で、同じパターンなら同じようにブロックされます。
+
+            **復旧手順**（優先順）：
+
+            1. **速度を落とし、jitter を加える** — 正確な 1 秒間隔は検知の原因になります。人間らしい jitter（ランダムに 0.5〜2 秒）を加えます
+            2. **User-Agent を変更する** — `python-requests/2.31.0` や `curl/8.4.0` はあからさまなシグナルです。実際のブラウザは `Mozilla/5.0 ...` を送ります
+            3. **IP をローテーションする** — データセンターの IP、Tor の出口ノード、評判の悪い residential proxy が対象になります
+            4. **チャレンジを解く** — `cf-mitigated: challenge`（`block` ではない）の場合は、CAPTCHA／JS チャレンジを完了します
+            5. **ネットワークを切り替える** — 同じ IP は繰り返しフラグが付くことがあります
+
+            **`cf-mitigated: block` には復旧手段がありません** — クライアントの識別情報（UA、IP）かアクセスパターンを変える必要があります。
+          ko: |
+            **자동 재시도하지 마십시오**. cf-mitigated는 Cloudflare WAF / Bot Management의 **패턴 매칭** 결과이므로, 같은 패턴이면 같은 차단이 발생합니다.
+
+            **복구 단계** (우선순위 순):
+
+            1. **속도를 늦추고 jitter 추가** — 정확한 1초 간격은 탐지를 유발하므로, 사람처럼 보이는 jitter(0.5-2초 무작위)를 추가합니다
+            2. **User-Agent 변경** — `python-requests/2.31.0`, `curl/8.4.0`은 그대로 드러나는 신호이며, 실제 브라우저는 `Mozilla/5.0 ...`을 보냅니다
+            3. **IP 교체** — 데이터센터 IP, Tor 출구 노드, 평판이 나쁜 residential proxy가 문제가 됩니다
+            4. **Challenge 해결** — `cf-mitigated: challenge`(`block`이 아닌 경우)라면 CAPTCHA / JS challenge를 완료합니다
+            5. **네트워크 전환** — 같은 IP는 계속 탐지될 수 있습니다
+
+            **`cf-mitigated: block`은 복구 경로가 없습니다** — 클라이언트 식별 정보(UA, IP)나 패턴을 반드시 바꿔야 합니다.
+          pl: |
+            **Nie ponawiaj automatycznie**. cf-mitigated to **dopasowywanie wzorców** przez WAF / Bot Management Cloudflare — ten sam wzorzec = ta sama blokada.
+
+            **Kroki naprawcze** (według priorytetu):
+
+            1. **Zwolnij i dodaj jitter** — idealne odstępy co 1 sekundę uruchamiają detekcję; dodaj jitter przypominający zachowanie człowieka (losowo 0.5-2s)
+            2. **Zmień User-Agent** — `python-requests/2.31.0`, `curl/8.4.0` to jawne sygnały; prawdziwe przeglądarki wysyłają `Mozilla/5.0 ...`
+            3. **Zmień IP** — problemem bywają adresy IP centrów danych, węzły wyjściowe Tor i proxy rezydencjalne o złej reputacji
+            4. **Rozwiąż challenge** — przy `cf-mitigated: challenge` (nie `block`) przejdź CAPTCHA / JS challenge
+            5. **Zmień sieć** — ten sam IP może być nadal oznaczany
+
+            **Z `cf-mitigated: block` nie ma drogi wyjścia** — trzeba zmienić tożsamość klienta (UA, IP) albo wzorzec.
+          pt-br: |
+            **Não faça retry automático**. O cf-mitigated é o **reconhecimento de padrões** do WAF / Bot Management da Cloudflare — mesmo padrão = mesmo bloqueio.
+
+            **Passos de recuperação** (em ordem de prioridade):
+
+            1. **Diminua o ritmo + adicione jitter** — intervalos perfeitos de 1 segundo disparam a detecção; adicione um jitter de aparência humana (aleatório, 0.5-2s)
+            2. **Troque o User-Agent** — `python-requests/2.31.0` e `curl/8.4.0` são sinais evidentes; navegadores reais enviam `Mozilla/5.0 ...`
+            3. **Rotacione o IP** — IPs de datacenter, nós de saída Tor, proxies residenciais com histórico ruim
+            4. **Resolva o desafio** — para `cf-mitigated: challenge` (não `block`), complete o CAPTCHA / desafio JS
+            5. **Troque de rede** — o mesmo IP pode continuar sendo sinalizado
+
+            **`cf-mitigated: block` não tem caminho de recuperação** — é preciso mudar a identidade do cliente (UA, IP) ou o padrão.
+          pt-pt: |
+            **Não repitas automaticamente**. O cf-mitigated resulta do **reconhecimento de padrões** do WAF / Bot Management da Cloudflare — mesmo padrão = mesmo bloqueio.
+
+            **Passos de recuperação** (por ordem de prioridade):
+
+            1. **Abranda + adiciona jitter** — intervalos perfeitos de 1 segundo desencadeiam a deteção; adiciona um jitter semelhante ao humano (aleatório, 0.5-2s)
+            2. **Muda o User-Agent** — `python-requests/2.31.0` e `curl/8.4.0` são sinais evidentes; os browsers reais enviam `Mozilla/5.0 ...`
+            3. **Roda o IP** — IPs de datacenter, nós de saída Tor, proxies residenciais com mau historial
+            4. **Resolve o desafio** — para `cf-mitigated: challenge` (não `block`), completa o CAPTCHA / desafio JS
+            5. **Muda de rede** — o mesmo IP pode continuar a ser assinalado
+
+            **`cf-mitigated: block` não tem forma de recuperação** — tens de mudar a identidade do cliente (UA, IP) ou o padrão.
         confidence: 9
         reference:
           - docs/3-cloudflare.en.md
@@ -191,6 +653,13 @@ data:
         question:
           cn: "Cloudflare 返回 403 但没有 cf-mitigated header 是什么意思？"
           en: "Cloudflare 403 with no cf-mitigated header — what does it mean?"
+          de: 'Cloudflare 403 ohne cf-mitigated-Header – was bedeutet das?'
+          es: 'Un 403 de Cloudflare sin cabecera cf-mitigated: ¿qué significa?'
+          ja: 'cf-mitigated ヘッダーのない Cloudflare の 403 は何を意味しますか？'
+          ko: 'cf-mitigated 헤더가 없는 Cloudflare 403은 무엇을 의미합니까?'
+          pl: 'Cloudflare 403 bez nagłówka cf-mitigated — co to oznacza?'
+          pt-br: '403 da Cloudflare sem o header cf-mitigated — o que significa?'
+          pt-pt: '403 da Cloudflare sem cabeçalho cf-mitigated — o que significa?'
         answer:
           cn: |
             几种可能：
@@ -214,6 +683,83 @@ data:
             - Get `cf-ray` header, give to CF support
             - Check Cloudflare dashboard → Security → Events for which rule fired
             - Check zone state (DNS correct, SSL cert valid)
+          de: |
+            Mehrere Möglichkeiten:
+
+            1. **Rate-Limit-Regel auf Zonenebene ausgelöst** — die Regel deiner Domain; 403 / 429 + `Retry-After`, kein `cf-mitigated`
+            2. **Benutzerdefinierte WAF-Regel ausgelöst** — die WAF-Regeln deiner Domain (IP zulassen/blockieren, eigene Regeln)
+            3. **Problem mit dem Status von Cloudflare-Account/Zone** — Zone gesperrt, Konfigurationsfehler usw.
+
+            Schritte zum Debuggen:
+            - Den Header `cf-ray` auslesen und an den CF-Support weitergeben
+            - Im Cloudflare-Dashboard unter Security → Events prüfen, welche Regel ausgelöst wurde
+            - Status der Zone prüfen (DNS korrekt, SSL-Zertifikat gültig)
+          es: |
+            Hay varias posibilidades:
+
+            1. **Se ha activado una regla de rate limit a nivel de zona** — una regla de tu dominio; 403 / 429 + `Retry-After`, sin `cf-mitigated`
+            2. **Se ha activado una regla personalizada del WAF** — las reglas del WAF de tu dominio (permitir/bloquear IP, reglas personalizadas)
+            3. **Problema con el estado de la cuenta o zona de Cloudflare** — zona suspendida, error de configuración, etc.
+
+            Pasos para depurar:
+            - Obtén la cabecera `cf-ray` y envíasela al soporte de CF
+            - Revisa el panel de Cloudflare → Security → Events para ver qué regla se ha activado
+            - Comprueba el estado de la zona (DNS correcto, certificado SSL válido)
+          ja: |
+            いくつかの可能性があります。
+
+            1. **zone レベルの rate limit ルールが発動した** — 自分のドメインのルールです。403 / 429 + `Retry-After` が返り、`cf-mitigated` はありません
+            2. **WAF カスタムルールが発動した** — 自分のドメインの WAF ルールです（IP の許可／ブロック、カスタムルール）
+            3. **Cloudflare のアカウント／zone の状態の問題** — zone の停止、設定ミスなど
+
+            デバッグ手順：
+            - `cf-ray` ヘッダーを取得し、CF サポートに伝えます
+            - Cloudflare ダッシュボード → Security → Events で、どのルールが発動したかを確認します
+            - zone の状態を確認します（DNS が正しいか、SSL 証明書が有効か）
+          ko: |
+            몇 가지 가능성이 있습니다:
+
+            1. **Zone 수준 rate limit 규칙 발동** — 도메인에 설정한 규칙이며, 403 / 429 + `Retry-After`이고 `cf-mitigated`는 없습니다
+            2. **WAF 커스텀 규칙 발동** — 도메인의 WAF 규칙 (IP 허용/차단, 커스텀 규칙)
+            3. **Cloudflare 계정/zone 상태 문제** — zone 정지, 설정 오류 등
+
+            디버깅 단계:
+            - `cf-ray` 헤더를 확인해 CF 지원팀에 전달합니다
+            - Cloudflare 대시보드 → Security → Events에서 어떤 규칙이 발동했는지 확인합니다
+            - zone 상태를 확인합니다 (DNS 정확성, SSL 인증서 유효성)
+          pl: |
+            Możliwych przyczyn jest kilka:
+
+            1. **Zadziałała reguła rate limit na poziomie strefy** — reguła Twojej domeny; 403 / 429 + `Retry-After`, bez `cf-mitigated`
+            2. **Zadziałała niestandardowa reguła WAF** — reguły WAF Twojej domeny (zezwalanie/blokowanie IP, reguły niestandardowe)
+            3. **Problem ze stanem konta/strefy Cloudflare** — zawieszona strefa, błąd konfiguracji itp.
+
+            Kroki diagnostyczne:
+            - Pobierz nagłówek `cf-ray` i przekaż go do wsparcia CF
+            - Sprawdź w panelu Cloudflare → Security → Events, która reguła zadziałała
+            - Sprawdź stan strefy (poprawny DNS, ważny certyfikat SSL)
+          pt-br: |
+            Há várias possibilidades:
+
+            1. **Regra de rate limit da zona acionada** — regra do seu domínio; 403 / 429 + `Retry-After`, sem `cf-mitigated`
+            2. **Regra personalizada do WAF acionada** — regras de WAF do seu domínio (permitir/bloquear IP, regras personalizadas)
+            3. **Problema no estado da conta/zona da Cloudflare** — zona suspensa, erro de configuração etc.
+
+            Passos de depuração:
+            - Pegue o header `cf-ray` e envie ao suporte da CF
+            - Confira no dashboard da Cloudflare → Security → Events qual regra foi disparada
+            - Verifique o estado da zona (DNS correto, certificado SSL válido)
+          pt-pt: |
+            Há várias possibilidades:
+
+            1. **Foi acionada uma regra de rate limit ao nível da zona** — uma regra do teu domínio; 403 / 429 + `Retry-After`, sem `cf-mitigated`
+            2. **Foi acionada uma regra WAF personalizada** — as regras WAF do teu domínio (permissão/bloqueio de IPs, regras personalizadas)
+            3. **Problema no estado da conta/zona Cloudflare** — zona suspensa, erro de configuração, etc.
+
+            Passos de depuração:
+            - Obtém o cabeçalho `cf-ray` e envia-o ao suporte da CF
+            - Consulta o painel da Cloudflare → Security → Events para ver que regra foi acionada
+            - Verifica o estado da zona (DNS correto, certificado SSL válido)
         confidence: 7
         reference:
           - docs/3-cloudflare.en.md
@@ -221,11 +767,25 @@ data:
   - name:
       en: comparison
       cn: 对比
+      de: 'Vergleich'
+      es: 'comparativa'
+      ja: '比較'
+      ko: '비교'
+      pl: 'porównanie'
+      pt-br: 'comparação'
+      pt-pt: 'comparação'
     qa:
       - id: cloudflare-vs-aws-cloudfront
         question:
           cn: "Cloudflare 还是 AWS CloudFront？"
           en: "Cloudflare or AWS CloudFront?"
+          de: 'Cloudflare oder AWS CloudFront?'
+          es: '¿Cloudflare o AWS CloudFront?'
+          ja: 'Cloudflare と AWS CloudFront のどちらを選ぶべきですか？'
+          ko: 'Cloudflare와 AWS CloudFront 중 무엇을 선택해야 합니까?'
+          pl: 'Cloudflare czy AWS CloudFront?'
+          pt-br: 'Cloudflare ou AWS CloudFront?'
+          pt-pt: 'Cloudflare ou AWS CloudFront?'
         answer:
           cn: |
             不同优化目标。
@@ -257,6 +817,111 @@ data:
             - Best for: AWS-centric stacks
 
             **HTTP serving isn't rate-limited** by either. Difference is in management API calls (cache invalidation, distribution creation). Cloudflare's API is friendlier; AWS's is stricter.
+          de: |
+            Unterschiedliche Optimierungsziele.
+
+            **Cloudflare punktet bei DX + globaler Reichweite**:
+            - Einrichtung mit einem Klick, Free Tier, Anycast in mehr als 200 Städten
+            - Integrierter kostenloser DDoS-Schutz
+            - Edge Computing mit Workers, S3-kompatibler Speicher R2, KV mit niedriger Latenz
+            - Am besten für: Greenfield, Multi-Cloud, Edge-first
+
+            **AWS CloudFront punktet bei der AWS-Integration**:
+            - Nativ, wenn du bereits auf AWS bist (S3, Lambda, IAM, ACM)
+            - Signierte S3-URLs, Lambda@Edge, AWS Shield Advanced
+            - Am besten für: AWS-zentrierte Stacks
+
+            **Die HTTP-Auslieferung unterliegt** bei keinem von beiden einem Rate Limit. Der Unterschied liegt bei den Aufrufen der Management-API (Cache-Invalidierung, Erstellen von Distributions). Die API von Cloudflare ist großzügiger, die von AWS strenger.
+          es: |
+            Están optimizados para objetivos distintos.
+
+            **Cloudflare gana en DX y alcance global**:
+            - Configuración en un clic, plan gratuito, anycast en más de 200 ciudades
+            - DDoS integrado y gratuito
+            - Edge computing con Workers, almacenamiento R2 compatible con S3, KV de baja latencia
+            - Ideal para: proyectos nuevos, multi-cloud, edge-first
+
+            **AWS CloudFront gana en integración con AWS**:
+            - Nativo si ya estás en AWS (S3, Lambda, IAM, ACM)
+            - URL firmadas de S3, Lambda@Edge, AWS Shield Advanced
+            - Ideal para: stacks centrados en AWS
+
+            Ninguno de los dos **aplica rate limit al servicio HTTP**. La diferencia está en las llamadas a la API de gestión (invalidación de caché, creación de distribuciones). La API de Cloudflare es más permisiva y cómoda; la de AWS es más estricta.
+          ja: |
+            最適化の目標が異なります。
+
+            **Cloudflare は DX とグローバルな到達範囲で優れています**：
+            - ワンクリックで設定でき、無料枠があり、200 以上の都市の anycast を使えます
+            - 無料の DDoS 対策が組み込まれています
+            - Workers のエッジコンピューティング、S3 互換の R2 ストレージ、低レイテンシの KV
+            - 向いている用途：新規構築、マルチクラウド、エッジファースト
+
+            **AWS CloudFront は AWS との統合で優れています**：
+            - すでに AWS を使っていればネイティブに連携できます（S3、Lambda、IAM、ACM）
+            - S3 の署名付き URL、Lambda@Edge、AWS Shield Advanced
+            - 向いている用途：AWS 中心のスタック
+
+            **HTTP 配信には、どちらも rate limit がありません**。違いは管理 API の呼び出し（キャッシュの無効化、ディストリビューションの作成）にあります。Cloudflare の API のほうが使いやすく、AWS のほうが制限が厳しいです。
+          ko: |
+            최적화 목표가 서로 다릅니다.
+
+            **Cloudflare는 DX와 글로벌 커버리지에서 우세합니다**:
+            - 원클릭 설정, 무료 티어, 200개 이상 도시의 anycast
+            - 기본 내장된 무료 DDoS 방어
+            - Workers 엣지 컴퓨팅, R2 S3 호환 스토리지, 저지연 KV
+            - 적합한 경우: 신규 프로젝트, 멀티 클라우드, edge-first
+
+            **AWS CloudFront는 AWS 통합에서 우세합니다**:
+            - 이미 AWS를 사용 중이라면 네이티브로 연동됩니다 (S3, Lambda, IAM, ACM)
+            - S3 서명 URL, Lambda@Edge, AWS Shield Advanced
+            - 적합한 경우: AWS 중심 스택
+
+            두 서비스 모두 **HTTP 서빙에는 rate limit이 없습니다**. 차이는 관리 API 호출(캐시 무효화, 배포 생성)에 있습니다. Cloudflare의 API는 더 관대하고, AWS의 API는 더 엄격합니다.
+          pl: |
+            Są zoptymalizowane pod różne cele.
+
+            **Cloudflare wygrywa DX i globalnym zasięgiem**:
+            - Konfiguracja jednym kliknięciem, darmowy plan, anycast w ponad 200 miastach
+            - Wbudowana darmowa ochrona DDoS
+            - Obliczenia na brzegu w Workers, magazyn R2 zgodny z S3, KV o niskich opóźnieniach
+            - Najlepszy dla: nowych projektów, multi-cloud, podejścia edge-first
+
+            **AWS CloudFront wygrywa integracją z AWS**:
+            - Natywny, jeśli już korzystasz z AWS (S3, Lambda, IAM, ACM)
+            - Podpisane adresy URL S3, Lambda@Edge, AWS Shield Advanced
+            - Najlepszy dla: stosów opartych na AWS
+
+            **Serwowanie HTTP nie podlega rate limit** w żadnym z nich. Różnica dotyczy wywołań API zarządzającego (unieważnianie cache, tworzenie dystrybucji). API Cloudflare jest przyjaźniejsze, a API AWS bardziej restrykcyjne.
+          pt-br: |
+            Eles são otimizados para objetivos diferentes.
+
+            **A Cloudflare ganha em DX + alcance global**:
+            - Configuração em um clique, plano gratuito, anycast em mais de 200 cidades
+            - Proteção DDoS gratuita integrada
+            - Edge compute com Workers, armazenamento R2 compatível com S3, KV de baixa latência
+            - Ideal para: projetos novos, multi-cloud, edge-first
+
+            **O AWS CloudFront ganha na integração com a AWS**:
+            - Nativo se você já está na AWS (S3, Lambda, IAM, ACM)
+            - URLs assinadas do S3, Lambda@Edge, AWS Shield Advanced
+            - Ideal para: stacks centradas na AWS
+
+            **O serviço de conteúdo HTTP não tem rate limit** em nenhum dos dois. A diferença está nas chamadas à API de gerenciamento (invalidação de cache, criação de distribuições). A API da Cloudflare é mais amigável; a da AWS é mais rígida.
+          pt-pt: |
+            Têm objetivos de otimização diferentes.
+
+            **A Cloudflare ganha em DX + alcance global**:
+            - Configuração com um clique, plano gratuito, anycast em mais de 200 cidades
+            - Proteção DDoS gratuita incluída
+            - Edge computing com Workers, armazenamento R2 compatível com S3, KV de baixa latência
+            - Ideal para: projetos de raiz, multi-cloud, arquiteturas edge-first
+
+            **O AWS CloudFront ganha na integração com a AWS**:
+            - Nativo se já estiveres na AWS (S3, Lambda, IAM, ACM)
+            - URLs assinados do S3, Lambda@Edge, AWS Shield Advanced
+            - Ideal para: stacks centradas na AWS
+
+            Em nenhum dos dois **o serviço de HTTP está sujeito a rate limit**. A diferença está nas chamadas à API de gestão (invalidação de cache, criação de distribuições). A API da Cloudflare é mais amigável; a da AWS é mais restritiva.
         confidence: 8
         reference:
           - docs/3-cloudflare.en.md
@@ -264,11 +929,25 @@ data:
   - name:
       en: not covered here (separate features)
       cn: 不在本文（独立功能）
+      de: 'hier nicht behandelt (eigene Funktionen)'
+      es: 'no se trata aquí (funciones independientes)'
+      ja: '本ドキュメントの対象外（別機能）'
+      ko: '여기에서 다루지 않는 내용 (별도 기능)'
+      pl: 'nieomówione tutaj (osobne funkcje)'
+      pt-br: 'não abordado aqui (recursos separados)'
+      pt-pt: 'não abordado aqui (funcionalidades à parte)'
     qa:
       - id: cloudflare-not-covered-ddos
         question:
           cn: "Cloudflare DDoS 防护是怎么样的？和速率限制是一回事吗？"
           en: "Cloudflare DDoS protection — same as rate limiting?"
+          de: 'Cloudflare DDoS-Schutz – dasselbe wie Rate Limiting?'
+          es: 'Protección DDoS de Cloudflare: ¿es lo mismo que el rate limiting?'
+          ja: 'Cloudflare の DDoS 保護はレート制限と同じものですか？'
+          ko: 'Cloudflare DDoS 보호는 rate limiting과 같은 것입니까?'
+          pl: 'Ochrona DDoS w Cloudflare — czy to to samo co rate limiting?'
+          pt-br: 'Proteção DDoS da Cloudflare: é a mesma coisa que rate limiting?'
+          pt-pt: 'A proteção DDoS da Cloudflare é o mesmo que rate limiting?'
         answer:
           cn: |
             **不是一回事**。DDoS 防护是独立的一层，**不在速率限制范围内**。
@@ -286,6 +965,62 @@ data:
             - **Difference from rate limiting**: DDoS protection = "absorb malicious traffic"; rate limiting = "control quota of normal requests"
 
             Full docs: [Cloudflare DDoS protection](https://developers.cloudflare.com/ddos-protection/about/)
+          de: |
+            **Nicht dasselbe**. Der DDoS-Schutz ist eine eigene Schicht, **außerhalb des Rate Limiting**.
+
+            - **L3/L4-Netzwerk-DDoS**: wird automatisch abgefangen, in jedem Cloudflare-Plan enthalten
+            - **L7-Anwendungs-DDoS**: wird über WAF / Rate Limiting Rules konfiguriert
+            - **Unterschied zum Rate Limiting**: DDoS-Schutz = „bösartigen Traffic abfangen“; Rate Limiting = „Kontingent normaler Requests steuern“
+
+            Vollständige Dokumentation: [Cloudflare DDoS protection](https://developers.cloudflare.com/ddos-protection/about/)
+          es: |
+            **No es lo mismo**. La protección DDoS es una capa aparte, **al margen del rate limiting**.
+
+            - **DDoS de red L3/L4**: se absorbe automáticamente, incluida en cualquier plan de Cloudflare
+            - **DDoS de aplicación L7**: se configura mediante WAF / Rate Limiting Rules
+            - **Diferencia con el rate limiting**: protección DDoS = «absorber tráfico malicioso»; rate limiting = «controlar la cuota de las peticiones normales»
+
+            Documentación completa: [Cloudflare DDoS protection](https://developers.cloudflare.com/ddos-protection/about/)
+          ja: |
+            **同じではありません**。DDoS 保護は**レート制限の外側**にある別のレイヤーです。
+
+            - **L3/L4 ネットワーク DDoS**：自動的に吸収されます。どの Cloudflare プランにも含まれます
+            - **L7 アプリケーション DDoS**：WAF / Rate Limiting Rules で設定します
+            - **レート制限との違い**：DDoS 保護は「悪意のあるトラフィックを吸収する」もの、レート制限は「通常のリクエストの割り当てを管理する」ものです
+
+            詳しいドキュメント：[Cloudflare DDoS protection](https://developers.cloudflare.com/ddos-protection/about/)
+          ko: |
+            **같지 않습니다**. DDoS 보호는 **rate limiting과는 별개인** 계층입니다.
+
+            - **L3/L4 네트워크 DDoS**: 자동으로 흡수되며 모든 Cloudflare 플랜에 포함됩니다
+            - **L7 애플리케이션 DDoS**: WAF / Rate Limiting Rules를 통해 설정합니다
+            - **rate limiting과의 차이**: DDoS 보호 = "악성 트래픽 흡수", rate limiting = "정상 요청의 쿼터 제어"
+
+            전체 문서: [Cloudflare DDoS protection](https://developers.cloudflare.com/ddos-protection/about/)
+          pl: |
+            **To nie to samo**. Ochrona DDoS to osobna warstwa, działająca **poza rate limitingiem**.
+
+            - **Sieciowe ataki DDoS L3/L4**: absorbowane automatycznie, w każdym planie Cloudflare
+            - **Aplikacyjne ataki DDoS L7**: konfigurowane przez WAF / Rate Limiting Rules
+            - **Różnica względem rate limitingu**: ochrona DDoS = „pochłanianie złośliwego ruchu”; rate limiting = „kontrola limitu zwykłych żądań”
+
+            Pełna dokumentacja: [Cloudflare DDoS protection](https://developers.cloudflare.com/ddos-protection/about/)
+          pt-br: |
+            **Não é a mesma coisa**. A proteção DDoS é uma camada separada, **fora do rate limiting**.
+
+            - **DDoS de rede L3/L4**: absorvido automaticamente, incluído em qualquer plano da Cloudflare
+            - **DDoS de aplicação L7**: configurado via WAF / Rate Limiting Rules
+            - **Diferença para o rate limiting**: proteção DDoS = "absorver tráfego malicioso"; rate limiting = "controlar a cota de requisições normais"
+
+            Documentação completa: [Proteção DDoS da Cloudflare](https://developers.cloudflare.com/ddos-protection/about/)
+          pt-pt: |
+            **Não é o mesmo**. A proteção DDoS é uma camada à parte, **fora do rate limiting**.
+
+            - **DDoS de rede L3/L4**: absorvido automaticamente, incluído em qualquer plano da Cloudflare
+            - **DDoS de aplicação L7**: configurado através de WAF / Rate Limiting Rules
+            - **Diferença em relação ao rate limiting**: proteção DDoS = «absorver tráfego malicioso»; rate limiting = «controlar a quota dos pedidos normais»
+
+            Documentação completa: [Cloudflare DDoS protection](https://developers.cloudflare.com/ddos-protection/about/)
         confidence: 9
         reference:
           - https://developers.cloudflare.com/ddos-protection/about/
@@ -294,6 +1029,13 @@ data:
         question:
           cn: "Cloudflare Bot Management 产品怎么选？"
           en: "Cloudflare Bot Management products — which to choose?"
+          de: 'Cloudflare-Produkte für Bot Management – welches wählen?'
+          es: 'Productos de Bot Management de Cloudflare: ¿cuál elegir?'
+          ja: 'Cloudflare の Bot Management 製品はどれを選べばよいですか？'
+          ko: 'Cloudflare Bot Management 제품 중 어느 것을 선택해야 합니까?'
+          pl: 'Produkty Cloudflare Bot Management — który wybrać?'
+          pt-br: 'Produtos de Bot Management da Cloudflare: qual escolher?'
+          pt-pt: 'Produtos de Bot Management da Cloudflare: qual escolher?'
         answer:
           cn: |
             三个 Bot Management 产品，**默认都不开**：
@@ -315,6 +1057,76 @@ data:
             All three relate to `cf-mitigated: bot`. Pick by plan + needs.
 
             Full comparison: [Bot Management docs](https://developers.cloudflare.com/bots/)
+          de: |
+            Drei Bot-Management-Produkte, **alle standardmäßig deaktiviert**:
+
+            - **Bot Fight Mode** — in Free enthalten; grundlegender Bot-Schutz
+            - **Super Bot Fight Mode** — Pro / Business; aggressiver (unterscheidet verified / likely / definitely bot)
+            - **Bot Management for Enterprise** — nur Enterprise; erweitert (ML-Scoring, Abrechnung pro Request)
+
+            Alle drei hängen mit `cf-mitigated: bot` zusammen. Wähle nach Plan und Bedarf.
+
+            Vollständiger Vergleich: [Bot Management docs](https://developers.cloudflare.com/bots/)
+          es: |
+            Hay tres productos de Bot Management, **todos desactivados por defecto**:
+
+            - **Bot Fight Mode**: incluido en Free; protección anti-bot básica
+            - **Super Bot Fight Mode**: Pro / Business; más agresivo (clasifica en verified / likely / definitely bot)
+            - **Bot Management for Enterprise**: solo Enterprise; avanzado (puntuación con ML, facturación por petición)
+
+            Los tres están relacionados con `cf-mitigated: bot`. Elige según tu plan y tus necesidades.
+
+            Comparativa completa: [Bot Management docs](https://developers.cloudflare.com/bots/)
+          ja: |
+            Bot Management 製品は 3 つあり、**すべてデフォルトでは無効**です。
+
+            - **Bot Fight Mode** — Free に含まれる基本的なボット対策
+            - **Super Bot Fight Mode** — Pro / Business 向け。より積極的（verified / likely / definitely bot に分類）
+            - **Bot Management for Enterprise** — Enterprise 限定。高度な機能（ML スコアリング、リクエスト単位の課金）
+
+            3 つとも `cf-mitigated: bot` に関係します。プランとニーズに応じて選んでください。
+
+            詳しい比較：[Bot Management docs](https://developers.cloudflare.com/bots/)
+          ko: |
+            Bot Management 제품은 세 가지이며 **모두 기본적으로 꺼져 있습니다**.
+
+            - **Bot Fight Mode** — Free에 포함되며 기본적인 봇 차단 기능을 제공합니다
+            - **Super Bot Fight Mode** — Pro / Business용이며 더 적극적입니다(verified / likely / definitely bot으로 분류)
+            - **Bot Management for Enterprise** — Enterprise 전용이며 고급 기능(ML 스코어링, 요청당 과금)을 제공합니다
+
+            세 제품 모두 `cf-mitigated: bot`과 관련이 있습니다. 플랜과 필요에 따라 선택하시면 됩니다.
+
+            전체 비교: [Bot Management docs](https://developers.cloudflare.com/bots/)
+          pl: |
+            Trzy produkty Bot Management, **wszystkie domyślnie wyłączone**:
+
+            - **Bot Fight Mode** — dostępny w planie Free; podstawowa ochrona przed botami
+            - **Super Bot Fight Mode** — Pro / Business; bardziej agresywny (dzieli ruch na verified / likely / definitely bot)
+            - **Bot Management for Enterprise** — tylko Enterprise; zaawansowany (scoring ML, rozliczanie za żądanie)
+
+            Wszystkie trzy wiążą się z `cf-mitigated: bot`. Wybierz według planu i potrzeb.
+
+            Pełne porównanie: [Bot Management docs](https://developers.cloudflare.com/bots/)
+          pt-br: |
+            Três produtos de Bot Management, **todos desativados por padrão**:
+
+            - **Bot Fight Mode** — incluído no Free; proteção básica contra bots
+            - **Super Bot Fight Mode** — Pro / Business; mais agressivo (classifica como verified / likely / definitely bot)
+            - **Bot Management for Enterprise** — apenas Enterprise; avançado (pontuação por ML, cobrança por requisição)
+
+            Os três se relacionam com `cf-mitigated: bot`. Escolha conforme o plano e as necessidades.
+
+            Comparação completa: [Documentação do Bot Management](https://developers.cloudflare.com/bots/)
+          pt-pt: |
+            Três produtos de Bot Management, **todos desativados por predefinição**:
+
+            - **Bot Fight Mode** — incluído no Free; anti-bot básico
+            - **Super Bot Fight Mode** — Pro / Business; mais agressivo (classifica como bot verificado / provável / certo)
+            - **Bot Management for Enterprise** — apenas Enterprise; avançado (pontuação por ML, faturação por pedido)
+
+            Os três estão relacionados com `cf-mitigated: bot`. Escolhe consoante o plano e as necessidades.
+
+            Comparação completa: [documentação do Bot Management](https://developers.cloudflare.com/bots/)
         confidence: 9
         reference:
           - https://developers.cloudflare.com/bots/
@@ -323,6 +1135,13 @@ data:
         question:
           cn: "Cloudflare 域名上的 rate limit 规则怎么配？"
           en: "How to configure rate-limit rules on a Cloudflare zone?"
+          de: 'Wie konfiguriert man Rate-Limit-Regeln für eine Cloudflare-Zone?'
+          es: '¿Cómo configurar reglas de rate limit en una zona de Cloudflare?'
+          ja: 'Cloudflare のゾーンでレート制限ルールを設定するには？'
+          ko: 'Cloudflare zone에서 rate limit 규칙은 어떻게 설정합니까?'
+          pl: 'Jak skonfigurować reguły rate limit dla strefy Cloudflare?'
+          pt-br: 'Como configurar regras de rate limit em uma zona da Cloudflare?'
+          pt-pt: 'Como configurar regras de rate limit numa zona da Cloudflare?'
         answer:
           cn: |
             Zone-level rate limit 规则（不是账户级 API 配额）通过 dashboard 配置：
@@ -346,6 +1165,83 @@ data:
             This is independent of account-level API quota (1200/5min) — it's rules on **your own domain**.
 
             Full config docs: [Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
+          de: |
+            Rate-Limit-Regeln auf Zonenebene (nicht das API-Kontingent auf Account-Ebene) werden im Dashboard konfiguriert:
+
+            - Pfad: Cloudflare dashboard → Security → Rate limit rules → Create rule
+            - Abgleichkriterien: IP / Land / Pfad / Methode / Header / Cookie
+            - Aktionen: block / challenge / log / JS challenge
+            - Antwort: `429` oder benutzerdefinierter Status, eventuell mit `Retry-After`, **enthält `cf-mitigated: rate-limit`**
+
+            Das ist unabhängig vom API-Kontingent auf Account-Ebene (1200/5min) – es sind Regeln für **deine eigene Domain**.
+
+            Vollständige Konfigurationsdokumentation: [Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
+          es: |
+            Las reglas de rate limit a nivel de zona (no la cuota de API a nivel de cuenta) se configuran desde el panel:
+
+            - Ruta: Cloudflare dashboard → Security → Rate limit rules → Create rule
+            - Criterios de coincidencia: IP / país / ruta / método / cabecera / cookie
+            - Acciones: block / challenge / log / JS challenge
+            - Respuesta: `429` o un estado personalizado, puede incluir `Retry-After`, **incluye `cf-mitigated: rate-limit`**
+
+            Esto es independiente de la cuota de API a nivel de cuenta (1200/5min): son reglas sobre **tu propio dominio**.
+
+            Documentación de configuración completa: [Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
+          ja: |
+            ゾーンレベルのレート制限ルール（アカウントレベルの API クォータではありません）は、ダッシュボードで設定します。
+
+            - 手順：Cloudflare dashboard → Security → Rate limit rules → Create rule
+            - マッチ条件：IP / 国 / パス / メソッド / ヘッダー / cookie
+            - アクション：block / challenge / log / JS challenge
+            - レスポンス：`429` またはカスタムステータス。`Retry-After` が付く場合があり、**`cf-mitigated: rate-limit` が付きます**
+
+            これはアカウントレベルの API クォータ（1200/5min）とは独立した、**自分のドメイン**に対するルールです。
+
+            詳しい設定ドキュメント：[Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
+          ko: |
+            zone 수준의 rate limit 규칙(계정 수준 API 쿼터가 아님)은 dashboard에서 설정합니다.
+
+            - 경로: Cloudflare dashboard → Security → Rate limit rules → Create rule
+            - 매칭 기준: IP / country / path / method / header / cookie
+            - 동작: block / challenge / log / JS challenge
+            - 응답: `429` 또는 사용자 지정 상태 코드이며, `Retry-After`가 포함될 수 있고 **`cf-mitigated: rate-limit`이 포함됩니다**
+
+            이는 계정 수준 API 쿼터(1200/5min)와는 독립적이며, **자신의 도메인**에 적용되는 규칙입니다.
+
+            전체 설정 문서: [Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
+          pl: |
+            Reguły rate limit na poziomie strefy (nie limit API na poziomie konta) konfiguruje się w dashboardzie:
+
+            - Ścieżka: Cloudflare dashboard → Security → Rate limit rules → Create rule
+            - Kryteria dopasowania: IP / kraj / ścieżka / metoda / nagłówek / cookie
+            - Akcje: block / challenge / log / JS challenge
+            - Odpowiedź: `429` lub własny status, może zawierać `Retry-After`, **ma `cf-mitigated: rate-limit`**
+
+            Działa to niezależnie od limitu API na poziomie konta (1200/5min) — to reguły dla **Twojej własnej domeny**.
+
+            Pełna dokumentacja konfiguracji: [Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
+          pt-br: |
+            As regras de rate limit no nível da zona (não a cota de API no nível da conta) são configuradas pelo dashboard:
+
+            - Caminho: Cloudflare dashboard → Security → Rate limit rules → Create rule
+            - Critérios de correspondência: IP / país / path / método / header / cookie
+            - Ações: block / challenge / log / JS challenge
+            - Resposta: `429` ou status personalizado, pode ter `Retry-After`, **tem `cf-mitigated: rate-limit`**
+
+            Isso é independente da cota de API no nível da conta (1200/5min): são regras no **seu próprio domínio**.
+
+            Documentação completa de configuração: [Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
+          pt-pt: |
+            As regras de rate limit ao nível da zona (não a quota de API ao nível da conta) são configuradas no dashboard:
+
+            - Caminho: Cloudflare dashboard → Security → Rate limit rules → Create rule
+            - Critérios de correspondência: IP / país / caminho / método / cabeçalho / cookie
+            - Ações: block / challenge / log / JS challenge
+            - Resposta: `429` ou um estado personalizado, pode incluir `Retry-After`, **tem `cf-mitigated: rate-limit`**
+
+            Isto é independente da quota de API ao nível da conta (1200/5min): são regras sobre o **teu próprio domínio**.
+
+            Documentação completa de configuração: [Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/)
         confidence: 9
         reference:
           - https://developers.cloudflare.com/waf/rate-limiting-rules/
@@ -354,6 +1250,13 @@ data:
         question:
           cn: "Cloudflare WAF IP allow/block 列表怎么配？"
           en: "How to configure Cloudflare WAF IP allow/block lists?"
+          de: 'Wie konfiguriert man IP-Allow-/Block-Listen in der Cloudflare WAF?'
+          es: '¿Cómo configurar listas de IP permitidas y bloqueadas en el WAF de Cloudflare?'
+          ja: 'Cloudflare WAF の IP 許可リスト・拒否リストを設定するには？'
+          ko: 'Cloudflare WAF의 IP 허용/차단 목록은 어떻게 설정합니까?'
+          pl: 'Jak skonfigurować listy dozwolonych i blokowanych adresów IP w Cloudflare WAF?'
+          pt-br: 'Como configurar listas de permissão/bloqueio de IP no WAF da Cloudflare?'
+          pt-pt: 'Como configurar listas de permissão/bloqueio de IP no WAF da Cloudflare?'
         answer:
           cn: |
             WAF IP rules 是 zone 级别的访问控制（不是速率限制）：
@@ -373,6 +1276,69 @@ data:
             - Doesn't consume account API quota (independent of rate limiting)
 
             Full docs: [IP access rules](https://developers.cloudflare.com/waf/tools/ip-access-rules/)
+          de: |
+            WAF-IP-Regeln sind Zugriffskontrollen auf Zonenebene (keine Rate Limits):
+
+            - Pfad: Cloudflare dashboard → Security → WAF → Tools → IP Access Rules
+            - Kriterien: IP / CIDR / Land / ASN
+            - Aktionen: block / challenge / allow / log / skip
+            - Verbraucht kein API-Kontingent des Accounts (unabhängig vom Rate Limiting)
+
+            Vollständige Dokumentation: [IP access rules](https://developers.cloudflare.com/waf/tools/ip-access-rules/)
+          es: |
+            Las reglas de IP del WAF son controles de acceso a nivel de zona (no son rate limits):
+
+            - Ruta: Cloudflare dashboard → Security → WAF → Tools → IP Access Rules
+            - Criterios: IP / CIDR / país / ASN
+            - Acciones: block / challenge / allow / log / skip
+            - No consumen la cuota de API de la cuenta (independientes del rate limiting)
+
+            Documentación completa: [IP access rules](https://developers.cloudflare.com/waf/tools/ip-access-rules/)
+          ja: |
+            WAF の IP ルールはゾーンレベルのアクセス制御です（レート制限ではありません）。
+
+            - 手順：Cloudflare dashboard → Security → WAF → Tools → IP Access Rules
+            - 条件：IP / CIDR / 国 / ASN
+            - アクション：block / challenge / allow / log / skip
+            - アカウントの API クォータは消費しません（レート制限とは独立しています）
+
+            詳しいドキュメント：[IP access rules](https://developers.cloudflare.com/waf/tools/ip-access-rules/)
+          ko: |
+            WAF IP 규칙은 zone 수준의 접근 제어이며 rate limit이 아닙니다.
+
+            - 경로: Cloudflare dashboard → Security → WAF → Tools → IP Access Rules
+            - 기준: IP / CIDR / country / ASN
+            - 동작: block / challenge / allow / log / skip
+            - 계정 API 쿼터를 소비하지 않습니다(rate limiting과 독립적)
+
+            전체 문서: [IP access rules](https://developers.cloudflare.com/waf/tools/ip-access-rules/)
+          pl: |
+            Reguły IP w WAF to kontrola dostępu na poziomie strefy (nie rate limit):
+
+            - Ścieżka: Cloudflare dashboard → Security → WAF → Tools → IP Access Rules
+            - Kryteria: IP / CIDR / kraj / ASN
+            - Akcje: block / challenge / allow / log / skip
+            - Nie zużywa limitu API konta (niezależne od rate limitingu)
+
+            Pełna dokumentacja: [IP access rules](https://developers.cloudflare.com/waf/tools/ip-access-rules/)
+          pt-br: |
+            As regras de IP do WAF são controles de acesso no nível da zona (não são rate limits):
+
+            - Caminho: Cloudflare dashboard → Security → WAF → Tools → IP Access Rules
+            - Critérios: IP / CIDR / país / ASN
+            - Ações: block / challenge / allow / log / skip
+            - Não consome a cota de API da conta (independente do rate limiting)
+
+            Documentação completa: [IP access rules](https://developers.cloudflare.com/waf/tools/ip-access-rules/)
+          pt-pt: |
+            As regras de IP do WAF são controlos de acesso ao nível da zona (não são rate limits):
+
+            - Caminho: Cloudflare dashboard → Security → WAF → Tools → IP Access Rules
+            - Critérios: IP / CIDR / país / ASN
+            - Ações: block / challenge / allow / log / skip
+            - Não consomem a quota de API da conta (são independentes do rate limiting)
+
+            Documentação completa: [IP access rules](https://developers.cloudflare.com/waf/tools/ip-access-rules/)
         confidence: 9
         reference:
           - https://developers.cloudflare.com/waf/tools/ip-access-rules/

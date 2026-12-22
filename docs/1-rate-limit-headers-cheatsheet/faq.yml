@@ -4,11 +4,25 @@ data:
   - name:
       en: cross-service headers
       cn: 跨服务响应头
+      de: 'dienstübergreifende Header'
+      es: 'cabeceras entre servicios'
+      ja: 'サービス横断のヘッダー'
+      ko: '서비스 공통 헤더'
+      pl: 'nagłówki w różnych usługach'
+      pt-br: 'headers entre serviços'
+      pt-pt: 'cabeçalhos entre serviços'
     qa:
       - id: ratelimit-headers-overview
         question:
           cn: "速率限制响应头有哪些？怎么读？"
           en: "What response headers indicate rate limiting?"
+          de: 'Welche Response-Header weisen auf Rate Limiting hin?'
+          es: '¿Qué cabeceras de respuesta indican rate limiting?'
+          ja: 'レート制限を示すレスポンスヘッダーは何ですか？'
+          ko: 'rate limiting을 알려 주는 응답 헤더는 무엇입니까?'
+          pl: 'Które nagłówki odpowiedzi informują o rate limit?'
+          pt-br: 'Quais headers de resposta indicam rate limiting?'
+          pt-pt: 'Que cabeçalhos de resposta indicam rate limiting?'
         answer:
           cn: |
             不同服务用不同 header 家族：
@@ -46,6 +60,132 @@ data:
             5. `cf-ray` or service trace ID for support
 
             Full matrix in the article.
+          de: |
+            Verschiedene Dienste verwenden unterschiedliche Header-Familien:
+
+            | Dienst | Header |
+            |---|---|
+            | GitHub | `X-RateLimit-Limit/Remaining/Reset/Used/Resource` |
+            | Cloudflare | `Retry-After` + `cf-mitigated` |
+            | Bing / Yahoo / DuckDuckGo / Baidu / Shenma | meist nur 429, eventuell `Retry-After` |
+
+            **Auswerten in 5 Schritten**:
+
+            1. Statuscode (429 vs. 403 vs. 200-with-cf-mitigated)
+            2. `Retry-After`, falls vorhanden
+            3. `X-RateLimit-*`, falls der Dienst es verwendet
+            4. `cf-mitigated`, falls hinter Cloudflare – unterscheidet Rate Limit von WAF
+            5. `cf-ray` oder die Trace-ID des Dienstes für den Support
+
+            Die vollständige Matrix steht im Artikel.
+          es: |
+            Cada servicio usa una familia de cabeceras distinta:
+
+            | Servicio | Cabecera |
+            |---|---|
+            | GitHub | `X-RateLimit-Limit/Remaining/Reset/Used/Resource` |
+            | Cloudflare | `Retry-After` + `cf-mitigated` |
+            | Bing / Yahoo / DuckDuckGo / Baidu / Shenma | normalmente un 429 sin más, quizá `Retry-After` |
+
+            **Lectura en 5 pasos**:
+
+            1. Código de estado (429, 403 o 200 con cf-mitigated)
+            2. `Retry-After`, si está presente
+            3. `X-RateLimit-*`, si el servicio lo usa
+            4. `cf-mitigated`, si está detrás de Cloudflare: distingue el rate limit del WAF
+            5. `cf-ray` o el ID de traza del servicio para soporte
+
+            La matriz completa está en el artículo.
+          ja: |
+            サービスによって使うヘッダーの系統が異なります。
+
+            | サービス | ヘッダー |
+            |---|---|
+            | GitHub | `X-RateLimit-Limit/Remaining/Reset/Used/Resource` |
+            | Cloudflare | `Retry-After` + `cf-mitigated` |
+            | Bing / Yahoo / DuckDuckGo / Baidu / Shenma | 通常は素の 429、場合により `Retry-After` |
+
+            **5 ステップで読み解く**:
+
+            1. ステータスコード（429、403、cf-mitigated 付きの 200 のいずれか）
+            2. `Retry-After` があれば確認
+            3. サービスが使っていれば `X-RateLimit-*`
+            4. Cloudflare の背後にある場合は `cf-mitigated`（レート制限と WAF を区別）
+            5. サポート問い合わせ用の `cf-ray` またはサービスのトレース ID
+
+            完全な対応表は記事を参照してください。
+          ko: |
+            서비스마다 사용하는 헤더 계열이 다릅니다.
+
+            | 서비스 | 헤더 |
+            |---|---|
+            | GitHub | `X-RateLimit-Limit/Remaining/Reset/Used/Resource` |
+            | Cloudflare | `Retry-After` + `cf-mitigated` |
+            | Bing / Yahoo / DuckDuckGo / Baidu / Shenma | 대개 추가 정보 없는 429, 경우에 따라 `Retry-After` |
+
+            **5단계 확인 순서**:
+
+            1. 상태 코드(429 vs 403 vs cf-mitigated가 붙은 200)
+            2. `Retry-After`가 있으면 확인
+            3. 서비스가 사용하는 경우 `X-RateLimit-*`
+            4. Cloudflare 뒤에 있다면 `cf-mitigated` — rate limit과 WAF를 구분해 줍니다
+            5. 지원 문의용 `cf-ray` 또는 서비스 trace ID
+
+            전체 매트릭스는 본문에 있습니다.
+          pl: |
+            Różne usługi używają różnych rodzin nagłówków:
+
+            | Usługa | Nagłówek |
+            |---|---|
+            | GitHub | `X-RateLimit-Limit/Remaining/Reset/Used/Resource` |
+            | Cloudflare | `Retry-After` + `cf-mitigated` |
+            | Bing / Yahoo / DuckDuckGo / Baidu / Shenma | zwykle samo 429, czasem `Retry-After` |
+
+            **Odczyt w 5 krokach**:
+
+            1. Kod statusu (429, 403 czy 200 z cf-mitigated)
+            2. `Retry-After`, jeśli występuje
+            3. `X-RateLimit-*`, jeśli usługa ich używa
+            4. `cf-mitigated`, jeśli usługa stoi za Cloudflare — pozwala odróżnić rate limit od WAF
+            5. `cf-ray` lub trace ID usługi do zgłoszenia do supportu
+
+            Pełna tabela w artykule.
+          pt-br: |
+            Serviços diferentes usam famílias de headers diferentes:
+
+            | Serviço | Header |
+            |---|---|
+            | GitHub | `X-RateLimit-Limit/Remaining/Reset/Used/Resource` |
+            | Cloudflare | `Retry-After` + `cf-mitigated` |
+            | Bing / Yahoo / DuckDuckGo / Baidu / Shenma | geralmente um 429 sem detalhes, talvez `Retry-After` |
+
+            **Leitura em 5 passos**:
+
+            1. Código de status (429 vs 403 vs 200 com cf-mitigated)
+            2. `Retry-After`, se presente
+            3. `X-RateLimit-*`, se o serviço usar
+            4. `cf-mitigated`, se estiver atrás da Cloudflare — distingue rate limit de WAF
+            5. `cf-ray` ou o trace ID do serviço, para o suporte
+
+            A matriz completa está no artigo.
+          pt-pt: |
+            Serviços diferentes usam famílias de cabeçalhos diferentes:
+
+            | Serviço | Cabeçalho |
+            |---|---|
+            | GitHub | `X-RateLimit-Limit/Remaining/Reset/Used/Resource` |
+            | Cloudflare | `Retry-After` + `cf-mitigated` |
+            | Bing / Yahoo / DuckDuckGo / Baidu / Shenma | normalmente um 429 simples, talvez `Retry-After` |
+
+            **Leitura em 5 passos**:
+
+            1. Código de estado (429 vs. 403 vs. 200-com-cf-mitigated)
+            2. `Retry-After`, se estiver presente
+            3. `X-RateLimit-*`, se o serviço o usar
+            4. `cf-mitigated`, se estiver atrás da Cloudflare — distingue rate limit de WAF
+            5. `cf-ray` ou o ID de rastreio do serviço, para o suporte
+
+            A matriz completa está no artigo.
         confidence: 10
         reference:
           - docs/1-rate-limit-headers-cheatsheet.cn.md
@@ -55,6 +195,13 @@ data:
         question:
           cn: "Retry-After header 格式？跨服务一样吗？"
           en: "Retry-After header format — is it consistent across services?"
+          de: 'Format des Retry-After-Headers – ist es bei allen Diensten einheitlich?'
+          es: 'Formato de la cabecera Retry-After: ¿es igual en todos los servicios?'
+          ja: 'Retry-After ヘッダーの形式はサービス間で共通ですか？'
+          ko: 'Retry-After 헤더 형식은 서비스 간에 일관됩니까?'
+          pl: 'Format nagłówka Retry-After — czy jest taki sam we wszystkich usługach?'
+          pt-br: 'Formato do header Retry-After: é consistente entre os serviços?'
+          pt-pt: 'Formato do cabeçalho Retry-After: é consistente entre serviços?'
         answer:
           cn: |
             `Retry-After` 是 HTTP 标准 header，**整数秒**（如 `Retry-After: 60`）。
@@ -72,6 +219,62 @@ data:
             - **Format**: HTTP spec says absolute seconds (in practice, implementations treat it as relative "wait this many seconds" — works the same)
 
             Unlike GitHub's `X-RateLimit-Reset` (absolute UNIX epoch), `Retry-After` is relative.
+          de: |
+            `Retry-After` ist ein HTTP-Standardheader, **Sekunden als Ganzzahl** (z. B. `Retry-After: 60`).
+
+            - **Wann vorhanden**: bei 429 (bei manchen Diensten auch bei 503)
+            - **Dienstübergreifend**: GitHub / Cloudflare / die meisten Dienste halten sich daran
+            - **Format**: Laut HTTP-Spezifikation absolute Sekunden (in der Praxis behandeln Implementierungen den Wert relativ als „so viele Sekunden warten“ – funktioniert genauso)
+
+            Anders als `X-RateLimit-Reset` von GitHub (absolute UNIX-Epoche) ist `Retry-After` relativ.
+          es: |
+            `Retry-After` es una cabecera estándar de HTTP, en **segundos enteros** (p. ej., `Retry-After: 60`).
+
+            - **Cuándo aparece**: con un 429 (en algunos servicios, también con 503)
+            - **Entre servicios**: GitHub / Cloudflare / la mayoría de los servicios la respetan
+            - **Formato**: la especificación HTTP habla de segundos absolutos (en la práctica, las implementaciones la tratan como un valor relativo, «espera estos segundos», y funciona igual)
+
+            A diferencia de `X-RateLimit-Reset` de GitHub (UNIX epoch absoluto), `Retry-After` es relativo.
+          ja: |
+            `Retry-After` は HTTP の標準ヘッダーで、値は**整数の秒数**です（例: `Retry-After: 60`）。
+
+            - **付与される場面**: 429（一部のサービスは 503 でも付与）
+            - **サービス横断**: GitHub / Cloudflare / ほとんどのサービスが対応
+            - **形式**: HTTP 仕様では絶対秒とされています（実際の実装では「この秒数だけ待つ」という相対値として扱われており、同じように機能します）
+
+            GitHub の `X-RateLimit-Reset`（絶対値の UNIX エポック）とは違い、`Retry-After` は相対値です。
+          ko: |
+            `Retry-After`는 HTTP 표준 헤더이며 값은 **정수 초**입니다(예: `Retry-After: 60`).
+
+            - **전송 시점**: 429 응답(일부 서비스는 503에도 포함)
+            - **서비스 공통**: GitHub / Cloudflare / 대부분의 서비스가 지원합니다
+            - **형식**: HTTP 사양에는 절대 초라고 되어 있습니다(실제 구현은 "이 초만큼 기다리라"는 상대 값으로 처리하며, 동작은 같습니다)
+
+            GitHub의 `X-RateLimit-Reset`(절대 UNIX epoch)과 달리 `Retry-After`는 상대 값입니다.
+          pl: |
+            `Retry-After` to standardowy nagłówek HTTP, **całkowita liczba sekund** (np. `Retry-After: 60`).
+
+            - **Kiedy występuje**: przy 429 (w niektórych usługach także przy 503)
+            - **W różnych usługach**: GitHub / Cloudflare / większość usług go respektuje
+            - **Format**: specyfikacja HTTP mówi o sekundach w wartości bezwzględnej (w praktyce implementacje traktują to względnie, jako „odczekaj tyle sekund” — działa tak samo)
+
+            W przeciwieństwie do `X-RateLimit-Reset` z GitHub (bezwzględny UNIX epoch) `Retry-After` jest względny.
+          pt-br: |
+            `Retry-After` é um header padrão do HTTP, em **segundos inteiros** (por exemplo, `Retry-After: 60`).
+
+            - **Quando aparece**: em respostas 429 (em alguns serviços, também em 503)
+            - **Entre serviços**: GitHub / Cloudflare / a maioria dos serviços o respeita
+            - **Formato**: a especificação HTTP fala em segundos absolutos (na prática, as implementações o tratam como relativo, "espere tantos segundos" — funciona da mesma forma)
+
+            Diferente do `X-RateLimit-Reset` do GitHub (UNIX epoch absoluto), o `Retry-After` é relativo.
+          pt-pt: |
+            `Retry-After` é um cabeçalho HTTP padrão, em **segundos inteiros** (por exemplo, `Retry-After: 60`).
+
+            - **Quando está presente**: em respostas 429 (em alguns serviços também em 503)
+            - **Entre serviços**: o GitHub / a Cloudflare / a maioria dos serviços respeitam-no
+            - **Formato**: a especificação HTTP fala em segundos absolutos (na prática, as implementações tratam-no como um valor relativo, "esperar este número de segundos" — o resultado é o mesmo)
+
+            Ao contrário do `X-RateLimit-Reset` do GitHub (UNIX epoch absoluto), o `Retry-After` é relativo.
         confidence: 10
         reference:
           - docs/1-rate-limit-headers-cheatsheet.cn.md
@@ -80,6 +283,13 @@ data:
         question:
           cn: "X-RateLimit-Reset 和 Retry-After 有什么区别？"
           en: "What's the difference between X-RateLimit-Reset and Retry-After?"
+          de: 'Was ist der Unterschied zwischen X-RateLimit-Reset und Retry-After?'
+          es: '¿Qué diferencia hay entre X-RateLimit-Reset y Retry-After?'
+          ja: 'X-RateLimit-Reset と Retry-After の違いは何ですか？'
+          ko: 'X-RateLimit-Reset과 Retry-After는 어떻게 다릅니까?'
+          pl: 'Czym różni się X-RateLimit-Reset od Retry-After?'
+          pt-br: 'Qual é a diferença entre X-RateLimit-Reset e Retry-After?'
+          pt-pt: 'Qual é a diferença entre X-RateLimit-Reset e Retry-After?'
         answer:
           cn: |
             两个完全不同的 header：
@@ -107,6 +317,97 @@ data:
             - `Retry-After`: just sleep that many seconds
 
             Common footgun: treating `X-RateLimit-Reset` as relative.
+          de: |
+            Zwei verschiedene Header:
+
+            | Header | Format | Wann vorhanden | Dienst |
+            |---|---|---|---|
+            | `X-RateLimit-Reset` | **UNIX-Epoche** (absolut) | 200 / 403 / 429 | GitHub |
+            | `Retry-After` | **Sekunden als Ganzzahl** (relativ) | nur 429 | die meisten Dienste |
+
+            Die Wartezeit wird unterschiedlich berechnet:
+            - `X-RateLimit-Reset`: `wait = max(reset - now, 1)` (subtrahieren)
+            - `Retry-After`: einfach so viele Sekunden schlafen
+
+            Häufiger Fallstrick: `X-RateLimit-Reset` als relativ behandeln.
+          es: |
+            Son dos cabeceras distintas:
+
+            | Cabecera | Formato | Cuándo aparece | Servicio |
+            |---|---|---|---|
+            | `X-RateLimit-Reset` | **UNIX epoch** (absoluto) | 200 / 403 / 429 | GitHub |
+            | `Retry-After` | **segundos enteros** (relativo) | solo 429 | la mayoría de los servicios |
+
+            La espera se calcula de forma distinta:
+            - `X-RateLimit-Reset`: `wait = max(reset - now, 1)` (restando)
+            - `Retry-After`: basta con dormir esos segundos
+
+            Error típico: tratar `X-RateLimit-Reset` como un valor relativo.
+          ja: |
+            2 つは別々のヘッダーです。
+
+            | ヘッダー | 形式 | 付与される場面 | サービス |
+            |---|---|---|---|
+            | `X-RateLimit-Reset` | **UNIX エポック**（絶対値） | 200 / 403 / 429 | GitHub |
+            | `Retry-After` | **整数の秒数**（相対値） | 429 のみ | ほとんどのサービス |
+
+            待ち時間の計算方法が異なります。
+            - `X-RateLimit-Reset`: `wait = max(reset - now, 1)`（引き算する）
+            - `Retry-After`: その秒数だけスリープする
+
+            よくある落とし穴は、`X-RateLimit-Reset` を相対値として扱うことです。
+          ko: |
+            서로 다른 헤더입니다.
+
+            | 헤더 | 형식 | 전송 시점 | 서비스 |
+            |---|---|---|---|
+            | `X-RateLimit-Reset` | **UNIX epoch**(절대 값) | 200 / 403 / 429 | GitHub |
+            | `Retry-After` | **정수 초**(상대 값) | 429에만 | 대부분의 서비스 |
+
+            대기 시간 계산 방식이 다릅니다.
+            - `X-RateLimit-Reset`: `wait = max(reset - now, 1)` (빼서 계산)
+            - `Retry-After`: 그 초만큼 그대로 sleep
+
+            흔한 실수는 `X-RateLimit-Reset`을 상대 값으로 처리하는 것입니다.
+          pl: |
+            To dwa różne nagłówki:
+
+            | Nagłówek | Format | Kiedy występuje | Usługa |
+            |---|---|---|---|
+            | `X-RateLimit-Reset` | **UNIX epoch** (bezwzględny) | 200 / 403 / 429 | GitHub |
+            | `Retry-After` | **całkowita liczba sekund** (względna) | tylko 429 | większość usług |
+
+            Czas oczekiwania oblicza się inaczej:
+            - `X-RateLimit-Reset`: `wait = max(reset - now, 1)` (odejmowanie)
+            - `Retry-After`: wystarczy uśpić proces na podaną liczbę sekund
+
+            Częsty błąd: traktowanie `X-RateLimit-Reset` jako wartości względnej.
+          pt-br: |
+            São dois headers diferentes:
+
+            | Header | Formato | Quando aparece | Serviço |
+            |---|---|---|---|
+            | `X-RateLimit-Reset` | **UNIX epoch** (absoluto) | 200 / 403 / 429 | GitHub |
+            | `Retry-After` | **segundos inteiros** (relativo) | apenas 429 | maioria dos serviços |
+
+            O cálculo da espera é diferente:
+            - `X-RateLimit-Reset`: `wait = max(reset - now, 1)` (subtraia)
+            - `Retry-After`: basta aguardar essa quantidade de segundos
+
+            Erro comum: tratar `X-RateLimit-Reset` como relativo.
+          pt-pt: |
+            São dois cabeçalhos diferentes:
+
+            | Cabeçalho | Formato | Quando está presente | Serviço |
+            |---|---|---|---|
+            | `X-RateLimit-Reset` | **UNIX epoch** (absoluto) | 200 / 403 / 429 | GitHub |
+            | `Retry-After` | **segundos inteiros** (relativo) | apenas 429 | maioria dos serviços |
+
+            A forma de calcular a espera é diferente:
+            - `X-RateLimit-Reset`: `wait = max(reset - now, 1)` (subtrair)
+            - `Retry-After`: basta esperar esse número de segundos
+
+            Erro comum: tratar `X-RateLimit-Reset` como relativo.
         confidence: 10
         reference:
           - docs/1-rate-limit-headers-cheatsheet.cn.md
@@ -115,6 +416,13 @@ data:
         question:
           cn: "Cloudflare cf-mitigated 是什么？跟速率限制是一回事吗？"
           en: "Cloudflare cf-mitigated — what is it? Same as rate limit?"
+          de: 'Cloudflare cf-mitigated – was ist das? Dasselbe wie ein Rate Limit?'
+          es: 'Cloudflare cf-mitigated: ¿qué es? ¿Es lo mismo que un rate limit?'
+          ja: 'Cloudflare の cf-mitigated とは何ですか？レート制限と同じですか？'
+          ko: 'Cloudflare의 cf-mitigated는 무엇입니까? rate limit과 같은 것입니까?'
+          pl: 'Cloudflare cf-mitigated — co to jest? Czy to to samo co rate limit?'
+          pt-br: 'Cloudflare cf-mitigated: o que é? É o mesmo que rate limit?'
+          pt-pt: 'cf-mitigated da Cloudflare: o que é? É o mesmo que rate limit?'
         answer:
           cn: |
             **不是**——cf-mitigated 是 Cloudflare 的 WAF / Bot 触发信号，**不是速率限制**。
@@ -138,6 +446,83 @@ data:
             - `country`: Country-based rule triggered
 
             Different from true rate limit (429 + `Retry-After`). Conflating them makes the fix worse.
+          de: |
+            **Nein** – cf-mitigated ist das Signal von Cloudflares WAF / Bot-Schutz, **KEIN** Rate Limit.
+
+            Werte von `cf-mitigated`:
+            - `challenge`: Die WAF stellt eine Challenge (CAPTCHA / JS)
+            - `block`: Die WAF blockiert direkt
+            - `bot`: Bot Management ausgelöst (Enterprise / Super Bot Fight Mode)
+            - `ip`: IP-basierte Regel ausgelöst
+            - `country`: länderbasierte Regel ausgelöst
+
+            Das unterscheidet sich von einem echten Rate Limit (429 + `Retry-After`). Wer beides verwechselt, verschlimmert das Problem beim Beheben.
+          es: |
+            **No**: cf-mitigated es la señal de WAF / Bot de Cloudflare, **NO** un rate limit.
+
+            Valores de `cf-mitigated`:
+            - `challenge`: el WAF plantea un desafío (CAPTCHA / JS)
+            - `block`: bloqueo directo del WAF
+            - `bot`: se ha activado Bot Management (Enterprise / Super Bot Fight Mode)
+            - `ip`: se ha activado una regla basada en IP
+            - `country`: se ha activado una regla basada en país
+
+            Es distinto de un rate limit real (429 + `Retry-After`). Si los confundes, la solución empeora las cosas.
+          ja: |
+            **いいえ**。cf-mitigated は Cloudflare の WAF / Bot のシグナルであり、レート制限では**ありません**。
+
+            `cf-mitigated` の値:
+            - `challenge`: WAF がチャレンジ（CAPTCHA / JS）を提示
+            - `block`: WAF が直接ブロック
+            - `bot`: Bot Management が発動（Enterprise / Super Bot Fight Mode）
+            - `ip`: IP ベースのルールが発動
+            - `country`: 国ベースのルールが発動
+
+            本来のレート制限（429 + `Retry-After`）とは別物です。混同すると、対処がかえって状況を悪化させます。
+          ko: |
+            **아닙니다** — cf-mitigated는 Cloudflare의 WAF / Bot 신호이며, rate limit이 **아닙니다**.
+
+            `cf-mitigated` 값:
+            - `challenge`: WAF가 챌린지를 제시(CAPTCHA / JS)
+            - `block`: WAF가 직접 차단
+            - `bot`: Bot Management 작동(Enterprise / Super Bot Fight Mode)
+            - `ip`: IP 기반 규칙 작동
+            - `country`: 국가 기반 규칙 작동
+
+            실제 rate limit(429 + `Retry-After`)과는 다릅니다. 둘을 혼동하면 해결하려다 상황이 더 나빠집니다.
+          pl: |
+            **Nie** — cf-mitigated to sygnał WAF / Bot od Cloudflare, a **NIE** rate limit.
+
+            Wartości `cf-mitigated`:
+            - `challenge`: WAF stawia wyzwanie (CAPTCHA / JS)
+            - `block`: WAF blokuje bezpośrednio
+            - `bot`: zadziałał Bot Management (Enterprise / Super Bot Fight Mode)
+            - `ip`: zadziałała reguła oparta na IP
+            - `country`: zadziałała reguła oparta na kraju
+
+            To co innego niż właściwy rate limit (429 + `Retry-After`). Mylenie ich tylko pogarsza skutki prób naprawy.
+          pt-br: |
+            **Não** — cf-mitigated é o sinal de WAF / Bot da Cloudflare, e **NÃO** um rate limit.
+
+            Valores de `cf-mitigated`:
+            - `challenge`: o WAF apresenta um desafio (CAPTCHA / JS)
+            - `block`: bloqueio direto pelo WAF
+            - `bot`: Bot Management acionado (Enterprise / Super Bot Fight Mode)
+            - `ip`: regra baseada em IP acionada
+            - `country`: regra baseada em país acionada
+
+            É diferente de um rate limit de verdade (429 + `Retry-After`). Confundir os dois só piora a correção.
+          pt-pt: |
+            **Não** — cf-mitigated é o sinal de WAF / Bot da Cloudflare, **NÃO** um rate limit.
+
+            Valores de `cf-mitigated`:
+            - `challenge`: o WAF apresenta um desafio (CAPTCHA / JS)
+            - `block`: bloqueio direto pelo WAF
+            - `bot`: Bot Management acionado (Enterprise / Super Bot Fight Mode)
+            - `ip`: regra baseada em IP acionada
+            - `country`: regra baseada no país acionada
+
+            É diferente de um verdadeiro rate limit (429 + `Retry-After`). Confundir os dois piora a correção.
         confidence: 10
         reference:
           - docs/1-rate-limit-headers-cheatsheet.cn.md
@@ -147,6 +532,13 @@ data:
         question:
           cn: "Cloudflare 用 X-RateLimit-* header 吗？"
           en: "Does Cloudflare use X-RateLimit-* headers?"
+          de: 'Verwendet Cloudflare X-RateLimit-*-Header?'
+          es: '¿Cloudflare usa las cabeceras X-RateLimit-*?'
+          ja: 'Cloudflare は X-RateLimit-* ヘッダーを使いますか？'
+          ko: 'Cloudflare는 X-RateLimit-* 헤더를 사용합니까?'
+          pl: 'Czy Cloudflare używa nagłówków X-RateLimit-*?'
+          pt-br: 'A Cloudflare usa headers X-RateLimit-*?'
+          pt-pt: 'A Cloudflare usa cabeçalhos X-RateLimit-*?'
         answer:
           cn: |
             **不用**。Cloudflare 不像 GitHub 发 `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset` 等。
@@ -164,6 +556,62 @@ data:
             - No "remaining quota" concept — you only find out at 429
 
             Don't write "read `X-RateLimit-Remaining` to pre-check" logic for Cloudflare — that header won't come.
+          de: |
+            **Nein**. Cloudflare sendet weder `X-RateLimit-Limit` noch `X-RateLimit-Remaining` oder `X-RateLimit-Reset`.
+
+            Cloudflares Rate-Limit-Signal:
+            - Status 429 + `Retry-After`-Header
+            - Kein Konzept eines „verbleibenden Kontingents“ – Sie erfahren es erst beim 429
+
+            Schreiben Sie für Cloudflare keine Logik, die zur Vorabprüfung `X-RateLimit-Remaining` liest – dieser Header kommt nicht.
+          es: |
+            **No**. Cloudflare no envía `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset`.
+
+            La señal de rate limit de Cloudflare:
+            - Estado 429 + cabecera `Retry-After`
+            - No existe el concepto de «cuota restante»: solo te enteras al recibir el 429
+
+            No escribas para Cloudflare una lógica de «leer `X-RateLimit-Remaining` para comprobarlo de antemano»: esa cabecera no va a llegar.
+          ja: |
+            **いいえ**。Cloudflare は `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset` を送りません。
+
+            Cloudflare のレート制限シグナル:
+            - 429 ステータス + `Retry-After` ヘッダー
+            - 「残りクォータ」という概念はなく、429 になって初めてわかります
+
+            Cloudflare 向けに「`X-RateLimit-Remaining` を読んで事前チェックする」ロジックを書かないでください。そのヘッダーは送られてきません。
+          ko: |
+            **아닙니다**. Cloudflare는 `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset`을 보내지 않습니다.
+
+            Cloudflare의 rate limit 신호:
+            - 429 상태 + `Retry-After` 헤더
+            - "남은 quota" 개념이 없습니다 — 429를 받아야 알 수 있습니다
+
+            Cloudflare를 상대로 "`X-RateLimit-Remaining`을 읽어 미리 확인하는" 로직을 작성하지 마십시오. 해당 헤더는 오지 않습니다.
+          pl: |
+            **Nie**. Cloudflare nie wysyła `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset`.
+
+            Sygnał rate limit w Cloudflare:
+            - status 429 + nagłówek `Retry-After`
+            - brak pojęcia „pozostałej quoty” — o limicie dowiadujesz się dopiero przy 429
+
+            Nie pisz dla Cloudflare logiki typu „odczytaj `X-RateLimit-Remaining`, aby sprawdzić z wyprzedzeniem” — ten nagłówek nie przyjdzie.
+          pt-br: |
+            **Não**. A Cloudflare não envia `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset`.
+
+            O sinal de rate limit da Cloudflare:
+            - Status 429 + header `Retry-After`
+            - Não existe o conceito de "cota restante" — você só descobre quando recebe o 429
+
+            Não escreva para a Cloudflare uma lógica de "ler `X-RateLimit-Remaining` para checar antes" — esse header não vai chegar.
+          pt-pt: |
+            **Não**. A Cloudflare não envia `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset`.
+
+            O sinal de rate limit da Cloudflare:
+            - Estado 429 + cabeçalho `Retry-After`
+            - Não existe o conceito de "quota restante" — só se descobre quando chega o 429
+
+            Não escrevas lógica do tipo "ler `X-RateLimit-Remaining` para verificar antecipadamente" para a Cloudflare — esse cabeçalho não vai chegar.
         confidence: 9
         reference:
           - docs/1-rate-limit-headers-cheatsheet.cn.md
@@ -173,6 +621,13 @@ data:
         question:
           cn: "Bing / Yahoo / Baidu / DuckDuckGo 撞限速时返回什么 header？"
           en: "What headers do Bing / Yahoo / Baidu / DuckDuckGo return on rate limit?"
+          de: 'Welche Header liefern Bing / Yahoo / Baidu / DuckDuckGo bei einem Rate Limit?'
+          es: '¿Qué cabeceras devuelven Bing / Yahoo / Baidu / DuckDuckGo al aplicar el rate limit?'
+          ja: 'Bing / Yahoo / Baidu / DuckDuckGo はレート制限時にどのヘッダーを返しますか？'
+          ko: 'Bing / Yahoo / Baidu / DuckDuckGo는 rate limit 시 어떤 헤더를 반환합니까?'
+          pl: 'Jakie nagłówki zwracają Bing / Yahoo / Baidu / DuckDuckGo przy rate limit?'
+          pt-br: 'Quais headers Bing / Yahoo / Baidu / DuckDuckGo retornam em caso de rate limit?'
+          pt-pt: 'Que cabeçalhos devolvem o Bing / Yahoo / Baidu / DuckDuckGo em caso de rate limit?'
         answer:
           cn: |
             这些搜索引擎（除 Google）大多简单：
@@ -196,6 +651,83 @@ data:
             - Conservative concurrency (≤ 1 QPS per IP)
             - Use proxy / IP pool
             - Don't rely on `X-RateLimit-*` family — these services don't send it
+          de: |
+            Suchmaschinen (außer Google) liefern meist nur das Nötigste:
+            - **Status 429** (gelegentlich 503)
+            - Eventuell `Retry-After`, eventuell auch nicht
+            - **Keine** detaillierte `X-RateLimit-*`-Familie
+
+            In der Praxis:
+            - Bei 429 30 Sekunden bis einige Minuten schlafen
+            - Zurückhaltende Parallelität (≤ 1 QPS pro IP)
+            - Proxy / IP-Pool verwenden
+            - Nicht auf die `X-RateLimit-*`-Familie verlassen – diese Dienste senden sie nicht
+          es: |
+            Los buscadores (salvo Google) apenas dan información:
+            - **Estado 429** (a veces 503)
+            - Quizá `Retry-After`, quizá no
+            - **Sin** la familia detallada `X-RateLimit-*`
+
+            En la práctica:
+            - Ante un 429, espera entre 30 segundos y unos minutos
+            - Concurrencia conservadora (≤ 1 QPS por IP)
+            - Usa un proxy / pool de IP
+            - No dependas de la familia `X-RateLimit-*`: estos servicios no la envían
+          ja: |
+            検索エンジン（Google を除く）は、ほとんどが最小限の情報しか返しません。
+            - **429 ステータス**（まれに 503）
+            - `Retry-After` は付く場合も付かない場合もある
+            - 詳細な `X-RateLimit-*` ファミリーは**なし**
+
+            実践上の対策:
+            - 429 が返ったら 30 秒から数分スリープする
+            - 同時実行は控えめにする（IP あたり ≤ 1 QPS）
+            - プロキシ / IP プールを使う
+            - これらのサービスは `X-RateLimit-*` ファミリーを送らないため、依存しない
+          ko: |
+            Google 이외의 검색 엔진은 대부분 정보를 거의 주지 않습니다.
+            - **429 상태**(가끔 503)
+            - `Retry-After`는 있을 수도, 없을 수도 있습니다
+            - 상세한 `X-RateLimit-*` 계열은 **없습니다**
+
+            실무 지침:
+            - 429를 받으면 30초에서 몇 분간 sleep
+            - 보수적인 동시성(IP당 ≤ 1 QPS)
+            - 프록시 / IP 풀 사용
+            - `X-RateLimit-*` 계열에 의존하지 않기 — 이 서비스들은 보내지 않습니다
+          pl: |
+            Wyszukiwarki (poza Google) przeważnie podają bardzo mało informacji:
+            - **status 429** (czasami 503)
+            - `Retry-After` może być, ale nie musi
+            - **brak** szczegółowej rodziny `X-RateLimit-*`
+
+            W praktyce:
+            - Przy 429 odczekaj od 30 sekund do kilku minut
+            - Zachowaj ostrożną współbieżność (≤ 1 QPS na IP)
+            - Użyj proxy / puli IP
+            - Nie polegaj na rodzinie `X-RateLimit-*` — te usługi jej nie wysyłają
+          pt-br: |
+            Os mecanismos de busca (exceto o Google) quase não dão detalhes:
+            - **Status 429** (ocasionalmente 503)
+            - Talvez `Retry-After`, talvez não
+            - **Sem** a família detalhada `X-RateLimit-*`
+
+            Na prática:
+            - Ao receber 429, aguarde de 30 segundos a alguns minutos
+            - Concorrência conservadora (≤ 1 QPS por IP)
+            - Use proxy / pool de IPs
+            - Não dependa da família `X-RateLimit-*` — esses serviços não a enviam
+          pt-pt: |
+            Os motores de pesquisa (exceto o Google) dão, na maioria, pouca informação:
+            - **Estado 429** (ocasionalmente 503)
+            - Talvez `Retry-After`, talvez não
+            - **Sem** a família detalhada `X-RateLimit-*`
+
+            Na prática:
+            - Perante um 429, espera de 30 segundos a alguns minutos
+            - Concorrência conservadora (≤ 1 QPS por IP)
+            - Usa um proxy / conjunto de IP
+            - Não dependas da família `X-RateLimit-*` — estes serviços não a enviam
         confidence: 7
         reference:
           - docs/1-rate-limit-headers-cheatsheet.cn.md
@@ -203,11 +735,25 @@ data:
   - name:
       en: not covered here (separate features)
       cn: 不在本文（独立功能）
+      de: 'hier nicht behandelt (eigene Themen)'
+      es: 'no tratado aquí (funciones aparte)'
+      ja: 'ここで扱わない内容（別の機能）'
+      ko: '여기서 다루지 않는 내용(별도 기능)'
+      pl: 'poza zakresem artykułu (osobne tematy)'
+      pt-br: 'não abordado aqui (recursos separados)'
+      pt-pt: 'não abordado aqui (funcionalidades à parte)'
     qa:
       - id: not-covered-specific-rate-limits
         question:
           cn: "GitHub / Cloudflare / Bing 等的具体速率限制数字是多少？"
           en: "What are the specific rate-limit numbers for GitHub / Cloudflare / Bing / etc?"
+          de: 'Wie lauten die konkreten Rate-Limit-Werte für GitHub / Cloudflare / Bing usw.?'
+          es: '¿Cuáles son las cifras concretas de rate limit de GitHub / Cloudflare / Bing, etc.?'
+          ja: 'GitHub / Cloudflare / Bing などの具体的なレート制限値はいくつですか？'
+          ko: 'GitHub / Cloudflare / Bing 등의 구체적인 rate limit 수치는 얼마입니까?'
+          pl: 'Jakie są konkretne wartości rate limit dla GitHub / Cloudflare / Bing itd.?'
+          pt-br: 'Quais são os números específicos de rate limit do GitHub / Cloudflare / Bing / etc?'
+          pt-pt: 'Quais são os valores concretos de rate limit do GitHub / Cloudflare / Bing / etc.?'
         answer:
           cn: |
             本文是**跨服务响应头速查**，不列具体配额数字。
@@ -231,6 +777,83 @@ data:
             Numbers change as services upgrade — official docs are most accurate:
             - GitHub: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
             - Cloudflare: <https://developers.cloudflare.com/fundamentals/api/reference/limits/>
+          de: |
+            Dieser Artikel ist eine **dienstübergreifende Kurzreferenz zu Headern**, keine Referenz zu Rate-Limit-Werten.
+
+            Konkrete Werte finden Sie im jeweiligen Artikel zum Dienst:
+            - **GitHub**: 5000 req/h Token, 30 req/min Search, 1000 req/h/repo Actions, 1000 req/h/repo GITHUB_TOKEN – siehe [2-github](2-github) §1
+            - **Cloudflare**: 1200 req/5min/token REST API, Limits pro Produkt für Workers/KV/R2/D1 – siehe [3-cloudflare](3-cloudflare) §1 §2 §3
+            - **Bing / IndexNow / Yahoo / DuckDuckGo / Baidu / Shenma**: siehe künftige eigene Artikel
+
+            Die Werte ändern sich mit der Weiterentwicklung der Dienste – am genauesten ist die offizielle Dokumentation:
+            - GitHub: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
+            - Cloudflare: <https://developers.cloudflare.com/fundamentals/api/reference/limits/>
+          es: |
+            Este artículo es una **referencia rápida de cabeceras entre servicios**, no una referencia de cifras de rate limit.
+
+            Las cifras concretas están en el artículo dedicado a cada servicio:
+            - **GitHub**: 5000 req/h por token, 30 req/min en Search, 1000 req/h/repo en Actions, 1000 req/h/repo con GITHUB_TOKEN; consulta [2-github](2-github) §1
+            - **Cloudflare**: 1200 req/5min/token en la REST API, límites por producto para Workers/KV/R2/D1; consulta [3-cloudflare](3-cloudflare) §1 §2 §3
+            - **Bing / IndexNow / Yahoo / DuckDuckGo / Baidu / Shenma**: consulta los futuros artículos dedicados
+
+            Las cifras cambian a medida que los servicios evolucionan; la documentación oficial es la fuente más precisa:
+            - GitHub: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
+            - Cloudflare: <https://developers.cloudflare.com/fundamentals/api/reference/limits/>
+          ja: |
+            この記事は**サービス横断のヘッダー早見表**であり、レート制限値のリファレンスではありません。
+
+            具体的な数値は各サービスの専用記事を参照してください。
+            - **GitHub**: token あたり 5000 req/h、Search は 30 req/min、Actions はリポジトリあたり 1000 req/h、GITHUB_TOKEN はリポジトリあたり 1000 req/h（[2-github](2-github) §1 を参照）
+            - **Cloudflare**: REST API は token あたり 1200 req/5min、Workers/KV/R2/D1 は製品ごとの上限（[3-cloudflare](3-cloudflare) §1 §2 §3 を参照）
+            - **Bing / IndexNow / Yahoo / DuckDuckGo / Baidu / Shenma**: 今後公開する専用記事を参照
+
+            サービスのアップグレードで数値は変わるため、公式ドキュメントが最も正確です。
+            - GitHub: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
+            - Cloudflare: <https://developers.cloudflare.com/fundamentals/api/reference/limits/>
+          ko: |
+            이 글은 **서비스 공통 헤더 빠른 참조**이며, rate limit 수치 참조 문서가 아닙니다.
+
+            구체적인 수치는 각 서비스 전용 글에 있습니다.
+            - **GitHub**: token 5000 req/h, Search 30 req/min, Actions 1000 req/h/repo, GITHUB_TOKEN 1000 req/h/repo — [2-github](2-github) §1 참조
+            - **Cloudflare**: REST API 1200 req/5min/token, Workers/KV/R2/D1은 제품별 상한 — [3-cloudflare](3-cloudflare) §1 §2 §3 참조
+            - **Bing / IndexNow / Yahoo / DuckDuckGo / Baidu / Shenma**: 추후 작성될 전용 글 참조
+
+            수치는 서비스가 업그레이드되면서 바뀌므로 공식 문서가 가장 정확합니다.
+            - GitHub: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
+            - Cloudflare: <https://developers.cloudflare.com/fundamentals/api/reference/limits/>
+          pl: |
+            Ten artykuł to **ściąga z nagłówków w różnych usługach**, a nie zestawienie wartości rate limit.
+
+            Konkretne liczby znajdziesz w artykułach poświęconych poszczególnym usługom:
+            - **GitHub**: 5000 req/h na token, 30 req/min Search, 1000 req/h/repo Actions, 1000 req/h/repo GITHUB_TOKEN — patrz [2-github](2-github) §1
+            - **Cloudflare**: 1200 req/5min/token REST API, limity per produkt dla Workers/KV/R2/D1 — patrz [3-cloudflare](3-cloudflare) §1 §2 §3
+            - **Bing / IndexNow / Yahoo / DuckDuckGo / Baidu / Shenma**: patrz przyszłe osobne artykuły
+
+            Wartości zmieniają się wraz z rozwojem usług — najdokładniejsza jest oficjalna dokumentacja:
+            - GitHub: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
+            - Cloudflare: <https://developers.cloudflare.com/fundamentals/api/reference/limits/>
+          pt-br: |
+            Este artigo é uma **referência rápida de headers entre serviços**, não uma referência de números de rate limit.
+
+            Os números específicos estão no artigo dedicado a cada serviço:
+            - **GitHub**: 5000 req/h por token, 30 req/min no Search, 1000 req/h/repo no Actions, 1000 req/h/repo com GITHUB_TOKEN — veja [2-github](2-github) §1
+            - **Cloudflare**: 1200 req/5min/token na REST API, limites por produto para Workers/KV/R2/D1 — veja [3-cloudflare](3-cloudflare) §1 §2 §3
+            - **Bing / IndexNow / Yahoo / DuckDuckGo / Baidu / Shenma**: veja os futuros artigos dedicados
+
+            Os números mudam conforme os serviços evoluem — a documentação oficial é a fonte mais precisa:
+            - GitHub: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
+            - Cloudflare: <https://developers.cloudflare.com/fundamentals/api/reference/limits/>
+          pt-pt: |
+            Este artigo é uma **referência rápida de cabeçalhos entre serviços**, não uma referência de valores de rate limit.
+
+            Os valores concretos estão no artigo dedicado a cada serviço:
+            - **GitHub**: 5000 req/h por token, 30 req/min na Search, 1000 req/h/repo nas Actions, 1000 req/h/repo com GITHUB_TOKEN — ver [2-github](2-github) §1
+            - **Cloudflare**: 1200 req/5min/token na REST API, limites por produto para Workers/KV/R2/D1 — ver [3-cloudflare](3-cloudflare) §1 §2 §3
+            - **Bing / IndexNow / Yahoo / DuckDuckGo / Baidu / Shenma**: ver futuros artigos dedicados
+
+            Os valores mudam à medida que os serviços evoluem — a documentação oficial é a fonte mais rigorosa:
+            - GitHub: <https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api>
+            - Cloudflare: <https://developers.cloudflare.com/fundamentals/api/reference/limits/>
         confidence: 10
         reference:
           - docs/2-github.cn.md
@@ -240,6 +863,13 @@ data:
         question:
           cn: "怎么应对 429 / cf-mitigated？"
           en: "How to handle 429 / cf-mitigated responses?"
+          de: 'Wie geht man mit 429- / cf-mitigated-Antworten um?'
+          es: '¿Cómo gestionar las respuestas 429 / cf-mitigated?'
+          ja: '429 / cf-mitigated のレスポンスはどう処理すればよいですか？'
+          ko: '429 / cf-mitigated 응답은 어떻게 처리합니까?'
+          pl: 'Jak obsługiwać odpowiedzi 429 / cf-mitigated?'
+          pt-br: 'Como lidar com respostas 429 / cf-mitigated?'
+          pt-pt: 'Como tratar respostas 429 / cf-mitigated?'
         answer:
           cn: |
             处理逻辑各服务不同：
@@ -265,6 +895,90 @@ data:
             2. Local quota tracking (don't query every request)
             3. Avoid bursts (parallel ≤ 5-10)
             4. Conditional requests reduce wasted responses
+          de: |
+            Die Behandlung unterscheidet sich je nach Dienst:
+
+            - **GitHub**: `Retry-After` beachten, bis `X-RateLimit-Reset` schlafen, Bursts vermeiden – siehe [2-github](2-github) §4
+            - **Cloudflare**: `429` = langsamer werden + Backoff; `cf-mitigated` = Taktung / UA / IP ändern (**nicht automatisch wiederholen**) – siehe [3-cloudflare](3-cloudflare) §4
+            - **Andere Dienste**: meist nur 429, kaum Details – drosseln + zurückhaltende Parallelität
+
+            Allgemein:
+            1. Bei 429 zuerst schlafen (30 Sekunden bis einige Minuten)
+            2. Kontingent lokal mitzählen (nicht bei jeder Anfrage abfragen)
+            3. Bursts vermeiden (parallel ≤ 5-10)
+            4. Conditional Requests reduzieren unnötige Antworten
+          es: |
+            La gestión varía según el servicio:
+
+            - **GitHub**: respeta `Retry-After`, espera hasta `X-RateLimit-Reset`, evita las ráfagas; consulta [2-github](2-github) §4
+            - **Cloudflare**: `429` = reduce el ritmo y aplica backoff; `cf-mitigated` = cambia la cadencia / UA / IP (**no reintentes automáticamente**); consulta [3-cloudflare](3-cloudflare) §4
+            - **Otros servicios**: casi siempre un 429 sin más, con pocos detalles; reduce el ritmo y usa una concurrencia conservadora
+
+            En general:
+            1. Ante un 429, primero espera (entre 30 segundos y unos minutos)
+            2. Lleva la cuenta de la cuota en local (no la consultes en cada petición)
+            3. Evita las ráfagas (en paralelo ≤ 5-10)
+            4. Las peticiones condicionales reducen las respuestas desperdiciadas
+          ja: |
+            対処方法はサービスによって異なります。
+
+            - **GitHub**: `Retry-After` に従い、`X-RateLimit-Reset` までスリープし、バーストを避ける（[2-github](2-github) §4 を参照）
+            - **Cloudflare**: `429` は速度を落としてバックオフし、`cf-mitigated` はリクエスト頻度 / UA / IP を変える（**自動リトライはしない**）（[3-cloudflare](3-cloudflare) §4 を参照）
+            - **その他のサービス**: ほとんどが素の 429 で情報が少ないため、速度を落として同時実行を控えめにする
+
+            一般原則:
+            1. 429 が返ったら、まずスリープする（30 秒から数分）
+            2. クォータはローカルで追跡する（リクエストのたびに問い合わせない）
+            3. バーストを避ける（並列 ≤ 5-10）
+            4. 条件付きリクエストで無駄なレスポンスを減らす
+          ko: |
+            처리 방법은 서비스마다 다릅니다.
+
+            - **GitHub**: `Retry-After`를 준수하고, `X-RateLimit-Reset`까지 sleep하며, 버스트를 피합니다 — [2-github](2-github) §4 참조
+            - **Cloudflare**: `429`는 속도를 늦추고 back off, `cf-mitigated`는 요청 주기 / UA / IP 변경(**자동 재시도 금지**) — [3-cloudflare](3-cloudflare) §4 참조
+            - **기타 서비스**: 대개 정보 없는 429이며 상세 내용이 드뭅니다 — 속도를 늦추고 동시성을 보수적으로 설정합니다
+
+            일반 원칙:
+            1. 429를 받으면 먼저 sleep(30초에서 몇 분)
+            2. quota를 로컬에서 추적(요청마다 조회하지 않기)
+            3. 버스트 피하기(병렬 ≤ 5-10)
+            4. 조건부 요청으로 낭비되는 응답 줄이기
+          pl: |
+            Obsługa zależy od usługi:
+
+            - **GitHub**: respektuj `Retry-After`, czekaj do `X-RateLimit-Reset`, unikaj serii żądań — patrz [2-github](2-github) §4
+            - **Cloudflare**: `429` = zwolnij i zastosuj backoff; `cf-mitigated` = zmień częstotliwość / UA / IP (**nie ponawiaj automatycznie**) — patrz [3-cloudflare](3-cloudflare) §4
+            - **Inne usługi**: zwykle samo 429 i niewiele szczegółów — zwolnij i ogranicz współbieżność
+
+            Zasady ogólne:
+            1. Przy 429 najpierw odczekaj (od 30 sekund do kilku minut)
+            2. Śledź quotę lokalnie (nie odpytuj o nią przy każdym żądaniu)
+            3. Unikaj serii żądań (równolegle ≤ 5-10)
+            4. Żądania warunkowe ograniczają liczbę zbędnych odpowiedzi
+          pt-br: |
+            O tratamento varia conforme o serviço:
+
+            - **GitHub**: respeite `Retry-After`, aguarde até `X-RateLimit-Reset`, evite rajadas — veja [2-github](2-github) §4
+            - **Cloudflare**: `429` = reduza o ritmo + faça backoff; `cf-mitigated` = mude a cadência / o UA / o IP (**não faça retry automático**) — veja [3-cloudflare](3-cloudflare) §4
+            - **Outros serviços**: geralmente um 429 sem detalhes — reduza o ritmo + use concorrência conservadora
+
+            Regras gerais:
+            1. Ao receber 429, primeiro aguarde (de 30 segundos a alguns minutos)
+            2. Controle a cota localmente (não consulte a cada requisição)
+            3. Evite rajadas (paralelismo ≤ 5-10)
+            4. Requisições condicionais reduzem respostas desperdiçadas
+          pt-pt: |
+            O tratamento varia consoante o serviço:
+
+            - **GitHub**: respeita `Retry-After`, espera até `X-RateLimit-Reset`, evita rajadas — ver [2-github](2-github) §4
+            - **Cloudflare**: `429` = abrandar + fazer backoff; `cf-mitigated` = mudar a cadência / UA / IP (**não repitas automaticamente**) — ver [3-cloudflare](3-cloudflare) §4
+            - **Outros serviços**: na maioria um 429 simples, com poucos detalhes — abranda + usa concorrência conservadora
+
+            Regras gerais:
+            1. Perante um 429, primeiro espera (de 30 segundos a alguns minutos)
+            2. Acompanha a quota localmente (não consultes a cada pedido)
+            3. Evita rajadas (paralelismo ≤ 5-10)
+            4. Os pedidos condicionais reduzem respostas desperdiçadas
         confidence: 10
         reference:
           - docs/2-github.cn.md
@@ -274,6 +988,13 @@ data:
         question:
           cn: "IETF RateLimit-* 草案细节？"
           en: "IETF RateLimit-* draft details?"
+          de: 'Details zum IETF-Entwurf für RateLimit-*?'
+          es: '¿Detalles del borrador RateLimit-* de la IETF?'
+          ja: 'IETF の RateLimit-* ドラフトの詳細は？'
+          ko: 'IETF RateLimit-* 초안의 세부 내용은 무엇입니까?'
+          pl: 'Szczegóły szkicu IETF RateLimit-*?'
+          pt-br: 'Quais são os detalhes do rascunho RateLimit-* da IETF?'
+          pt-pt: 'Detalhes do rascunho RateLimit-* da IETF?'
         answer:
           cn: |
             IETF 的 `RateLimit-*` header 草案（`draft-ietf-httpapis-ratelimit-headers`）正在向 RFC 推进：
@@ -303,6 +1024,104 @@ data:
             - More structured description (policy field)
 
             Full draft: [draft-ietf-httpapis-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/)
+          de: |
+            Der IETF-Entwurf für die `RateLimit-*`-Header (`draft-ietf-httpapis-ratelimit-headers`) ist auf dem Weg zum RFC:
+
+            - **`RateLimit-Limit`**: Kontingent des aktuellen Fensters
+            - **`RateLimit-Remaining`**: verbleibende Anfragen
+            - **`RateLimit-Reset`**: **relative Sekunden** (keine absolute Epoche wie bei GitHub)
+            - **`RateLimit-Policy`**: Beschreibung der Policy
+
+            Unterschiede zu GitHubs `X-RateLimit-*`:
+            - Kein `X-`-Präfix
+            - `Reset` sind relative Sekunden (keine UNIX-Epoche)
+            - Strukturiertere Beschreibung (Policy-Feld)
+
+            Vollständiger Entwurf: [draft-ietf-httpapis-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/)
+          es: |
+            El borrador de cabeceras `RateLimit-*` de la IETF (`draft-ietf-httpapis-ratelimit-headers`) avanza hacia convertirse en RFC:
+
+            - **`RateLimit-Limit`**: cuota de la ventana actual
+            - **`RateLimit-Remaining`**: peticiones restantes
+            - **`RateLimit-Reset`**: **segundos relativos** (no un epoch absoluto como en GitHub)
+            - **`RateLimit-Policy`**: descripción de la política
+
+            Diferencias con `X-RateLimit-*` de GitHub:
+            - Sin el prefijo `X-`
+            - `Reset` son segundos relativos (no UNIX epoch)
+            - Descripción más estructurada (campo de política)
+
+            Borrador completo: [draft-ietf-httpapis-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/)
+          ja: |
+            IETF の `RateLimit-*` ヘッダードラフト（`draft-ietf-httpapis-ratelimit-headers`）は、RFC 化に向けて進んでいます。
+
+            - **`RateLimit-Limit`**: 現在のウィンドウのクォータ
+            - **`RateLimit-Remaining`**: 残りリクエスト数
+            - **`RateLimit-Reset`**: **相対秒数**（GitHub のような絶対値のエポックではない）
+            - **`RateLimit-Policy`**: ポリシーの記述
+
+            GitHub の `X-RateLimit-*` との違い:
+            - `X-` プレフィックスがない
+            - `Reset` は相対秒数（UNIX エポックではない）
+            - より構造化された記述（policy フィールド）
+
+            ドラフト全文: [draft-ietf-httpapis-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/)
+          ko: |
+            IETF의 `RateLimit-*` 헤더 초안(`draft-ietf-httpapis-ratelimit-headers`)은 RFC를 향해 진행 중입니다.
+
+            - **`RateLimit-Limit`**: 현재 window의 quota
+            - **`RateLimit-Remaining`**: 남은 요청 수
+            - **`RateLimit-Reset`**: **상대 초**(GitHub 같은 절대 epoch가 아님)
+            - **`RateLimit-Policy`**: 정책 설명
+
+            GitHub `X-RateLimit-*`와의 차이:
+            - `X-` 접두사가 없습니다
+            - `Reset`은 상대 초입니다(UNIX epoch가 아님)
+            - 더 구조화된 설명(policy 필드)
+
+            초안 전문: [draft-ietf-httpapis-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/)
+          pl: |
+            Szkic IETF dotyczący nagłówków `RateLimit-*` (`draft-ietf-httpapis-ratelimit-headers`) zmierza w stronę RFC:
+
+            - **`RateLimit-Limit`**: quota w bieżącym oknie
+            - **`RateLimit-Remaining`**: liczba pozostałych żądań
+            - **`RateLimit-Reset`**: **względna liczba sekund** (nie bezwzględny epoch jak w GitHub)
+            - **`RateLimit-Policy`**: opis polityki
+
+            Różnice względem `X-RateLimit-*` z GitHub:
+            - Brak prefiksu `X-`
+            - `Reset` to względna liczba sekund (nie UNIX epoch)
+            - Bardziej ustrukturyzowany opis (pole polityki)
+
+            Pełny szkic: [draft-ietf-httpapis-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/)
+          pt-br: |
+            O rascunho da IETF para os headers `RateLimit-*` (`draft-ietf-httpapis-ratelimit-headers`) está a caminho de se tornar uma RFC:
+
+            - **`RateLimit-Limit`**: cota da janela atual
+            - **`RateLimit-Remaining`**: requisições restantes
+            - **`RateLimit-Reset`**: **segundos relativos** (não é um epoch absoluto como no GitHub)
+            - **`RateLimit-Policy`**: descrição da política
+
+            Diferenças em relação ao `X-RateLimit-*` do GitHub:
+            - Sem o prefixo `X-`
+            - `Reset` é em segundos relativos (não UNIX epoch)
+            - Descrição mais estruturada (campo de política)
+
+            Rascunho completo: [draft-ietf-httpapis-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/)
+          pt-pt: |
+            O rascunho de cabeçalhos `RateLimit-*` da IETF (`draft-ietf-httpapis-ratelimit-headers`) está a caminho de se tornar RFC:
+
+            - **`RateLimit-Limit`**: quota da janela atual
+            - **`RateLimit-Remaining`**: pedidos restantes
+            - **`RateLimit-Reset`**: **segundos relativos** (não um epoch absoluto como no GitHub)
+            - **`RateLimit-Policy`**: descrição da política
+
+            Diferenças em relação aos `X-RateLimit-*` do GitHub:
+            - Sem o prefixo `X-`
+            - `Reset` é em segundos relativos (não em UNIX epoch)
+            - Descrição mais estruturada (campo de política)
+
+            Rascunho completo: [draft-ietf-httpapis-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/)
         confidence: 8
         reference:
           - https://datatracker.ietf.org/doc/draft-ietf-httpapis-ratelimit-headers/
