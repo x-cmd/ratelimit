@@ -4,11 +4,25 @@ data:
   - name:
       en: aliyun
       cn: 阿里云
+      de: 'Aliyun'
+      es: 'aliyun'
+      ja: 'aliyun'
+      ko: 'aliyun'
+      pl: 'aliyun'
+      pt-br: 'aliyun'
+      pt-pt: 'aliyun'
     qa:
       - id: aliyun-why-no-headers
         question:
           en: Why doesn't Aliyun return standard rate-limit headers?
           cn: 为什么阿里云不返回标准的速率限制响应头？
+          de: 'Warum liefert Aliyun keine standardmäßigen Rate-Limit-Header?'
+          es: '¿Por qué Aliyun no devuelve cabeceras de rate limit estándar?'
+          ja: 'Aliyun はなぜ標準のレート制限ヘッダーを返さないのですか？'
+          ko: 'Aliyun은 왜 표준 rate limit 헤더를 반환하지 않습니까?'
+          pl: 'Dlaczego Aliyun nie zwraca standardowych nagłówków rate limit?'
+          pt-br: 'Por que a Aliyun não retorna os headers padrão de rate limit?'
+          pt-pt: 'Porque é que a Aliyun não devolve os cabeçalhos padrão de rate limit?'
         answer:
           cn: |
             阿里云 OpenAPI 用的是**自定义错误码体系**，不走 RFC 6585 的 429 + `Retry-After`。
@@ -29,6 +43,13 @@ data:
             `Throttling.CloudBox` (per-resource / per-region
             limit). Clients must parse the body and branch on
             this — HTTP status alone is not enough.
+          de: 'Aliyun OpenAPI verwendet ein eigenes Fehlercode-Schema anstelle von 429 + Retry-After nach RFC 6585. Wird das Rate Limit ausgelöst, enthält der Response-Body ein Feld `Code` mit einem von drei Werten: `Throttling.User` (Limit pro Benutzer), `Throttling.Api` (globales Limit pro API) oder `Throttling.CloudBox` (Limit pro Ressource / pro Region). Clients müssen den Body parsen und danach verzweigen – der HTTP-Status allein reicht nicht.'
+          es: 'Aliyun OpenAPI usa un esquema propio de códigos de error en lugar del 429 + Retry-After de RFC 6585. Cuando se activa el rate limit, el cuerpo de la respuesta contiene un campo `Code` con uno de estos tres valores: `Throttling.User` (límite por usuario), `Throttling.Api` (límite global por API) o `Throttling.CloudBox` (límite por recurso / por región). Los clientes deben analizar el cuerpo y actuar según este valor: el estado HTTP por sí solo no basta.'
+          ja: 'Aliyun OpenAPI は、RFC 6585 の 429 + Retry-After ではなく、独自のエラーコード方式を採用しています。レート制限が発動すると、レスポンスボディの `Code` フィールドに次の 3 つの値のいずれかが入ります：`Throttling.User`（ユーザー単位の上限）、`Throttling.Api`（API 単位の全体上限）、`Throttling.CloudBox`（リソース単位・リージョン単位の上限）。クライアントはボディをパースしてこの値で分岐する必要があります。HTTP ステータスだけでは不十分です。'
+          ko: 'Aliyun OpenAPI는 RFC 6585의 429 + Retry-After 대신 자체 에러 코드 체계를 사용합니다. rate limit이 발동하면 응답 본문의 `Code` 필드에 `Throttling.User`(사용자별 제한), `Throttling.Api`(API별 전역 제한), `Throttling.CloudBox`(리소스별 / 리전별 제한) 세 값 중 하나가 담깁니다. 클라이언트는 본문을 파싱하여 이 값에 따라 분기해야 하며, HTTP 상태 코드만으로는 충분하지 않습니다.'
+          pl: 'Aliyun OpenAPI używa własnego schematu kodów błędów zamiast 429 + Retry-After z RFC 6585. Po przekroczeniu limitu treść odpowiedzi zawiera pole `Code` z jedną z trzech wartości: `Throttling.User` (limit na użytkownika), `Throttling.Api` (globalny limit danego API) lub `Throttling.CloudBox` (limit na zasób / region). Klient musi sparsować treść i na tej podstawie rozgałęzić logikę — sam status HTTP nie wystarczy.'
+          pt-br: 'A OpenAPI da Aliyun usa um esquema próprio de códigos de erro em vez do 429 + Retry-After da RFC 6585. Quando o rate limit é acionado, o corpo da resposta contém um campo `Code` com um de três valores: `Throttling.User` (limite por usuário), `Throttling.Api` (limite global por API) ou `Throttling.CloudBox` (limite por recurso / por região). Os clientes precisam fazer o parse do corpo e tratar cada caso: o status HTTP sozinho não basta.'
+          pt-pt: 'A Aliyun OpenAPI usa um esquema próprio de códigos de erro em vez do 429 + Retry-After da RFC 6585. Quando o rate limit é acionado, o corpo da resposta contém um campo `Code` com um de três valores: `Throttling.User` (limite por utilizador), `Throttling.Api` (limite global por API) ou `Throttling.CloudBox` (limite por recurso / por região). Os clientes têm de analisar o corpo e decidir com base nisso: o estado HTTP, por si só, não chega.'
         confidence: 9
         reference:
           - docs/4-aliyun.en.md
@@ -38,6 +59,13 @@ data:
         question:
           en: What's the difference between the three Throttling.* codes?
           cn: 三个 Throttling.* 错误码有什么区别？
+          de: 'Was ist der Unterschied zwischen den drei Throttling.*-Codes?'
+          es: '¿En qué se diferencian los tres códigos Throttling.*?'
+          ja: '3 つの Throttling.* コードの違いは何ですか？'
+          ko: '세 가지 Throttling.* 코드의 차이는 무엇입니까?'
+          pl: 'Czym różnią się trzy kody Throttling.*?'
+          pt-br: 'Qual é a diferença entre os três códigos Throttling.*?'
+          pt-pt: 'Qual é a diferença entre os três códigos Throttling.*?'
         answer:
           cn: |
             - **`Throttling.User`** —— 你的单用户配额触发。最常见，简单退避 1 秒就能恢复。
@@ -52,6 +80,13 @@ data:
             `Throttling.CloudBox` — the resource itself
             (instance / region) is congested. May need tens of
             seconds to recover; consider regional failover.
+          de: '`Throttling.User` — dein Kontingent pro Benutzer ist ausgeschöpft. Der häufigste Fall; mit einfachem Backoff nach 1 Sekunde behoben. `Throttling.Api` — das globale Kontingent der API (über alle Mandanten hinweg) ist ausgeschöpft; du konkurrierst mit allen anderen Nutzern dieser API. Erfordert längeres Backoff (5+ Sekunden). `Throttling.CloudBox` — die Ressource selbst (Instanz / Region) ist überlastet. Die Erholung kann mehrere zehn Sekunden dauern; erwäge ein regionales Failover.'
+          es: '`Throttling.User`: has agotado tu cuota por usuario. Es el más habitual; se recupera en 1 segundo con un backoff sencillo. `Throttling.Api`: se ha agotado la cuota global de la API (entre todos los tenants); compites con todos los demás que usan esa API. Necesita un backoff más largo (5 segundos o más). `Throttling.CloudBox`: el propio recurso (instancia / región) está congestionado. Puede tardar decenas de segundos en recuperarse; plantéate un failover regional.'
+          ja: '`Throttling.User` — ユーザー単位のクォータに達した状態です。最もよく発生し、単純なバックオフで 1 秒後に回復します。`Throttling.Api` — その API の全体クォータ（全テナント合計）に達した状態で、この API を使うすべての利用者と競合しています。より長いバックオフ（5 秒以上）が必要です。`Throttling.CloudBox` — リソース自体（インスタンス／リージョン）が混雑しています。回復に数十秒かかることがあるため、リージョンのフェイルオーバーを検討してください。'
+          ko: '`Throttling.User` — 사용자별 쿼터에 도달한 경우입니다. 가장 흔하며, 간단한 backoff로 1초 안에 복구됩니다. `Throttling.Api` — 해당 API의 전역 쿼터(모든 테넌트 합산)에 도달한 경우로, 이 API를 사용하는 다른 모든 사용자와 경쟁하는 상황입니다. 더 긴 backoff(5초 이상)가 필요합니다. `Throttling.CloudBox` — 리소스 자체(인스턴스 / 리전)가 혼잡한 경우입니다. 복구에 수십 초가 걸릴 수 있으므로 리전 failover를 고려하시기 바랍니다.'
+          pl: '`Throttling.User` — wyczerpany Twój limit na użytkownika. Występuje najczęściej; przy prostym backoffie ustępuje po 1 sekundzie. `Throttling.Api` — wyczerpany globalny limit API (dla wszystkich tenantów); konkurujesz ze wszystkimi, którzy korzystają z tego API. Wymaga dłuższego backoffu (co najmniej 5 sekund). `Throttling.CloudBox` — przeciążony jest sam zasób (instancja / region). Powrót do normy może zająć kilkadziesiąt sekund; rozważ przełączenie na inny region.'
+          pt-br: '`Throttling.User` — sua cota por usuário foi atingida. É o mais comum; recupera em 1 segundo com um backoff simples. `Throttling.Api` — a cota global da API (somando todos os tenants) foi atingida; você está competindo com todos os outros que usam essa API. Exige um backoff mais longo (5 segundos ou mais). `Throttling.CloudBox` — o próprio recurso (instância / região) está congestionado. Pode levar dezenas de segundos para se recuperar; considere um failover regional.'
+          pt-pt: '`Throttling.User`: atingiste a tua quota por utilizador. É o mais comum; recupera em 1 segundo com um backoff simples. `Throttling.Api`: foi atingida a quota global da API (entre todos os tenants); estás a competir com todos os outros que usam esta API. Exige um backoff mais longo (5 segundos ou mais). `Throttling.CloudBox`: o próprio recurso (instância / região) está congestionado. Pode precisar de dezenas de segundos para recuperar; considera um failover regional.'
         confidence: 9
         reference:
           - docs/4-aliyun.en.md
@@ -61,6 +96,13 @@ data:
         question:
           en: For a WeChat Mini Program backend, Aliyun or Tencent Cloud?
           cn: 微信小程序后端，选阿里云还是腾讯云？
+          de: 'Aliyun oder Tencent Cloud für das Backend eines WeChat Mini Program?'
+          es: 'Para el backend de un WeChat Mini Program, ¿Aliyun o Tencent Cloud?'
+          ja: 'WeChat ミニプログラムのバックエンドには、Aliyun と Tencent Cloud のどちらがよいですか？'
+          ko: 'WeChat 미니 프로그램 백엔드에는 Aliyun과 Tencent Cloud 중 어느 것이 좋습니까?'
+          pl: 'Aliyun czy Tencent Cloud na backend WeChat Mini Program?'
+          pt-br: 'Para o backend de um WeChat Mini Program, Aliyun ou Tencent Cloud?'
+          pt-pt: 'Para o backend de um WeChat Mini Program, Aliyun ou Tencent Cloud?'
         answer:
           cn: |
             两家都行，看你在优化什么。
@@ -97,6 +139,62 @@ data:
             calls, Tencent's lower default pushes you toward
             SCF / CloudBase more aggressively than Aliyun's
             per-ECS / per-RDS model.
+          de: |
+            Beide funktionieren; wähle danach, worauf du optimierst.
+
+            **Tencent Cloud hat einen Vorteil im WeChat-Ökosystem.** Tencents CloudBase (TCB), Serverless Cloud Function (SCF), API Gateway und COS bieten alle eine erstklassige Integration mit WeChat Mini Programs – das offizielle `wx-server-sdk` und die Cloud-Function-Vorlagen für Mini Programs zielen darauf ab. Wenn das Mini Program dein Hauptprodukt ist und du ein Serverless-Backend baust, das eng an WeChat-APIs gekoppelt ist (Login, Zahlungen, Abo-Nachrichten), setzt sich die Tooling-Tiefe von Tencent durch.
+
+            **Aliyun hält beim allgemeinen Funktionsumfang chinesischer Clouds mit**, hat aber keine vergleichbaren WeChat-spezifischen Dienste. Wähle Aliyun, wenn du einen Stack über mehrere Regionen und Produkte standardisierst (ECS + RDS + OSS + CDN + WAF, alles in einer Konsole und auf einer Rechnung) und das Mini Program nur eine von mehreren Workloads auf diesem Stack ist.
+
+            **Die Auswirkungen auf die Rate Limits unterscheiden sich leicht:** Tencents Standardwert von 20 QPS ist strenger als die 100 QPS von Aliyun. Führt dein Mini-Program-Backend viele parallele Aufrufe aus, drängt dich der niedrigere Standardwert von Tencent stärker zu SCF / CloudBase als das Modell pro ECS / pro RDS bei Aliyun.
+          es: |
+            Los dos sirven; elige según lo que quieras optimizar.
+
+            **Tencent Cloud tiene ventaja en el ecosistema WeChat.** CloudBase (TCB), Serverless Cloud Function (SCF), API Gateway y COS de Tencent cuentan con integración de primera clase con los WeChat Mini Programs: el `wx-server-sdk` oficial y las plantillas de funciones en la nube para Mini Programs apuntan a ellos. Si el Mini Program es tu producto principal y estás creando un backend serverless muy acoplado a las API de WeChat (inicio de sesión, pagos, mensajes de suscripción), gana Tencent por la profundidad de sus herramientas.
+
+            **Aliyun iguala el conjunto general de funciones de las nubes chinas**, pero no ofrece servicios específicos para WeChat del mismo modo. Elige Aliyun si estás estandarizando un stack multirregión y multiproducto (ECS + RDS + OSS + CDN + WAF, todo en una sola consola y una sola factura) y el Mini Program es una de las varias cargas de trabajo de ese stack.
+
+            **Las implicaciones en los rate limits difieren un poco:** el límite por defecto de Tencent, 20 QPS, es más estricto que los 100 QPS de Aliyun, así que si el backend de tu Mini Program hace muchas llamadas concurrentes, ese límite más bajo te empuja hacia SCF / CloudBase con más fuerza que el modelo por ECS / por RDS de Aliyun.
+          ja: |
+            どちらでも構築できます。何を最適化したいかで選んでください。
+
+            **Tencent Cloud は WeChat エコシステムで優位です。** Tencent の CloudBase（TCB）、Serverless Cloud Function（SCF）、API Gateway、COS はいずれも WeChat ミニプログラムとのファーストクラスの連携を備えており、公式の `wx-server-sdk` やミニプログラムのクラウド関数テンプレートもこれらを対象としています。ミニプログラムが主力プロダクトで、WeChat API（ログイン、決済、サブスクライブメッセージ）と密結合したサーバーレスバックエンドを構築するなら、ツールの充実度で Tencent が勝ります。
+
+            **Aliyun は中国系クラウドとして幅広い機能を同等に備えています**が、WeChat 専用のサービスは同じようには揃っていません。マルチリージョン・複数プロダクトのスタック（ECS + RDS + OSS + CDN + WAF を 1 つのコンソールと 1 つの請求にまとめる）に標準化していて、ミニプログラムがそのスタック上の複数のワークロードの 1 つである場合は、Aliyun を選んでください。
+
+            **レート制限への影響も少し異なります：** Tencent のデフォルトの 20 QPS は Aliyun の 100 QPS より厳しいため、ミニプログラムのバックエンドで多数の同時呼び出しが発生する場合、デフォルト値が低い Tencent では、ECS 単位・RDS 単位の Aliyun のモデル以上に、SCF / CloudBase への移行が強く促されます。
+          ko: |
+            둘 다 사용할 수 있으며, 무엇을 우선하느냐에 따라 선택하시면 됩니다.
+
+            **Tencent Cloud는 WeChat 생태계에서 강점이 있습니다.** Tencent의 CloudBase (TCB), Serverless Cloud Function (SCF), API Gateway, COS는 모두 WeChat 미니 프로그램과의 통합을 최우선으로 지원하며, 공식 `wx-server-sdk`와 미니 프로그램 클라우드 함수 템플릿도 이들을 대상으로 합니다. 미니 프로그램이 주력 제품이고 WeChat API(로그인, 결제, 구독 메시지)와 긴밀하게 결합된 서버리스 백엔드를 구축한다면 Tencent의 도구 완성도가 우위에 있습니다.
+
+            **Aliyun은 중국 클라우드의 폭넓은 기능 구성에서는 뒤지지 않지만**, 같은 방식의 WeChat 전용 서비스는 없습니다. 여러 리전과 여러 제품에 걸친 스택(ECS + RDS + OSS + CDN + WAF를 하나의 콘솔과 하나의 청구서로 관리)으로 표준화하고, 미니 프로그램이 그 스택의 여러 워크로드 중 하나라면 Aliyun을 선택하시기 바랍니다.
+
+            **rate limit 측면의 영향도 약간 다릅니다.** Tencent의 기본값 20 QPS는 Aliyun의 100 QPS보다 빡빡합니다. 따라서 미니 프로그램 백엔드에서 동시 호출이 많다면, Tencent의 낮은 기본값 때문에 Aliyun의 per-ECS / per-RDS 모델보다 SCF / CloudBase 쪽으로 훨씬 강하게 유도됩니다.
+          pl: |
+            Oba się sprawdzą; wybór zależy od tego, pod kątem czego optymalizujesz.
+
+            **Tencent Cloud ma przewagę w ekosystemie WeChat.** CloudBase (TCB), Serverless Cloud Function (SCF), API Gateway i COS od Tencenta mają pierwszorzędną integrację z WeChat Mini Program — właśnie na te usługi nastawione są oficjalny `wx-server-sdk` i szablony funkcji chmurowych Mini Program. Jeśli Mini Program to Twój główny produkt i budujesz backend serverless ściśle powiązany z API WeChat (logowanie, płatności, wiadomości subskrypcyjne), wygrywa dopracowanie narzędzi Tencenta.
+
+            **Aliyun dorównuje szerszemu zestawowi funkcji chińskich chmur**, ale nie ma w ten sam sposób usług dedykowanych WeChat. Wybierz Aliyun, jeśli standaryzujesz stos obejmujący wiele regionów i produktów (ECS + RDS + OSS + CDN + WAF w jednej konsoli i na jednym rachunku), a Mini Program jest jednym z kilku obciążeń w tym stosie.
+
+            **Konsekwencje dla rate limitów nieco się różnią:** domyślne 20 QPS w Tencent to mniej niż 100 QPS w Aliyun, więc jeśli backend Mini Program wykonuje wiele równoległych wywołań, niższy limit Tencenta popycha Cię w stronę SCF / CloudBase mocniej niż model per ECS / per RDS w Aliyun.
+          pt-br: |
+            As duas funcionam; escolha de acordo com o que você quer otimizar.
+
+            **A Tencent Cloud tem vantagem no ecossistema WeChat.** O CloudBase (TCB), o Serverless Cloud Function (SCF), o API Gateway e o COS da Tencent têm integração nativa com WeChat Mini Programs: o `wx-server-sdk` oficial e os templates de cloud functions para Mini Programs são voltados para eles. Se o Mini Program é seu produto principal e você está criando um backend serverless fortemente acoplado às APIs do WeChat (login, pagamentos, subscribe messages), a profundidade das ferramentas da Tencent leva a melhor.
+
+            **A Aliyun acompanha o conjunto de recursos das nuvens chinesas em geral**, mas não tem serviços específicos para o WeChat da mesma forma. Escolha a Aliyun se você está padronizando uma stack multirregião e multiproduto (ECS + RDS + OSS + CDN + WAF, tudo em um só console e uma só fatura) e o Mini Program é uma entre várias cargas de trabalho dessa stack.
+
+            **As implicações de rate limit são um pouco diferentes:** o padrão de 20 QPS da Tencent é mais restrito que os 100 QPS da Aliyun; por isso, se o backend do seu Mini Program faz muitas chamadas concorrentes, o padrão mais baixo da Tencent empurra você para o SCF / CloudBase com mais força do que o modelo por ECS / por RDS da Aliyun.
+          pt-pt: |
+            Ambas funcionam; escolhe em função do que queres otimizar.
+
+            **A Tencent Cloud tem vantagem no ecossistema WeChat.** O CloudBase (TCB), o Serverless Cloud Function (SCF), o API Gateway e o COS da Tencent têm integração de primeira classe com WeChat Mini Programs: o `wx-server-sdk` oficial e os modelos de cloud functions para Mini Programs são direcionados para estes serviços. Se o Mini Program é o teu produto principal e estás a construir um backend serverless fortemente acoplado às APIs do WeChat (início de sessão, pagamentos, mensagens de subscrição), a profundidade das ferramentas da Tencent leva a melhor.
+
+            **A Aliyun acompanha o conjunto mais amplo de funcionalidades das clouds chinesas**, mas não tem serviços específicos para o WeChat da mesma forma. Escolhe a Aliyun se estás a uniformizar uma stack multirregião e multiproduto (ECS + RDS + OSS + CDN + WAF, tudo na mesma consola e numa só fatura) e o Mini Program é uma de várias cargas de trabalho nessa stack.
+
+            **As implicações de rate limit diferem um pouco:** os 20 QPS predefinidos da Tencent são mais restritivos do que os 100 QPS da Aliyun, por isso, se o backend do teu Mini Program faz muitas chamadas em simultâneo, o limite predefinido mais baixo da Tencent empurra-te para o SCF / CloudBase de forma mais agressiva do que o modelo por ECS / por RDS da Aliyun.
         confidence: 8
         reference:
           - docs/4-aliyun.en.md
@@ -106,6 +204,13 @@ data:
         question:
           en: WeChat Mini Program needs cross-region deployment — Aliyun or Tencent?
           cn: 微信小程序要跨地域部署，选阿里云还是腾讯云？
+          de: 'WeChat Mini Program braucht regionsübergreifendes Deployment – Aliyun oder Tencent?'
+          es: 'Un WeChat Mini Program necesita despliegue en varias regiones: ¿Aliyun o Tencent?'
+          ja: 'WeChat ミニプログラムをクロスリージョン展開する場合、Aliyun と Tencent のどちらがよいですか？'
+          ko: 'WeChat 미니 프로그램을 여러 리전에 배포해야 한다면 Aliyun과 Tencent 중 어느 것이 좋습니까?'
+          pl: 'WeChat Mini Program wymaga wdrożenia w wielu regionach — Aliyun czy Tencent?'
+          pt-br: 'WeChat Mini Program precisa de implantação multirregião: Aliyun ou Tencent?'
+          pt-pt: 'O WeChat Mini Program precisa de implementação multirregião: Aliyun ou Tencent?'
         answer:
           cn: |
             **腾讯云**在中国大陆 APAC 覆盖更好，但全球节点少。**阿里云**通过 Alibaba Cloud 国际品牌在全球有更多地域（美东、美西、欧洲、APAC 等）。
@@ -135,6 +240,48 @@ data:
             / region-level throttling from Aliyun and Tencent
             both get hit at higher loads in single-region
             deployments.
+          de: |
+            Tencent Cloud hat in Festlandchina die bessere APAC-Abdeckung, aber eine kleinere globale Präsenz. Aliyun bietet unter der internationalen Marke Alibaba Cloud weltweit mehr Regionen (US-East, EU-West, APAC-1 usw.). Für ein Mini Program, das nur Nutzer auf dem Festland bedient, funktioniert beides; Tencents Latenz zu den Festland-APIs von WeChat ist geringfügig besser.
+
+            Für ein Mini Program, das chinesischsprachige Nutzer im Ausland bedient, bieten dir die internationalen Regionen von Aliyun eine bessere globale Latenz. Tencent hat ebenfalls Regionen im Ausland, aber weniger.
+
+            An der Rate-Limit-Situation ändert sich zwischen Single-Region und Multi-Region nichts – beide Anbieter wenden pro Region dieselben Kontingente pro API an. Die `CloudBox`- bzw. regionsweite Drosselung wird bei Aliyun wie bei Tencent in Single-Region-Deployments unter höherer Last erreicht.
+          es: |
+            Tencent Cloud tiene mejor cobertura APAC en China continental, pero una presencia global menor. Aliyun tiene más regiones en todo el mundo (US-East, EU-West, APAC-1, etc.) bajo la marca internacional Alibaba Cloud. Para un Mini Program que solo atienda a usuarios de China continental, sirve cualquiera; la latencia de Tencent hacia las API de WeChat en China continental es ligeramente mejor.
+
+            Para un Mini Program que atienda a usuarios de habla china en el extranjero, las regiones internacionales de Aliyun ofrecen mejor latencia global. Tencent tiene regiones en el extranjero, pero son menos.
+
+            El comportamiento de los rate limits no cambia entre una sola región y varias: ambos proveedores aplican las mismas cuotas por API en cada región. El throttling `CloudBox` / a nivel de región de Aliyun y Tencent se alcanza en los dos casos con cargas altas en despliegues de una sola región.
+          ja: |
+            Tencent Cloud は中国本土を含む APAC のカバレッジに優れていますが、グローバル展開の規模は小さめです。Aliyun は Alibaba Cloud の国際ブランドで、世界中により多くのリージョン（US-East、EU-West、APAC-1 など）を持っています。中国本土のユーザーだけを対象とするミニプログラムなら、どちらでも構いません。WeChat の中国本土向け API へのレイテンシは Tencent がわずかに優れています。
+
+            海外の中国語話者を対象とするミニプログラムでは、Aliyun の国際リージョンのほうがグローバルなレイテンシで有利です。Tencent にも海外リージョンはありますが、数は少なめです。
+
+            レート制限の扱いは、単一リージョンでもマルチリージョンでも変わりません。どちらのベンダーも、API ごとの同じクォータをリージョン単位で適用します。Aliyun と Tencent の `CloudBox` / リージョンレベルのスロットリングは、単一リージョン構成で負荷が高くなると、どちらでも発生します。
+          ko: |
+            Tencent Cloud는 중국 본토에서 APAC 커버리지가 더 좋지만 글로벌 거점은 더 적습니다. Aliyun은 Alibaba Cloud 국제 브랜드로 전 세계에 더 많은 리전(US-East, EU-West, APAC-1 등)을 보유하고 있습니다. 본토 사용자만 대상으로 하는 미니 프로그램이라면 둘 다 괜찮으며, WeChat 본토 API까지의 지연 시간은 Tencent가 약간 더 낫습니다.
+
+            해외의 중국어 사용자를 대상으로 하는 미니 프로그램이라면 Aliyun의 국제 리전이 더 나은 글로벌 지연 시간을 제공합니다. Tencent에도 해외 리전이 있지만 수가 더 적습니다.
+
+            단일 리전이든 멀티 리전이든 rate limit 정책은 달라지지 않습니다. 두 업체 모두 리전마다 동일한 API별 쿼터를 적용합니다. Aliyun과 Tencent의 `CloudBox` / 리전 수준 throttling은 모두 단일 리전 배포에서 부하가 높을 때 더 쉽게 발생합니다.
+          pl: |
+            Tencent Cloud ma lepsze pokrycie APAC w Chinach kontynentalnych, ale mniejszy zasięg globalny. Aliyun ma więcej regionów na świecie (US-East, EU-West, APAC-1 itd.) pod międzynarodową marką Alibaba Cloud. Dla Mini Programu obsługującego tylko użytkowników w Chinach kontynentalnych sprawdzi się każdy z nich; opóźnienia Tencenta do kontynentalnych API WeChat są minimalnie lepsze.
+
+            Dla Mini Programu obsługującego chińskojęzycznych użytkowników za granicą międzynarodowe regiony Aliyun zapewniają lepsze opóźnienia w skali globalnej. Zagraniczne regiony Tencenta istnieją, ale jest ich mniej.
+
+            Zasady rate limitów nie zmieniają się między wdrożeniem jedno- i wieloregionowym — obaj dostawcy stosują te same limity per API w każdym regionie. Przy wdrożeniu w jednym regionie i większym obciążeniu trafisz na throttling typu `CloudBox` / na poziomie regionu zarówno w Aliyun, jak i w Tencent.
+          pt-br: |
+            A Tencent Cloud tem melhor cobertura APAC na China continental, mas uma presença global menor. A Aliyun tem mais regiões no mundo (US-East, EU-West, APAC-1 etc.) sob a marca internacional Alibaba Cloud. Para um Mini Program que atende apenas usuários da China continental, qualquer uma serve; a latência da Tencent até as APIs do WeChat no continente é ligeiramente melhor.
+
+            Para um Mini Program que atende usuários de língua chinesa no exterior, as regiões internacionais da Aliyun oferecem melhor latência global. As regiões da Tencent fora da China existem, mas são em menor número.
+
+            A postura de rate limit não muda entre região única e multirregião: os dois fornecedores aplicam as mesmas cotas por API em cada região. O `CloudBox` / throttling no nível de região, tanto na Aliyun quanto na Tencent, é atingido em cargas mais altas em implantações de região única.
+          pt-pt: |
+            A Tencent Cloud tem melhor cobertura APAC na China continental, mas uma presença global menor. A Aliyun tem mais regiões a nível global (US-East, EU-West, APAC-1, etc.) sob a marca internacional Alibaba Cloud. Para um Mini Program que serve apenas utilizadores da China continental, qualquer uma serve; a latência da Tencent até às APIs do WeChat na China continental é ligeiramente melhor.
+
+            Para um Mini Program que serve utilizadores de língua chinesa no estrangeiro, as regiões internacionais da Aliyun dão-te melhor latência global. A Tencent tem regiões no estrangeiro, mas em menor número.
+
+            A postura de rate limit não muda entre implementações numa só região e multirregião: ambos os fornecedores aplicam as mesmas quotas por API em cada região. O throttling `CloudBox` / ao nível da região, tanto na Aliyun como na Tencent, é atingido com cargas elevadas em implementações numa só região.
         confidence: 8
         reference:
           - docs/4-aliyun.en.md

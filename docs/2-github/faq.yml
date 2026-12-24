@@ -4,11 +4,25 @@ data:
   - name:
       en: rate limit basics
       cn: 速率限制基础
+      de: 'Rate-Limit-Grundlagen'
+      es: 'conceptos básicos del rate limit'
+      ja: 'レート制限の基本'
+      ko: 'rate limit 기본 사항'
+      pl: 'podstawy rate limit'
+      pt-br: 'noções básicas de rate limit'
+      pt-pt: 'noções básicas de rate limit'
     qa:
       - id: github-api-rate-limit-numbers
         question:
           cn: "GitHub API 速率限制是多少？"
           en: "What are GitHub API rate limits?"
+          de: 'Was sind die Rate Limits der GitHub API?'
+          es: '¿Cuáles son los rate limits de la API de GitHub?'
+          ja: 'GitHub API のレート制限とは何ですか？'
+          ko: 'GitHub API rate limit이란 무엇입니까?'
+          pl: 'Jakie są limity rate limit w GitHub API?'
+          pt-br: 'Quais são os rate limits da API do GitHub?'
+          pt-pt: 'Quais são os rate limits da API do GitHub?'
         answer:
           cn: |
             GitHub API 速率限制分认证情况：
@@ -28,6 +42,62 @@ data:
             - **GITHUB_TOKEN** (Actions default): 1000 req/hr per workflow run per repo
 
             See Section 1 for full table.
+          de: |
+            - **Ohne Authentifizierung**: 60 req/hr pro Quell-IP
+            - **PAT / OAuth / GitHub App**: 5000 req/hr pro Token oder Installation
+            - **Search API**: 30 req/min (separater Bucket)
+            - **Actions API**: 1000 req/hr pro Repository
+            - **GITHUB_TOKEN** (Standard in Actions): 1000 req/hr pro Workflow-Lauf pro Repository
+
+            Die vollständige Tabelle steht in Abschnitt 1.
+          es: |
+            - **Sin autenticar**: 60 req/hr por IP de origen
+            - **PAT / OAuth / GitHub App**: 5000 req/hr por token o instalación
+            - **Search API**: 30 req/min (bucket aparte)
+            - **Actions API**: 1000 req/hr por repo
+            - **GITHUB_TOKEN** (predeterminado en Actions): 1000 req/hr por ejecución de workflow y repo
+
+            Consulta la tabla completa en la sección 1.
+          ja: |
+            - **未認証**: 送信元 IP あたり 60 req/hr
+            - **PAT / OAuth / GitHub App**: token または installation あたり 5000 req/hr
+            - **Search API**: 30 req/min（別バケット）
+            - **Actions API**: リポジトリあたり 1000 req/hr
+            - **GITHUB_TOKEN**（Actions のデフォルト）: リポジトリごとのワークフロー実行あたり 1000 req/hr
+
+            一覧表は Section 1 を参照してください。
+          ko: |
+            - **미인증**: 소스 IP당 60 req/hr
+            - **PAT / OAuth / GitHub App**: token 또는 installation당 5000 req/hr
+            - **Search API**: 30 req/min(별도 bucket)
+            - **Actions API**: repo당 1000 req/hr
+            - **GITHUB_TOKEN**(Actions 기본값): repo별 workflow run당 1000 req/hr
+
+            전체 표는 Section 1을 참조하십시오.
+          pl: |
+            - **Bez uwierzytelnienia**: 60 req/hr na źródłowy adres IP
+            - **PAT / OAuth / GitHub App**: 5000 req/hr na token lub instalację
+            - **Search API**: 30 req/min (osobna pula)
+            - **Actions API**: 1000 req/hr na repo
+            - **GITHUB_TOKEN** (domyślny w Actions): 1000 req/hr na uruchomienie workflow na repo
+
+            Pełną tabelę zawiera sekcja 1.
+          pt-br: |
+            - **Sem autenticação**: 60 req/h por IP de origem
+            - **PAT / OAuth / GitHub App**: 5000 req/h por token ou instalação
+            - **Search API**: 30 req/min (bucket separado)
+            - **Actions API**: 1000 req/h por repositório
+            - **GITHUB_TOKEN** (padrão do Actions): 1000 req/h por execução de workflow por repositório
+
+            Veja a tabela completa na Seção 1.
+          pt-pt: |
+            - **Sem autenticação**: 60 req/h por IP de origem
+            - **PAT / OAuth / GitHub App**: 5000 req/h por token ou instalação
+            - **Search API**: 30 req/min (bucket separado)
+            - **Actions API**: 1000 req/h por repositório
+            - **GITHUB_TOKEN** (predefinição das Actions): 1000 req/h por execução de workflow por repositório
+
+            Vê a tabela completa na Secção 1.
         confidence: 10
         reference:
           - docs/2-github.en.md
@@ -37,6 +107,13 @@ data:
         question:
           cn: "GitHub 二级速率限制是什么？跟主限速有什么区别？"
           en: "What is GitHub's secondary rate limit? How is it different from primary?"
+          de: 'Was ist das Secondary Rate Limit von GitHub? Wie unterscheidet es sich vom Primary Rate Limit?'
+          es: '¿Qué es el secondary rate limit de GitHub? ¿En qué se diferencia del primario?'
+          ja: 'GitHub の secondary rate limit とは何ですか？primary との違いは？'
+          ko: 'GitHub의 secondary rate limit이란 무엇입니까? primary와는 어떻게 다릅니까?'
+          pl: 'Czym jest secondary rate limit w GitHub? Czym różni się od primary?'
+          pt-br: 'O que é o secondary rate limit do GitHub? Qual é a diferença para o primário?'
+          pt-pt: 'O que é o secondary rate limit do GitHub? Em que difere do primary?'
         answer:
           cn: |
             **二级速率限制**是 GitHub 在主限速之外的另一层启发式保护：
@@ -54,6 +131,62 @@ data:
             - **Fires even with primary quota headroom** — this is abuse detection, not quota exhaustion
 
             Avoid by: spacing requests (parallel ≤ 5-10), conditional requests (`If-None-Match` returns 304), avoiding tight polling, picking the right download surface.
+          de: |
+            Das **Secondary Rate Limit** ist GitHubs heuristische Missbrauchserkennung zusätzlich zum Primary Limit:
+
+            - **Auslöser**: kurze Bursts / zu viele gleichzeitig laufende Anfragen / wiederholt identischer Inhalt
+            - **Antwort**: dasselbe 429 + `Retry-After` wie beim Primary Limit – **an der Antwort lässt sich nicht erkennen, welches gegriffen hat**
+            - **Greift auch, wenn das Primary-Kontingent noch Spielraum hat** – es geht um Missbrauchserkennung, nicht um ein erschöpftes Kontingent
+
+            So vermeiden Sie es: Anfragen verteilen (parallel ≤ 5-10), Conditional Requests nutzen (`If-None-Match` liefert 304), enges Polling vermeiden, den richtigen Download-Weg wählen.
+          es: |
+            El **secondary rate limit** es la detección heurística de abusos que GitHub aplica además del límite primario:
+
+            - **Desencadenantes**: ráfagas cortas / demasiadas peticiones simultáneas en curso / contenido idéntico repetido
+            - **Respuesta**: el mismo 429 + `Retry-After` que el primario; **la respuesta no permite saber cuál se ha activado**
+            - **Salta aunque te quede margen en la cuota primaria**: es detección de abusos, no agotamiento de cuota
+
+            Para evitarlo: espacia las peticiones (en paralelo ≤ 5-10), usa peticiones condicionales (`If-None-Match` devuelve 304), evita el polling muy seguido y elige la vía de descarga adecuada.
+          ja: |
+            **Secondary rate limit** は、primary の制限に加えて GitHub が行うヒューリスティックな不正利用検知です。
+
+            - **発動条件**: 短時間のバースト / 同時実行中のリクエストが多すぎる / 同一内容の繰り返し
+            - **レスポンス**: primary と同じ 429 + `Retry-After` のため、**レスポンスからはどちらが発動したか判別できません**
+            - **primary のクォータに余裕があっても発動します**。これはクォータ枯渇ではなく不正利用の検知です
+
+            回避策: リクエストの間隔を空ける（並列 ≤ 5-10）、条件付きリクエストを使う（`If-None-Match` は 304 を返す）、短い間隔のポーリングを避ける、適切なダウンロード経路を選ぶ。
+          ko: |
+            **Secondary rate limit**은 primary limit 위에 얹힌 GitHub의 휴리스틱 남용 탐지입니다.
+
+            - **발동 조건**: 짧은 버스트 / 너무 많은 동시 처리 중 요청 / 동일한 내용의 반복
+            - **응답**: primary와 똑같은 429 + `Retry-After` — **응답만으로는 어느 쪽이 작동했는지 알 수 없습니다**
+            - **primary quota가 남아 있어도 작동합니다** — quota 소진이 아니라 남용 탐지이기 때문입니다
+
+            회피 방법: 요청 간격 두기(병렬 ≤ 5-10), 조건부 요청 사용(`If-None-Match`는 304 반환), 촘촘한 polling 피하기, 알맞은 다운로드 경로 선택하기.
+          pl: |
+            **Secondary rate limit** to heurystyczne wykrywanie nadużyć w GitHub, działające niezależnie od limitu primary:
+
+            - **Wyzwalacze**: krótkie serie / zbyt wiele równoczesnych żądań w locie / powtarzająca się identyczna treść
+            - **Odpowiedź**: to samo 429 + `Retry-After` co przy primary — **z odpowiedzi nie da się wywnioskować, który zadziałał**
+            - **Działa nawet przy zapasie quoty primary** — to wykrywanie nadużyć, a nie wyczerpanie quoty
+
+            Jak unikać: rozkładaj żądania w czasie (równolegle ≤ 5-10), stosuj żądania warunkowe (`If-None-Match` zwraca 304), unikaj częstego pollingu i wybieraj właściwy sposób pobierania.
+          pt-br: |
+            O **secondary rate limit** é a detecção heurística de abuso que o GitHub aplica além do limite primário:
+
+            - **Gatilhos**: rajadas curtas / requisições simultâneas demais em andamento / conteúdo idêntico repetido
+            - **Resposta**: o mesmo 429 + `Retry-After` do primário — **não dá para saber pela resposta qual dos dois disparou**
+            - **Dispara mesmo com folga na cota primária** — é detecção de abuso, não esgotamento de cota
+
+            Para evitar: espace as requisições (paralelismo ≤ 5-10), use requisições condicionais (`If-None-Match` retorna 304), evite polling intenso e escolha o meio de download adequado.
+          pt-pt: |
+            O **secondary rate limit** é a deteção heurística de abuso do GitHub, acrescentada ao limite primário:
+
+            - **Acionadores**: rajadas curtas / demasiados pedidos simultâneos em curso / conteúdo idêntico repetido
+            - **Resposta**: o mesmo 429 + `Retry-After` do primário — **não é possível saber pela resposta qual foi acionado**
+            - **Dispara mesmo com margem na quota primária** — trata-se de deteção de abuso, não de quota esgotada
+
+            Evita-o assim: espaça os pedidos (paralelismo ≤ 5-10), usa pedidos condicionais (`If-None-Match` devolve 304), evita polling muito frequente e escolhe a via de descarregamento certa.
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -63,6 +196,13 @@ data:
         question:
           cn: "GitHub 403 Forbidden 是什么意思？怎么解决？"
           en: "GitHub 403 Forbidden — what does it mean and how to fix?"
+          de: 'GitHub 403 Forbidden – was bedeutet das und wie behebt man es?'
+          es: 'GitHub 403 Forbidden: ¿qué significa y cómo solucionarlo?'
+          ja: 'GitHub の 403 Forbidden は何を意味し、どう解決しますか？'
+          ko: 'GitHub 403 Forbidden은 무슨 의미이며 어떻게 해결합니까?'
+          pl: 'GitHub 403 Forbidden — co oznacza i jak to naprawić?'
+          pt-br: 'GitHub 403 Forbidden: o que significa e como resolver?'
+          pt-pt: 'GitHub 403 Forbidden: o que significa e como resolver?'
         answer:
           cn: |
             GitHub 返回 **403 Forbidden** 通常意味着**主限速配额用完**：
@@ -92,6 +232,97 @@ data:
             - 200/304 with conditional → no limit triggered
 
             Check `X-RateLimit-Remaining` header.
+          de: |
+            **403 Forbidden** bedeutet in der Regel, dass das **Primary-Kontingent erschöpft** ist:
+
+            - `X-RateLimit-Remaining: 0` in der Antwort bestätigt das
+            - Bis `X-RateLimit-Reset` (UNIX-Epoch-Zeitstempel) schlafen
+
+            **So unterscheiden Sie die Fälle**:
+
+            - 403 + `X-RateLimit-Remaining: 0` → Kontingent erschöpft, auf den Reset warten
+            - 429 + `Retry-After` → kann Secondary Limit oder Kontingent sein
+            - 200/304 bei Conditional Request → kein Limit ausgelöst
+
+            Prüfen Sie den Header `X-RateLimit-Remaining`.
+          es: |
+            **403 Forbidden** suele significar que **se ha agotado la cuota primaria**:
+
+            - `X-RateLimit-Remaining: 0` en la respuesta confirma que es la cuota
+            - Espera hasta `X-RateLimit-Reset` (timestamp en UNIX epoch)
+
+            **Cómo distinguirlos**:
+
+            - 403 + `X-RateLimit-Remaining: 0` → cuota agotada, espera al reinicio
+            - 429 + `Retry-After` → puede ser el secundario o la cuota
+            - 200/304 con petición condicional → no se ha activado ningún límite
+
+            Comprueba la cabecera `X-RateLimit-Remaining`.
+          ja: |
+            **403 Forbidden** は通常、**primary クォータの枯渇**を意味します。
+
+            - レスポンスの `X-RateLimit-Remaining: 0` でクォータ枯渇と確認できます
+            - `X-RateLimit-Reset`（UNIX エポックのタイムスタンプ）までスリープします
+
+            **見分け方**:
+
+            - 403 + `X-RateLimit-Remaining: 0` → クォータ枯渇、リセットを待つ
+            - 429 + `Retry-After` → secondary またはクォータの可能性
+            - 条件付きリクエストで 200/304 → 制限は発動していない
+
+            `X-RateLimit-Remaining` ヘッダーを確認してください。
+          ko: |
+            **403 Forbidden**은 일반적으로 **primary quota 소진**을 뜻합니다.
+
+            - 응답의 `X-RateLimit-Remaining: 0`으로 quota 소진을 확인합니다
+            - `X-RateLimit-Reset`(UNIX epoch 타임스탬프)까지 sleep합니다
+
+            **구분 방법**:
+
+            - 403 + `X-RateLimit-Remaining: 0` → quota 소진, 초기화를 기다립니다
+            - 429 + `Retry-After` → secondary 또는 quota일 수 있습니다
+            - 조건부 요청의 200/304 → 제한이 작동하지 않았습니다
+
+            `X-RateLimit-Remaining` 헤더를 확인하십시오.
+          pl: |
+            **403 Forbidden** zwykle oznacza **wyczerpaną quotę primary**:
+
+            - `X-RateLimit-Remaining: 0` w odpowiedzi potwierdza, że chodzi o quotę
+            - Czekaj do `X-RateLimit-Reset` (znacznik czasu UNIX epoch)
+
+            **Jak rozróżnić przypadki**:
+
+            - 403 + `X-RateLimit-Remaining: 0` → quota wyczerpana, czekaj na reset
+            - 429 + `Retry-After` → może to być secondary albo quota
+            - 200/304 przy żądaniu warunkowym → żaden limit nie zadziałał
+
+            Sprawdź nagłówek `X-RateLimit-Remaining`.
+          pt-br: |
+            **403 Forbidden** normalmente significa que a **cota primária se esgotou**:
+
+            - `X-RateLimit-Remaining: 0` na resposta confirma que é a cota
+            - Aguarde até `X-RateLimit-Reset` (timestamp em UNIX epoch)
+
+            **Como diferenciar**:
+
+            - 403 + `X-RateLimit-Remaining: 0` → cota esgotada, espere o reset
+            - 429 + `Retry-After` → pode ser o secundário ou a cota
+            - 200/304 com requisição condicional → nenhum limite acionado
+
+            Verifique o header `X-RateLimit-Remaining`.
+          pt-pt: |
+            **403 Forbidden** significa normalmente que a **quota primária está esgotada**:
+
+            - `X-RateLimit-Remaining: 0` na resposta confirma que é a quota
+            - Espera até `X-RateLimit-Reset` (carimbo temporal UNIX epoch)
+
+            **Como distinguir**:
+
+            - 403 + `X-RateLimit-Remaining: 0` → quota esgotada, espera pela reposição
+            - 429 + `Retry-After` → pode ser o limite secundário ou a quota
+            - 200/304 com pedido condicional → nenhum limite acionado
+
+            Verifica o cabeçalho `X-RateLimit-Remaining`.
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -101,6 +332,13 @@ data:
         question:
           cn: "GitHub X-RateLimit-Reset 是什么格式？怎么算剩余时间？"
           en: "What's the format of X-RateLimit-Reset?"
+          de: 'Welches Format hat X-RateLimit-Reset?'
+          es: '¿Qué formato tiene X-RateLimit-Reset?'
+          ja: 'X-RateLimit-Reset の形式は何ですか？'
+          ko: 'X-RateLimit-Reset의 형식은 무엇입니까?'
+          pl: 'Jaki format ma X-RateLimit-Reset?'
+          pt-br: 'Qual é o formato do X-RateLimit-Reset?'
+          pt-pt: 'Qual é o formato de X-RateLimit-Reset?'
         answer:
           cn: |
             `X-RateLimit-Reset` 是 **UNIX 时间戳（秒）**，不是"还剩 N 秒"。
@@ -124,6 +362,83 @@ data:
             - `Retry-After`: relative seconds (on 429 responses)
 
             Common footgun — assuming `X-RateLimit-Reset` is relative.
+          de: |
+            `X-RateLimit-Reset` ist ein **UNIX-Epoch-Zeitstempel (Sekunden)**, NICHT die Anzahl der Sekunden bis zum Reset.
+
+            Wartezeit berechnen: `wait = max(reset - now, 1)`
+
+            Nicht mit `Retry-After` verwechseln:
+
+            - `X-RateLimit-Reset`: absolute Epoche (bei 200- / 403-Antworten)
+            - `Retry-After`: relative Sekunden (bei 429-Antworten)
+
+            Häufiger Fallstrick – anzunehmen, `X-RateLimit-Reset` sei relativ.
+          es: |
+            `X-RateLimit-Reset` es un **timestamp en UNIX epoch (segundos)**, NO los segundos que faltan para el reinicio.
+
+            Para calcular el tiempo de espera: `wait = max(reset - now, 1)`
+
+            Diferencia con `Retry-After`:
+
+            - `X-RateLimit-Reset`: epoch absoluto (en respuestas 200 / 403)
+            - `Retry-After`: segundos relativos (en respuestas 429)
+
+            Error típico: dar por hecho que `X-RateLimit-Reset` es relativo.
+          ja: |
+            `X-RateLimit-Reset` は **UNIX エポックのタイムスタンプ（秒）** であり、リセットまでの秒数ではありません。
+
+            待ち時間の計算: `wait = max(reset - now, 1)`
+
+            `Retry-After` との違い:
+
+            - `X-RateLimit-Reset`: 絶対値のエポック（200 / 403 レスポンス）
+            - `Retry-After`: 相対秒数（429 レスポンス）
+
+            よくある落とし穴は、`X-RateLimit-Reset` を相対値だと思い込むことです。
+          ko: |
+            `X-RateLimit-Reset`은 **UNIX epoch 타임스탬프(초)**이며, 초기화까지 남은 초가 아닙니다.
+
+            대기 시간 계산: `wait = max(reset - now, 1)`
+
+            `Retry-After`와 구분해야 합니다.
+
+            - `X-RateLimit-Reset`: 절대 epoch(200 / 403 응답)
+            - `Retry-After`: 상대 초(429 응답)
+
+            흔한 실수는 `X-RateLimit-Reset`을 상대 값으로 간주하는 것입니다.
+          pl: |
+            `X-RateLimit-Reset` to **znacznik czasu UNIX epoch (w sekundach)**, a NIE liczba sekund do resetu.
+
+            Czas oczekiwania: `wait = max(reset - now, 1)`
+
+            Nie myl go z `Retry-After`:
+
+            - `X-RateLimit-Reset`: bezwzględny epoch (w odpowiedziach 200 / 403)
+            - `Retry-After`: względna liczba sekund (w odpowiedziach 429)
+
+            Częsty błąd — założenie, że `X-RateLimit-Reset` jest wartością względną.
+          pt-br: |
+            `X-RateLimit-Reset` é um **timestamp UNIX epoch (em segundos)**, e NÃO a quantidade de segundos até o reset.
+
+            Para calcular o tempo de espera: `wait = max(reset - now, 1)`
+
+            Não confunda com `Retry-After`:
+
+            - `X-RateLimit-Reset`: epoch absoluto (em respostas 200 / 403)
+            - `Retry-After`: segundos relativos (em respostas 429)
+
+            Erro comum: presumir que `X-RateLimit-Reset` é relativo.
+          pt-pt: |
+            `X-RateLimit-Reset` é um **carimbo temporal UNIX epoch (em segundos)**, NÃO o número de segundos até à reposição.
+
+            Para calcular o tempo de espera: `wait = max(reset - now, 1)`
+
+            Distingue-o de `Retry-After`:
+
+            - `X-RateLimit-Reset`: epoch absoluto (em respostas 200 / 403)
+            - `Retry-After`: segundos relativos (em respostas 429)
+
+            Erro comum: assumir que `X-RateLimit-Reset` é relativo.
         confidence: 10
         reference:
           - docs/2-github.en.md
@@ -133,6 +448,13 @@ data:
         question:
           cn: "GitHub Personal Access Token (PAT) 速率限制是多少？"
           en: "GitHub Personal Access Token (PAT) rate limit?"
+          de: 'Rate Limit für GitHub Personal Access Token (PAT)?'
+          es: '¿Cuál es el rate limit de un Personal Access Token (PAT) de GitHub?'
+          ja: 'GitHub の Personal Access Token（PAT）のレート制限は？'
+          ko: 'GitHub Personal Access Token(PAT)의 rate limit은 얼마입니까?'
+          pl: 'Jaki rate limit ma GitHub Personal Access Token (PAT)?'
+          pt-br: 'Qual é o rate limit do Personal Access Token (PAT) do GitHub?'
+          pt-pt: 'Qual é o rate limit de um Personal Access Token (PAT) do GitHub?'
         answer:
           cn: |
             PAT 属于认证用户，配额是 **5000 次/小时/token**。
@@ -150,6 +472,62 @@ data:
             Standard CI pattern: one PAT per workflow for natural isolation.
 
             **Generate PAT**: GitHub → Settings → Developer settings → Personal access tokens → Generate new token.
+          de: |
+            Ein PAT ist authentifiziert, das Kontingent beträgt also **5000 req/hr pro Token**.
+
+            **Mehrere PATs = mehrere Budgets**: 3 PATs = 3 unabhängige Buckets mit je 5000/hr (voneinander isoliert).
+
+            Übliches CI-Muster: ein PAT pro Workflow für eine natürliche Isolation.
+
+            **PAT erzeugen**: GitHub → Settings → Developer settings → Personal access tokens → Generate new token.
+          es: |
+            Un PAT va autenticado, así que la cuota es de **5000 req/hr por token**.
+
+            **Varios PAT = varios presupuestos**: 3 PAT = 3 buckets independientes de 5000/hr (aislados entre sí).
+
+            Patrón habitual en CI: un PAT por workflow para conseguir un aislamiento natural.
+
+            **Generar un PAT**: GitHub → Settings → Developer settings → Personal access tokens → Generate new token.
+          ja: |
+            PAT は認証済みとして扱われるため、クォータは **token あたり 5000 req/hr** です。
+
+            **PAT が複数あれば予算も複数**: PAT が 3 つあれば、独立した 5000/hr のバケットが 3 つになります（互いに分離されています）。
+
+            CI の定番パターンは、ワークフローごとに PAT を 1 つ割り当て、自然に分離することです。
+
+            **PAT の生成**: GitHub → Settings → Developer settings → Personal access tokens → Generate new token。
+          ko: |
+            PAT는 인증된 요청이므로 quota는 **token당 5000 req/hr**입니다.
+
+            **PAT가 여러 개면 예산도 여러 개입니다**: PAT 3개 = 서로 격리된 독립적인 5000/hr bucket 3개.
+
+            표준 CI 패턴은 workflow마다 PAT를 하나씩 두어 자연스럽게 격리하는 것입니다.
+
+            **PAT 생성**: GitHub → Settings → Developer settings → Personal access tokens → Generate new token.
+          pl: |
+            PAT oznacza uwierzytelnienie, więc quota wynosi **5000 req/hr na token**.
+
+            **Wiele PAT = wiele budżetów**: 3 PAT = 3 niezależne pule po 5000/hr (odizolowane od siebie).
+
+            Standardowy wzorzec w CI: jeden PAT na workflow, co zapewnia naturalną izolację.
+
+            **Generowanie PAT**: GitHub → Settings → Developer settings → Personal access tokens → Generate new token.
+          pt-br: |
+            O PAT é autenticado, então a cota é de **5000 req/h por token**.
+
+            **Vários PATs = vários orçamentos**: 3 PATs = 3 buckets independentes de 5000/h (isolados entre si).
+
+            Padrão comum em CI: um PAT por workflow, para isolamento natural.
+
+            **Gerar um PAT**: GitHub → Settings → Developer settings → Personal access tokens → Generate new token.
+          pt-pt: |
+            Um PAT é autenticado, por isso a quota é de **5000 req/h por token**.
+
+            **Vários PAT = vários orçamentos**: 3 PAT = 3 buckets independentes de 5000/h (isolados uns dos outros).
+
+            Padrão habitual em CI: um PAT por workflow, para um isolamento natural.
+
+            **Gerar um PAT**: GitHub → Settings → Developer settings → Personal access tokens → Generate new token.
         confidence: 10
         reference:
           - docs/2-github.en.md
@@ -159,6 +537,13 @@ data:
         question:
           cn: "GitHub Search API 速率限制是多少？"
           en: "GitHub Search API rate limit?"
+          de: 'Rate Limit der GitHub Search API?'
+          es: '¿Cuál es el rate limit de la Search API de GitHub?'
+          ja: 'GitHub Search API のレート制限は？'
+          ko: 'GitHub Search API의 rate limit은 얼마입니까?'
+          pl: 'Jaki rate limit ma GitHub Search API?'
+          pt-br: 'Qual é o rate limit da Search API do GitHub?'
+          pt-pt: 'Qual é o rate limit da Search API do GitHub?'
         answer:
           cn: |
             **30 次/分钟**，独立桶（不计入 REST 主限速的 5000/h）。
@@ -172,6 +557,48 @@ data:
             Much lower than REST primary because search redoes indexing + ranking on each call.
 
             **REST primary quota does NOT cover Search** — separate buckets. Check `X-RateLimit-Resource` header (`core` / `search` / `graphql` / etc.).
+          de: |
+            **30 req/min**, separater Bucket (wird NICHT auf das REST-Primary-Limit von 5000/hr angerechnet).
+
+            Deutlich niedriger als das REST-Primary-Limit, weil die Suche bei jedem Aufruf Indexierung + Ranking neu durchführt.
+
+            **Das REST-Primary-Kontingent deckt Search NICHT ab** – getrennte Buckets. Prüfen Sie den Header `X-RateLimit-Resource` (`core` / `search` / `graphql` usw.).
+          es: |
+            **30 req/min**, en un bucket aparte (NO se descuenta de los 5000/hr del límite primario de REST).
+
+            Es mucho más bajo que el primario de REST porque cada búsqueda repite la indexación y la ordenación por relevancia.
+
+            **La cuota primaria de REST NO cubre Search**: son buckets separados. Comprueba la cabecera `X-RateLimit-Resource` (`core` / `search` / `graphql` / etc.).
+          ja: |
+            **30 req/min** の別バケットです（REST primary の 5000/hr にはカウントされません）。
+
+            検索は呼び出しのたびにインデックス処理とランキングをやり直すため、REST primary よりずっと低くなっています。
+
+            **REST primary のクォータは Search を対象にしません**。バケットは別々です。`X-RateLimit-Resource` ヘッダー（`core` / `search` / `graphql` など）を確認してください。
+          ko: |
+            **30 req/min**이며 별도 bucket입니다(REST primary 5000/hr에서 차감되지 않습니다).
+
+            검색은 호출할 때마다 색인과 순위 산정을 다시 수행하므로 REST primary보다 훨씬 낮습니다.
+
+            **REST primary quota는 Search에 적용되지 않습니다** — bucket이 분리되어 있습니다. `X-RateLimit-Resource` 헤더(`core` / `search` / `graphql` 등)를 확인하십시오.
+          pl: |
+            **30 req/min**, osobna pula (NIE wlicza się do limitu REST primary 5000/hr).
+
+            Limit jest dużo niższy niż REST primary, ponieważ wyszukiwanie przy każdym wywołaniu od nowa wykonuje indeksowanie i ranking.
+
+            **Quota REST primary NIE obejmuje Search** — to osobne pule. Sprawdź nagłówek `X-RateLimit-Resource` (`core` / `search` / `graphql` / itd.).
+          pt-br: |
+            **30 req/min**, em um bucket separado (NÃO é descontado dos 5000/h do limite primário REST).
+
+            É muito menor que o primário REST porque a busca refaz a indexação + o ranqueamento a cada chamada.
+
+            **A cota primária REST NÃO cobre a Search** — são buckets separados. Verifique o header `X-RateLimit-Resource` (`core` / `search` / `graphql` / etc.).
+          pt-pt: |
+            **30 req/min**, num bucket separado (NÃO conta para o limite primário REST de 5000/h).
+
+            É muito inferior ao limite primário REST porque a pesquisa refaz a indexação + ordenação em cada chamada.
+
+            **A quota primária REST NÃO abrange a Search** — são buckets separados. Verifica o cabeçalho `X-RateLimit-Resource` (`core` / `search` / `graphql` / etc.).
         confidence: 10
         reference:
           - docs/2-github.en.md
@@ -181,6 +608,13 @@ data:
         question:
           cn: "GitHub Actions API 速率限制？GITHUB_TOKEN 配额多少？"
           en: "GitHub Actions API rate limit? GITHUB_TOKEN quota?"
+          de: 'Rate Limit der GitHub Actions API? Kontingent von GITHUB_TOKEN?'
+          es: '¿Cuál es el rate limit de la Actions API de GitHub? ¿Y la cuota de GITHUB_TOKEN?'
+          ja: 'GitHub Actions API のレート制限は？GITHUB_TOKEN のクォータは？'
+          ko: 'GitHub Actions API의 rate limit과 GITHUB_TOKEN quota는 얼마입니까?'
+          pl: 'Jaki rate limit ma GitHub Actions API? Jaka jest quota GITHUB_TOKEN?'
+          pt-br: 'Qual é o rate limit da API do GitHub Actions? E a cota do GITHUB_TOKEN?'
+          pt-pt: 'Rate limit da Actions API do GitHub? Qual é a quota do GITHUB_TOKEN?'
         answer:
           cn: |
             **Actions API**：1000 次/小时/repo，`/repos/<o>/<r>/actions/*` 下所有端点共用。
@@ -198,6 +632,62 @@ data:
             **CI pitfall**: N concurrent workflows in same repo all share GITHUB_TOKEN's **single 1000/hr/repo budget**. One runaway workflow takes out the rest.
 
             **Fix**: use PAT (per-token isolation), or GitHub App installation token (per-installation isolation).
+          de: |
+            **Actions API**: 1000 req/hr pro Repository, gemeinsam für alle Endpunkte unter `/repos/<o>/<r>/actions/*`.
+
+            **`${{ secrets.GITHUB_TOKEN }}`** (Workflow-Standard): ebenfalls 1000/hr/repo, **von allen Workflow-Läufen im Repository gemeinsam genutzt**.
+
+            **CI-Fallstrick**: N gleichzeitige Workflows im selben Repository teilen sich das **eine Budget von 1000/hr/repo** des GITHUB_TOKEN. Ein außer Kontrolle geratener Workflow legt die übrigen lahm.
+
+            **Lösung**: ein PAT verwenden (Isolation pro Token) oder ein GitHub-App-Installation-Token (Isolation pro Installation).
+          es: |
+            **Actions API**: 1000 req/hr por repo, compartidas entre todos los endpoints bajo `/repos/<o>/<r>/actions/*`.
+
+            **`${{ secrets.GITHUB_TOKEN }}`** (predeterminado en los workflows): también 1000/hr/repo, **compartidas entre todas las ejecuciones de workflows del repo**.
+
+            **Trampa en CI**: N workflows simultáneos en el mismo repo comparten **un único presupuesto de 1000/hr/repo** de GITHUB_TOKEN. Un solo workflow descontrolado deja sin cuota a los demás.
+
+            **Solución**: usa un PAT (aislamiento por token) o un token de instalación de GitHub App (aislamiento por instalación).
+          ja: |
+            **Actions API**: リポジトリあたり 1000 req/hr で、`/repos/<o>/<r>/actions/*` 配下の全エンドポイントが共有します。
+
+            **`${{ secrets.GITHUB_TOKEN }}`**（ワークフローのデフォルト）: こちらもリポジトリあたり 1000/hr で、**リポジトリ内の全ワークフロー実行で共有されます**。
+
+            **CI の落とし穴**: 同じリポジトリで N 個のワークフローを並行実行すると、すべてが GITHUB_TOKEN の**単一の 1000/hr/repo の予算**を共有します。1 つのワークフローが暴走すると、残りも巻き添えになります。
+
+            **解決策**: PAT（token ごとに分離）または GitHub App の installation token（installation ごとに分離）を使います。
+          ko: |
+            **Actions API**: repo당 1000 req/hr이며, `/repos/<o>/<r>/actions/*` 아래의 모든 엔드포인트가 공유합니다.
+
+            **`${{ secrets.GITHUB_TOKEN }}`**(workflow 기본값): 역시 1000/hr/repo이며, **repo의 모든 workflow run이 공유합니다**.
+
+            **CI 함정**: 같은 repo에서 동시에 실행되는 N개의 workflow는 모두 GITHUB_TOKEN의 **단일 1000/hr/repo 예산**을 공유합니다. workflow 하나가 폭주하면 나머지도 함께 막힙니다.
+
+            **해결책**: PAT를 사용하거나(token별 격리), GitHub App installation token을 사용합니다(installation별 격리).
+          pl: |
+            **Actions API**: 1000 req/hr na repo, wspólne dla wszystkich endpointów pod `/repos/<o>/<r>/actions/*`.
+
+            **`${{ secrets.GITHUB_TOKEN }}`** (domyślny w workflow): również 1000/hr/repo, **współdzielone przez wszystkie uruchomienia workflow w repo**.
+
+            **Pułapka w CI**: N równoległych workflow w tym samym repo korzysta z **jednego budżetu 1000/hr/repo** dla GITHUB_TOKEN. Jeden niekontrolowany workflow blokuje pozostałe.
+
+            **Rozwiązanie**: użyj PAT (izolacja per token) lub tokenu instalacji GitHub App (izolacja per instalacja).
+          pt-br: |
+            **Actions API**: 1000 req/h por repositório, compartilhadas por todos os endpoints em `/repos/<o>/<r>/actions/*`.
+
+            **`${{ secrets.GITHUB_TOKEN }}`** (padrão nos workflows): também 1000/h/repo, **compartilhadas por todas as execuções de workflow do repositório**.
+
+            **Armadilha em CI**: N workflows simultâneos no mesmo repositório compartilham o **único orçamento de 1000/h/repo** do GITHUB_TOKEN. Um workflow descontrolado derruba os demais.
+
+            **Solução**: use um PAT (isolamento por token) ou um token de instalação de GitHub App (isolamento por instalação).
+          pt-pt: |
+            **Actions API**: 1000 req/h por repositório, partilhados por todos os endpoints em `/repos/<o>/<r>/actions/*`.
+
+            **`${{ secrets.GITHUB_TOKEN }}`** (predefinição dos workflows): também 1000/h/repo, **partilhados por todas as execuções de workflows no repositório**.
+
+            **Armadilha em CI**: N workflows simultâneos no mesmo repositório partilham todos um **único orçamento de 1000/h/repo** do GITHUB_TOKEN. Um workflow descontrolado deixa os restantes sem quota.
+
+            **Solução**: usa um PAT (isolamento por token) ou um token de instalação de GitHub App (isolamento por instalação).
         confidence: 10
         reference:
           - docs/2-github.en.md
@@ -206,11 +696,25 @@ data:
   - name:
       en: download without API quota
       cn: 下载不消耗 API 配额
+      de: 'Download ohne API-Kontingent'
+      es: 'descargar sin gastar cuota de API'
+      ja: 'API クォータを使わないダウンロード'
+      ko: 'API quota 없이 다운로드'
+      pl: 'pobieranie bez zużywania quoty API'
+      pt-br: 'download sem consumir cota de API'
+      pt-pt: 'descarregar sem gastar quota da API'
     qa:
       - id: github-download-without-api-quota
         question:
           cn: "GitHub 怎么下载不消耗 API 配额？"
           en: "How to download from GitHub without using API quota?"
+          de: 'Wie lädt man von GitHub herunter, ohne API-Kontingent zu verbrauchen?'
+          es: '¿Cómo descargar de GitHub sin consumir cuota de la API?'
+          ja: 'API クォータを消費せずに GitHub からダウンロードするには？'
+          ko: 'API quota를 쓰지 않고 GitHub에서 다운로드하려면 어떻게 합니까?'
+          pl: 'Jak pobierać z GitHub bez zużywania quoty API?'
+          pt-br: 'Como fazer download do GitHub sem consumir a cota de API?'
+          pt-pt: 'Como descarregar do GitHub sem gastar quota da API?'
         answer:
           cn: |
             GitHub 有 **5 种下载方式，只有 1 种消耗 API 配额**：
@@ -236,6 +740,90 @@ data:
             | CDN mirrors | `cdn.jsdelivr.net/gh/...` etc | ❌ No (CDN-level) |
 
             **Standard pattern**: 1 API call to list + CDN to download = 1 quota use, unlimited downloads.
+          de: |
+            GitHub bietet **5 Download-Methoden, nur 1 zählt auf das API-Kontingent**:
+
+            | Methode | URL | Zählt? |
+            |---|---|---|
+            | Releases API | `api.github.com/...` | ✅ Ja |
+            | HTML-Scraping | `github.com/.../releases/...` | ⚠️ Ja (UI-Limit) |
+            | Archiv-Tarball | `codeload.github.com/...` | ❌ Nein (Fastly CDN) |
+            | Raw-Inhalte | `raw.githubusercontent.com/...` | ❌ Nein (Fastly CDN) |
+            | CDN-Mirrors | `cdn.jsdelivr.net/gh/...` usw. | ❌ Nein (auf CDN-Ebene) |
+
+            **Standardmuster**: 1 API-Aufruf zum Auflisten + CDN zum Herunterladen = 1 Anfrage vom Kontingent, unbegrenzte Downloads.
+          es: |
+            GitHub tiene **5 métodos de descarga, y solo 1 cuenta para la cuota de la API**:
+
+            | Método | URL | ¿Cuenta? |
+            |---|---|---|
+            | Releases API | `api.github.com/...` | ✅ Sí |
+            | Scraping de HTML | `github.com/.../releases/...` | ⚠️ Sí (límite de la interfaz) |
+            | Tarball de archivo | `codeload.github.com/...` | ❌ No (Fastly CDN) |
+            | Contenido raw | `raw.githubusercontent.com/...` | ❌ No (Fastly CDN) |
+            | Mirrors CDN | `cdn.jsdelivr.net/gh/...` etc. | ❌ No (a nivel de CDN) |
+
+            **Patrón estándar**: 1 llamada a la API para listar + CDN para descargar = 1 uso de cuota, descargas ilimitadas.
+          ja: |
+            GitHub には **5 つのダウンロード方法があり、API クォータを消費するのは 1 つだけです**。
+
+            | 方法 | URL | 消費する？ |
+            |---|---|---|
+            | Releases API | `api.github.com/...` | ✅ はい |
+            | HTML スクレイピング | `github.com/.../releases/...` | ⚠️ はい（UI の制限） |
+            | アーカイブ tarball | `codeload.github.com/...` | ❌ いいえ（Fastly CDN） |
+            | Raw コンテンツ | `raw.githubusercontent.com/...` | ❌ いいえ（Fastly CDN） |
+            | CDN ミラー | `cdn.jsdelivr.net/gh/...` など | ❌ いいえ（CDN レベル） |
+
+            **定番パターン**：一覧取得に API を 1 回呼び、ダウンロードは CDN を使えば、クォータ消費は 1 回でダウンロードは無制限です。
+          ko: |
+            GitHub에는 **5가지 다운로드 방법이 있으며, 그중 1가지만 API 할당량에 포함됩니다**:
+
+            | 방법 | URL | 할당량 차감 |
+            |---|---|---|
+            | Releases API | `api.github.com/...` | ✅ 예 |
+            | HTML 스크래핑 | `github.com/.../releases/...` | ⚠️ 예 (UI 제한) |
+            | Archive tarball | `codeload.github.com/...` | ❌ 아니요 (Fastly CDN) |
+            | Raw content | `raw.githubusercontent.com/...` | ❌ 아니요 (Fastly CDN) |
+            | CDN 미러 | `cdn.jsdelivr.net/gh/...` 등 | ❌ 아니요 (CDN 계층) |
+
+            **표준 패턴**: 목록 조회에 API 호출 1회 + CDN으로 다운로드 = 할당량 1회 사용, 다운로드는 무제한입니다.
+          pl: |
+            GitHub ma **5 metod pobierania, a tylko 1 liczy się do limitu API**:
+
+            | Metoda | URL | Liczy się? |
+            |---|---|---|
+            | Releases API | `api.github.com/...` | ✅ Tak |
+            | Scraping HTML | `github.com/.../releases/...` | ⚠️ Tak (limit UI) |
+            | Archiwum tarball | `codeload.github.com/...` | ❌ Nie (CDN Fastly) |
+            | Surowa zawartość | `raw.githubusercontent.com/...` | ❌ Nie (CDN Fastly) |
+            | Mirrory CDN | `cdn.jsdelivr.net/gh/...` itp. | ❌ Nie (na poziomie CDN) |
+
+            **Standardowy wzorzec**: 1 wywołanie API, aby pobrać listę + CDN do pobierania = 1 jednostka limitu, nieograniczona liczba pobrań.
+          pt-br: |
+            O GitHub tem **5 métodos de download, e só 1 conta na cota da API**:
+
+            | Método | URL | Conta? |
+            |---|---|---|
+            | Releases API | `api.github.com/...` | ✅ Sim |
+            | Scraping de HTML | `github.com/.../releases/...` | ⚠️ Sim (limite da UI) |
+            | Tarball de arquivo | `codeload.github.com/...` | ❌ Não (CDN Fastly) |
+            | Conteúdo raw | `raw.githubusercontent.com/...` | ❌ Não (CDN Fastly) |
+            | Mirrors de CDN | `cdn.jsdelivr.net/gh/...` etc | ❌ Não (nível de CDN) |
+
+            **Padrão comum**: 1 chamada de API para listar + CDN para baixar = 1 uso da cota, downloads ilimitados.
+          pt-pt: |
+            O GitHub tem **5 métodos de descarregamento, e só 1 conta para a quota da API**:
+
+            | Método | URL | Conta? |
+            |---|---|---|
+            | Releases API | `api.github.com/...` | ✅ Sim |
+            | Scraping de HTML | `github.com/.../releases/...` | ⚠️ Sim (limite da UI) |
+            | Tarball de arquivo | `codeload.github.com/...` | ❌ Não (CDN da Fastly) |
+            | Conteúdo raw | `raw.githubusercontent.com/...` | ❌ Não (CDN da Fastly) |
+            | Mirrors em CDN | `cdn.jsdelivr.net/gh/...` etc. | ❌ Não (ao nível da CDN) |
+
+            **Padrão habitual**: 1 chamada à API para listar + CDN para descarregar = 1 utilização de quota, descarregamentos ilimitados.
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -245,6 +833,13 @@ data:
         question:
           cn: "raw.githubusercontent.com 会被 GitHub API 速率限制吗？"
           en: "Does raw.githubusercontent.com count against GitHub API rate limit?"
+          de: 'Zählt raw.githubusercontent.com auf das Rate Limit der GitHub API?'
+          es: '¿Cuenta raw.githubusercontent.com para el rate limit de la API de GitHub?'
+          ja: 'raw.githubusercontent.com は GitHub API の rate limit にカウントされますか？'
+          ko: 'raw.githubusercontent.com은 GitHub API rate limit에 포함됩니까?'
+          pl: 'Czy raw.githubusercontent.com liczy się do rate limit API GitHuba?'
+          pt-br: 'O raw.githubusercontent.com conta no rate limit da API do GitHub?'
+          pt-pt: 'O raw.githubusercontent.com conta para o rate limit da API do GitHub?'
         answer:
           cn: |
             **不会**。`raw.githubusercontent.com` 是 Fastly CDN 的一部分，跟 `api.github.com` 走的不是同一条路。
@@ -262,6 +857,62 @@ data:
             - Not in the 5000/hr bucket
 
             If you hit raw's ~60/min limit, it's likely single-IP concurrency. Fix: jsDelivr CDN mirror, IP pool.
+          de: |
+            **Nein**. `raw.githubusercontent.com` läuft über das Fastly CDN und ist von `api.github.com` getrennt.
+
+            - Soft Limit: ~60-100 req/min pro Quell-IP (beobachtet, undokumentiert)
+            - **Kein Kontingent pro Token** – Tokens helfen bei Raw-Inhalten nicht
+            - Nicht Teil des 5000/hr-Budgets
+
+            Wenn du an das Limit von ~60/min bei Raw stößt, liegt es wahrscheinlich an parallelen Anfragen von einer einzigen IP. Abhilfe: jsDelivr-CDN-Mirror, IP-Pool.
+          es: |
+            **No**. `raw.githubusercontent.com` es Fastly CDN, independiente de `api.github.com`.
+
+            - Límite flexible: ~60-100 req/min/IP de origen (observado, no documentado)
+            - **No hay cuota por token**: los tokens no sirven de nada con el contenido raw
+            - No entra en el cupo de 5000/hr
+
+            Si alcanzas el límite de ~60/min de raw, probablemente se deba a la concurrencia desde una sola IP. Solución: mirror CDN de jsDelivr o un pool de IP.
+          ja: |
+            **いいえ**。`raw.githubusercontent.com` は Fastly CDN で、`api.github.com` とは別です。
+
+            - ソフトリミット：送信元 IP ごとに約 60〜100 req/min（実測値、非公開）
+            - **token 単位のクォータはありません** — raw コンテンツには token は効果がありません
+            - 5000/hr の枠には含まれません
+
+            raw の約 60/min の制限に当たる場合は、単一 IP からの並行アクセスが原因である可能性が高いです。対処法：jsDelivr の CDN ミラー、IP プール。
+          ko: |
+            **아닙니다**. `raw.githubusercontent.com`은 Fastly CDN이며 `api.github.com`과는 별개입니다.
+
+            - 소프트 제한: 소스 IP당 약 60-100 req/min (관측값이며 문서화되어 있지 않습니다)
+            - **token별 할당량 없음** — token은 raw content에 도움이 되지 않습니다
+            - 5000/hr 버킷에 포함되지 않습니다
+
+            raw의 약 60/min 제한에 걸린다면 단일 IP의 동시 요청이 원인일 가능성이 높습니다. 해결책: jsDelivr CDN 미러, IP 풀.
+          pl: |
+            **Nie**. `raw.githubusercontent.com` to CDN Fastly, niezależny od `api.github.com`.
+
+            - Miękki limit: ~60-100 żądań/min na źródłowy adres IP (zaobserwowany, nieudokumentowany)
+            - **Brak limitu na token** — tokeny nie pomagają przy surowej zawartości
+            - Nie wlicza się do puli 5000/godz.
+
+            Jeśli trafiasz na limit ~60/min dla raw, to prawdopodobnie przez współbieżne żądania z jednego IP. Rozwiązanie: mirror CDN jsDelivr, pula adresów IP.
+          pt-br: |
+            **Não**. O `raw.githubusercontent.com` é servido pela CDN Fastly, separado do `api.github.com`.
+
+            - Limite flexível: ~60-100 req/min/IP de origem (observado, não documentado)
+            - **Sem cota por token** — tokens não ajudam com conteúdo raw
+            - Não entra no balde de 5000/h
+
+            Se você bater no limite de ~60/min do raw, provavelmente é concorrência a partir de um único IP. Solução: mirror na CDN jsDelivr, pool de IPs.
+          pt-pt: |
+            **Não**. O `raw.githubusercontent.com` é servido pela CDN da Fastly, separada de `api.github.com`.
+
+            - Limite flexível: ~60-100 pedidos/min/IP de origem (observado, não documentado)
+            - **Sem quota por token** — os tokens não ajudam no conteúdo raw
+            - Não entra no contador de 5000/hr
+
+            Se atingires o limite de ~60/min do raw, é provável que se deva a concorrência a partir de um único IP. Solução: mirror na CDN jsDelivr, pool de IPs.
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -271,6 +922,13 @@ data:
         question:
           cn: "jsDelivr 除了 raw 镜像还能做什么？支持 semver、npm 吗？"
           en: "What can jsDelivr do beyond mirroring raw.githubusercontent.com? Semver? npm?"
+          de: 'Was kann jsDelivr außer dem Spiegeln von raw.githubusercontent.com? Semver? npm?'
+          es: '¿Qué puede hacer jsDelivr además de hacer de mirror de raw.githubusercontent.com? ¿Semver? ¿npm?'
+          ja: 'jsDelivr は raw.githubusercontent.com のミラー以外に何ができますか？Semver や npm には対応していますか？'
+          ko: 'jsDelivr는 raw.githubusercontent.com 미러링 외에 무엇을 할 수 있습니까? Semver? npm?'
+          pl: 'Co potrafi jsDelivr poza mirrorowaniem raw.githubusercontent.com? Semver? npm?'
+          pt-br: 'O que o jsDelivr faz além de espelhar o raw.githubusercontent.com? Semver? npm?'
+          pt-pt: 'O que pode o jsDelivr fazer além de servir de mirror do raw.githubusercontent.com? Semver? npm?'
         answer:
           cn: |
             jsDelivr 是完整的多用途 CDN，**不只是 raw 镜像**：
@@ -294,6 +952,83 @@ data:
             - **Public repos only**: no private repo support
             - **~50 MB/file**: similar to GitHub's own limits
             - **Eventually consistent**: new release takes seconds to minutes
+          de: |
+            jsDelivr ist ein vollwertiges Mehrzweck-CDN, **nicht nur ein Raw-Mirror**:
+
+            - **Semver-Bereiche**: `@1`, `@^1.2`, `~1.2.0` werden automatisch auf die neueste passende Version aufgelöst
+            - **Dateien kombinieren**: `cdn.jsdelivr.net/combine/?files=a.js,b.js` – eine Antwort bündelt viele Dateien
+            - **npm-Pakete**: `cdn.jsdelivr.net/npm/<pkg>@<version>/<path>` – kostenlos, ohne Abhängigkeit von GitHub
+            - **Multi-CDN-Fallback**: `gcore.jsdelivr.net` (Gcore), `test-cdn.jsdelivr.net` (Test) – wenn das primäre CDN langsam oder nicht erreichbar ist
+            - **Free Tier**: ~50M Anfragen/Monat/Projekt, ohne Authentifizierung
+            - **Nur öffentliche Repos**: keine Unterstützung für private Repos
+            - **~50 MB/Datei**: ähnlich wie GitHubs eigene Limits
+            - **Eventually consistent**: ein neues Release braucht Sekunden bis Minuten
+          es: |
+            jsDelivr es un CDN multiuso completo, **no solo un mirror de raw**:
+
+            - **Rangos semver**: `@1`, `@^1.2`, `~1.2.0` se resuelven automáticamente a la última versión compatible
+            - **Combinar archivos**: `cdn.jsdelivr.net/combine/?files=a.js,b.js` — una sola respuesta agrupa varios archivos
+            - **Paquetes npm**: `cdn.jsdelivr.net/npm/<pkg>@<version>/<path>` — gratis, sin depender de GitHub
+            - **Fallback multi-CDN**: `gcore.jsdelivr.net` (Gcore), `test-cdn.jsdelivr.net` (pruebas) — cuando el principal va lento o está caído
+            - **Plan gratuito**: ~50M requests/mes/proyecto, sin autenticación
+            - **Solo repositorios públicos**: no admite repositorios privados
+            - **~50 MB/archivo**: similar a los límites del propio GitHub
+            - **Consistencia eventual**: una nueva release tarda entre segundos y minutos
+          ja: |
+            jsDelivr は多目的のフル CDN であり、**単なる raw ミラーではありません**。
+
+            - **Semver の範囲指定**：`@1`、`@^1.2`、`~1.2.0` は条件に合う最新バージョンに自動解決されます
+            - **ファイルの結合**：`cdn.jsdelivr.net/combine/?files=a.js,b.js` — 1 つのレスポンスで複数のファイルをまとめて取得できます
+            - **npm パッケージ**：`cdn.jsdelivr.net/npm/<pkg>@<version>/<path>` — 無料で、GitHub に依存しません
+            - **マルチ CDN フォールバック**：`gcore.jsdelivr.net`（Gcore）、`test-cdn.jsdelivr.net`（テスト用） — メインが遅い、またはダウンしているときに使います
+            - **無料枠**：プロジェクトごとに月約 50M リクエスト、認証不要
+            - **公開リポジトリのみ**：プライベートリポジトリには対応していません
+            - **ファイルあたり約 50 MB**：GitHub 自体の制限と同程度です
+            - **結果整合性**：新しいリリースの反映には数秒から数分かかります
+          ko: |
+            jsDelivr는 **단순한 raw 미러가 아니라** 다목적 CDN입니다:
+
+            - **Semver 범위**: `@1`, `@^1.2`, `~1.2.0`은 일치하는 최신 버전으로 자동 해석됩니다
+            - **파일 결합**: `cdn.jsdelivr.net/combine/?files=a.js,b.js` — 하나의 응답에 여러 파일을 묶습니다
+            - **npm 패키지**: `cdn.jsdelivr.net/npm/<pkg>@<version>/<path>` — 무료이며 GitHub에 의존하지 않습니다
+            - **Multi-CDN 폴백**: `gcore.jsdelivr.net` (Gcore), `test-cdn.jsdelivr.net` (test) — 기본 서버가 느리거나 다운되었을 때 사용합니다
+            - **무료 티어**: 프로젝트당 월 약 50M 요청, 인증 불필요
+            - **공개 리포지토리만 지원**: 비공개 리포지토리는 지원하지 않습니다
+            - **파일당 약 50 MB**: GitHub 자체 제한과 비슷합니다
+            - **Eventually consistent**: 새 릴리스가 반영되는 데 몇 초에서 몇 분이 걸립니다
+          pl: |
+            jsDelivr to pełnoprawny, wielofunkcyjny CDN, a **nie tylko mirror surowych plików**:
+
+            - **Zakresy semver**: `@1`, `@^1.2`, `~1.2.0` są automatycznie rozwiązywane do najnowszej pasującej wersji
+            - **Łączenie plików**: `cdn.jsdelivr.net/combine/?files=a.js,b.js` — wiele plików w jednej odpowiedzi
+            - **Pakiety npm**: `cdn.jsdelivr.net/npm/<pkg>@<version>/<path>` — za darmo, bez zależności od GitHuba
+            - **Fallback na wiele CDN**: `gcore.jsdelivr.net` (Gcore), `test-cdn.jsdelivr.net` (testowy) — gdy główny działa wolno lub nie działa
+            - **Darmowy plan**: ~50M żądań miesięcznie na projekt, bez uwierzytelniania
+            - **Tylko publiczne repozytoria**: brak obsługi prywatnych
+            - **~50 MB na plik**: podobnie jak limity samego GitHuba
+            - **Spójność ostateczna**: nowe wydanie pojawia się po kilku sekundach lub minutach
+          pt-br: |
+            O jsDelivr é uma CDN multiuso completa, **não apenas um mirror do raw**:
+
+            - **Intervalos semver**: `@1`, `@^1.2`, `~1.2.0` resolvem automaticamente para a versão compatível mais recente
+            - **Combinação de arquivos**: `cdn.jsdelivr.net/combine/?files=a.js,b.js` — uma única resposta agrupa vários arquivos
+            - **Pacotes npm**: `cdn.jsdelivr.net/npm/<pkg>@<version>/<path>` — grátis, sem depender do GitHub
+            - **Fallback multi-CDN**: `gcore.jsdelivr.net` (Gcore), `test-cdn.jsdelivr.net` (teste) — quando o principal está lento ou fora do ar
+            - **Plano gratuito**: ~50M requisições/mês/projeto, sem autenticação
+            - **Somente repositórios públicos**: sem suporte a repositórios privados
+            - **~50 MB/arquivo**: semelhante aos limites do próprio GitHub
+            - **Consistência eventual**: um novo release leva de segundos a minutos
+          pt-pt: |
+            O jsDelivr é uma CDN completa e polivalente, **não apenas um mirror do raw**:
+
+            - **Intervalos semver**: `@1`, `@^1.2`, `~1.2.0` resolvem automaticamente para a versão correspondente mais recente
+            - **Combinar ficheiros**: `cdn.jsdelivr.net/combine/?files=a.js,b.js` — uma única resposta agrupa vários ficheiros
+            - **Pacotes npm**: `cdn.jsdelivr.net/npm/<pkg>@<version>/<path>` — gratuito, sem dependência do GitHub
+            - **Fallback multi-CDN**: `gcore.jsdelivr.net` (Gcore), `test-cdn.jsdelivr.net` (testes) — quando a principal está lenta ou em baixo
+            - **Plano gratuito**: ~50M pedidos/mês/projeto, sem autenticação
+            - **Apenas repositórios públicos**: sem suporte para repositórios privados
+            - **~50 MB/ficheiro**: semelhante aos limites do próprio GitHub
+            - **Consistência eventual**: uma release nova demora entre segundos e minutos
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -303,6 +1038,13 @@ data:
         question:
           cn: "GitHub archive tarball vs git clone 怎么选？"
           en: "GitHub archive tarball vs git clone — when to use which?"
+          de: 'GitHub-Archiv-Tarball vs. git clone – wann nimmt man was?'
+          es: 'Tarball de archivo de GitHub o git clone: ¿cuándo usar cada uno?'
+          ja: 'GitHub のアーカイブ tarball と git clone はどう使い分けますか？'
+          ko: 'GitHub archive tarball과 git clone — 언제 무엇을 사용해야 합니까?'
+          pl: 'Archiwum tarball z GitHuba czy git clone — kiedy używać którego?'
+          pt-br: 'Tarball do GitHub ou git clone — quando usar cada um?'
+          pt-pt: 'Tarball de arquivo do GitHub vs git clone — quando usar cada um?'
         answer:
           cn: |
             **Archive tarball**（`codeload.github.com/.../tar.gz/refs/...`）：
@@ -338,6 +1080,125 @@ data:
             2. Need history / submodules / LFS → git clone
             3. Repo >100 MB → git clone (sparse + filter)
             4. Want to develop / patch → git clone (always)
+          de: |
+            **Archiv-Tarball** (`codeload.github.com/.../tar.gz/refs/...`):
+            - Einmaliger Abruf eines Refs
+            - Keine Historie, keine Submodule, kein LFS
+            - Obergrenze ≤100 MB
+            - Geeignet für: Code-Snapshots eines bekannten Refs (CI-Trainingsdaten, statische Analyse, Ausführen von Releases)
+
+            **git clone** (mit `--filter=blob:none --sparse`):
+            - Vollständige Historie, Submodule, LFS, Sparse Checkout nach Pfad
+            - Geeignet für: Code, der sich als Code weiterentwickelt (Entwicklung, Patches, Historie)
+
+            **Entscheidungsbaum**:
+
+            1. Bekannter Ref, keine Historie, ≤100 MB → Tarball
+            2. Historie / Submodule / LFS nötig → git clone
+            3. Repo >100 MB → git clone (sparse + filter)
+            4. Entwickeln / Patchen gewünscht → git clone (immer)
+          es: |
+            **Tarball de archivo** (`codeload.github.com/.../tar.gz/refs/...`):
+            - Obtención puntual de una ref
+            - Sin historial, sin submódulos, sin LFS
+            - Límite de ≤100 MB
+            - Úsalo para: snapshots de código de una ref conocida (datos de entrenamiento en CI, análisis estático, ejecutar releases)
+
+            **git clone** (con `--filter=blob:none --sparse`):
+            - Historial completo, submódulos, LFS, sparse checkout por ruta
+            - Úsalo para: trabajar con el código a lo largo del tiempo (desarrollo, parches, historial)
+
+            **Árbol de decisión**:
+
+            1. Ref conocida, sin historial, ≤100 MB → tarball
+            2. Necesitas historial / submódulos / LFS → git clone
+            3. Repositorio >100 MB → git clone (sparse + filter)
+            4. Quieres desarrollar / aplicar parches → git clone (siempre)
+          ja: |
+            **アーカイブ tarball**（`codeload.github.com/.../tar.gz/refs/...`）：
+            - ref を一度だけ取得します
+            - 履歴、サブモジュール、LFS は含まれません
+            - 上限は ≤100 MB です
+            - 用途：特定の ref のコードスナップショット（CI の学習データ、静的解析、リリースの実行）
+
+            **git clone**（`--filter=blob:none --sparse` を併用）：
+            - 全履歴、サブモジュール、LFS、パス指定の sparse checkout に対応します
+            - 用途：継続的にコードをコードとして扱う場合（開発、パッチ、履歴）
+
+            **判断の流れ**：
+
+            1. ref が決まっていて、履歴不要、≤100 MB → tarball
+            2. 履歴／サブモジュール／LFS が必要 → git clone
+            3. リポジトリが >100 MB → git clone（sparse + filter）
+            4. 開発やパッチ作成をする → git clone（常に）
+          ko: |
+            **Archive tarball** (`codeload.github.com/.../tar.gz/refs/...`):
+            - 특정 ref를 한 번에 가져옵니다
+            - 히스토리, 서브모듈, LFS가 없습니다
+            - ≤100 MB 상한
+            - 용도: ref가 정해진 코드 스냅샷 (CI 학습 데이터, 정적 분석, 릴리스 실행)
+
+            **git clone** (`--filter=blob:none --sparse` 사용):
+            - 전체 히스토리, 서브모듈, LFS, 경로별 sparse checkout
+            - 용도: 시간에 따라 변화하는 코드 자체를 다루는 작업 (개발, 패치, 히스토리)
+
+            **의사 결정 트리**:
+
+            1. ref가 정해져 있고 히스토리가 필요 없으며 ≤100 MB → tarball
+            2. 히스토리 / 서브모듈 / LFS 필요 → git clone
+            3. 리포지토리 >100 MB → git clone (sparse + filter)
+            4. 개발 / 패치를 하려는 경우 → git clone (항상)
+          pl: |
+            **Archiwum tarball** (`codeload.github.com/.../tar.gz/refs/...`):
+            - Jednorazowe pobranie wskazanego ref
+            - Bez historii, submodułów i LFS
+            - Limit ≤100 MB
+            - Do czego: migawki kodu dla znanego ref (dane treningowe w CI, analiza statyczna, uruchamianie wydań)
+
+            **git clone** (z `--filter=blob:none --sparse`):
+            - Pełna historia, submoduły, LFS, sparse checkout według ścieżki
+            - Do czego: praca z kodem rozwijanym w czasie (development, patche, historia)
+
+            **Drzewo decyzyjne**:
+
+            1. Znany ref, bez historii, ≤100 MB → tarball
+            2. Potrzebna historia / submoduły / LFS → git clone
+            3. Repozytorium >100 MB → git clone (sparse + filter)
+            4. Chcesz rozwijać kod / tworzyć patche → git clone (zawsze)
+          pt-br: |
+            **Tarball** (`codeload.github.com/.../tar.gz/refs/...`):
+            - Busca única de uma ref
+            - Sem histórico, sem submódulos, sem LFS
+            - Limite de ≤100 MB
+            - Use para: snapshots de código de uma ref conhecida (dados de treino em CI, análise estática, execução de releases)
+
+            **git clone** (com `--filter=blob:none --sparse`):
+            - Histórico completo, submódulos, LFS, sparse checkout por caminho
+            - Use para: trabalhar com o código ao longo do tempo (desenvolvimento, patches, histórico)
+
+            **Árvore de decisão**:
+
+            1. Ref conhecida, sem histórico, ≤100 MB → tarball
+            2. Precisa de histórico / submódulos / LFS → git clone
+            3. Repositório >100 MB → git clone (sparse + filter)
+            4. Quer desenvolver / aplicar patches → git clone (sempre)
+          pt-pt: |
+            **Tarball de arquivo** (`codeload.github.com/.../tar.gz/refs/...`):
+            - Obtenção única de uma ref
+            - Sem histórico, sem submódulos, sem LFS
+            - Limite de ≤100 MB
+            - Usa para: snapshots de código de uma ref conhecida (dados de treino em CI, análise estática, execução de releases)
+
+            **git clone** (com `--filter=blob:none --sparse`):
+            - Histórico completo, submódulos, LFS, sparse checkout por caminho
+            - Usa para: código que evolui ao longo do tempo (desenvolvimento, patches, histórico)
+
+            **Árvore de decisão**:
+
+            1. Ref conhecida, sem histórico, ≤100 MB → tarball
+            2. Precisas de histórico / submódulos / LFS → git clone
+            3. Repositório >100 MB → git clone (sparse + filter)
+            4. Queres desenvolver / fazer patches → git clone (sempre)
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -346,11 +1207,25 @@ data:
   - name:
       en: large repo handling
       cn: 大仓库处理
+      de: 'Umgang mit großen Repos'
+      es: 'gestión de repositorios grandes'
+      ja: '大きなリポジトリの扱い方'
+      ko: '대용량 리포지토리 처리'
+      pl: 'obsługa dużych repozytoriów'
+      pt-br: 'lidando com repositórios grandes'
+      pt-pt: 'gestão de repositórios grandes'
     qa:
       - id: github-repo-download-too-large
         question:
           cn: "GitHub 仓库下载太大怎么减小？"
           en: "How to make a GitHub repo download smaller?"
+          de: 'Wie macht man den Download eines GitHub-Repos kleiner?'
+          es: '¿Cómo reducir el tamaño de descarga de un repositorio de GitHub?'
+          ja: 'GitHub リポジトリのダウンロードサイズを小さくするにはどうすればよいですか？'
+          ko: 'GitHub 리포지토리 다운로드 용량을 줄이려면 어떻게 해야 합니까?'
+          pl: 'Jak zmniejszyć rozmiar pobieranego repozytorium GitHub?'
+          pt-br: 'Como reduzir o tamanho do download de um repositório do GitHub?'
+          pt-pt: 'Como tornar mais pequeno o descarregamento de um repositório do GitHub?'
         answer:
           cn: |
             用 `.gitattributes` 在仓库根目录：
@@ -400,6 +1275,167 @@ data:
             ```
 
             LFS pointers stay small (a few KB); consumers fetch only what they need. `export-ignore` makes the tarball smaller.
+          de: |
+            Füge `.gitattributes` im Repo-Root hinzu:
+
+            ```
+            # Mark large files as LFS
+            install.d/*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+            large-dataset/*      filter=lfs diff=lfs merge=lfs -text
+
+            # Or exclude from archive
+            heavy-data/          export-ignore
+            *.bak                export-ignore
+            ```
+
+            **In Kombination mit Sparse-Checkout auf Consumer-Seite**:
+
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            LFS-Pointer bleiben klein (wenige KB); Consumer laden nur, was sie benötigen. `export-ignore` verkleinert den Tarball.
+          es: |
+            Añade `.gitattributes` en la raíz del repositorio:
+
+            ```
+            # Mark large files as LFS
+            install.d/*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+            large-dataset/*      filter=lfs diff=lfs merge=lfs -text
+
+            # Or exclude from archive
+            heavy-data/          export-ignore
+            *.bak                export-ignore
+            ```
+
+            **Combinado con sparse-checkout en el lado del consumidor**:
+
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            Los punteros de LFS siguen siendo pequeños (unos pocos KB); los consumidores solo descargan lo que necesitan. `export-ignore` reduce el tamaño del tarball.
+          ja: |
+            リポジトリのルートに `.gitattributes` を追加します：
+
+            ```
+            # Mark large files as LFS
+            install.d/*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+            large-dataset/*      filter=lfs diff=lfs merge=lfs -text
+
+            # Or exclude from archive
+            heavy-data/          export-ignore
+            *.bak                export-ignore
+            ```
+
+            **利用側の sparse-checkout と組み合わせる場合**：
+
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            LFS ポインタは小さいまま（数 KB）で、利用側は必要なものだけを取得できます。`export-ignore` を指定すると tarball が小さくなります。
+          ko: |
+            저장소 루트에 `.gitattributes`를 추가합니다.
+
+            ```
+            # Mark large files as LFS
+            install.d/*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+            large-dataset/*      filter=lfs diff=lfs merge=lfs -text
+
+            # Or exclude from archive
+            heavy-data/          export-ignore
+            *.bak                export-ignore
+            ```
+
+            **사용자 측 sparse-checkout과 함께 사용**:
+
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            LFS 포인터는 작게 유지되며(수 KB), 사용자는 필요한 것만 가져옵니다. `export-ignore`를 사용하면 tarball이 작아집니다.
+          pl: |
+            Dodaj `.gitattributes` w katalogu głównym repozytorium:
+
+            ```
+            # Mark large files as LFS
+            install.d/*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+            large-dataset/*      filter=lfs diff=lfs merge=lfs -text
+
+            # Or exclude from archive
+            heavy-data/          export-ignore
+            *.bak                export-ignore
+            ```
+
+            **W połączeniu ze sparse-checkout po stronie konsumenta**:
+
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            Wskaźniki LFS pozostają małe (kilka KB), a konsumenci pobierają tylko to, czego potrzebują. `export-ignore` zmniejsza tarball.
+          pt-br: |
+            Adicione um `.gitattributes` na raiz do repositório:
+
+            ```
+            # Mark large files as LFS
+            install.d/*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+            large-dataset/*      filter=lfs diff=lfs merge=lfs -text
+
+            # Or exclude from archive
+            heavy-data/          export-ignore
+            *.bak                export-ignore
+            ```
+
+            **Combinado com sparse-checkout no lado de quem consome**:
+
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            Os ponteiros LFS continuam pequenos (alguns KB); quem consome baixa apenas o que precisa. `export-ignore` deixa o tarball menor.
+          pt-pt: |
+            Adiciona `.gitattributes` na raiz do repositório:
+
+            ```
+            # Mark large files as LFS
+            install.d/*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+            large-dataset/*      filter=lfs diff=lfs merge=lfs -text
+
+            # Or exclude from archive
+            heavy-data/          export-ignore
+            *.bak                export-ignore
+            ```
+
+            **Combinado com sparse-checkout do lado do consumidor**:
+
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            Os ponteiros LFS mantêm-se pequenos (poucos KB); os consumidores obtêm apenas o que precisam. `export-ignore` torna o tarball mais pequeno.
         confidence: 8
         reference:
           - docs/2-github.en.md
@@ -408,6 +1444,13 @@ data:
         question:
           cn: "怎么不下到本地就能用 GitHub 仓库？"
           en: "How to use GitHub repos without downloading locally?"
+          de: 'Wie nutzt man GitHub-Repos, ohne sie lokal herunterzuladen?'
+          es: '¿Cómo usar repositorios de GitHub sin descargarlos en local?'
+          ja: 'ローカルにダウンロードせずに GitHub リポジトリを使うにはどうすればよいですか？'
+          ko: '로컬에 다운로드하지 않고 GitHub 리포지토리를 사용하려면 어떻게 해야 합니까?'
+          pl: 'Jak korzystać z repozytoriów GitHub bez pobierania ich lokalnie?'
+          pt-br: 'Como usar repositórios do GitHub sem baixar localmente?'
+          pt-pt: 'Como usar repositórios do GitHub sem os descarregar localmente?'
         answer:
           cn: |
             用云端开发环境——它们直接从 GitHub 流式读取，你**不下载字节**：
@@ -427,6 +1470,69 @@ data:
             - **GitHub Actions runners** — clone in workflow YAML
 
             Network traffic counts against GitHub's CDN, **NOT** your API quota — doesn't go through `api.github.com`.
+          de: |
+            Verwende Cloud-Entwicklungsumgebungen – sie streamen direkt von GitHub, du lädst keine Daten herunter:
+
+            - **Google Colab** — `!git clone https://github.com/x-cmd/x-cmd.git` (Python-first)
+            - **GitHub Codespaces** — browserbasiertes VS Code, Klick auf Code → Codespaces
+            - **Gitpod** — Open-Source-Alternative, Free Tier verfügbar
+            - **GitHub Actions Runner** — Klonen im Workflow-YAML
+
+            Der Netzwerkverkehr läuft über das CDN von GitHub und zählt **NICHT** auf dein API-Kontingent – er geht nicht über `api.github.com`.
+          es: |
+            Usa entornos de desarrollo en la nube: obtienen los datos directamente de GitHub y tú no descargas ni un byte:
+
+            - **Google Colab** — `!git clone https://github.com/x-cmd/x-cmd.git` (orientado a Python)
+            - **GitHub Codespaces** — VS Code en el navegador, haz clic en Code → Codespaces
+            - **Gitpod** — alternativa de código abierto, con plan gratuito
+            - **Runners de GitHub Actions** — clona en el YAML del workflow
+
+            El tráfico de red cuenta para el CDN de GitHub, **NO** para tu cuota de API: no pasa por `api.github.com`.
+          ja: |
+            クラウド開発環境を使います。GitHub から直接ストリーミングされるため、手元にデータを取得する必要がありません。
+
+            - **Google Colab** — `!git clone https://github.com/x-cmd/x-cmd.git`（Python 中心）
+            - **GitHub Codespaces** — ブラウザ版の VS Code です。Code → Codespaces をクリックします
+            - **Gitpod** — オープンソースの代替サービスで、無料枠があります
+            - **GitHub Actions ランナー** — ワークフローの YAML で clone します
+
+            ネットワークトラフィックは GitHub の CDN 側で処理され、API クォータは**消費しません**。`api.github.com` を経由しないためです。
+          ko: |
+            클라우드 개발 환경을 사용합니다. GitHub에서 직접 스트리밍하므로 로컬로 데이터를 받지 않습니다:
+
+            - **Google Colab** — `!git clone https://github.com/x-cmd/x-cmd.git` (Python 중심)
+            - **GitHub Codespaces** — 브라우저 기반 VS Code, Code → Codespaces 클릭
+            - **Gitpod** — 오픈 소스 대안, 무료 티어 제공
+            - **GitHub Actions runners** — 워크플로 YAML에서 clone
+
+            네트워크 트래픽은 GitHub의 CDN에 집계되며 API 할당량에는 **포함되지 않습니다**. `api.github.com`을 거치지 않기 때문입니다.
+          pl: |
+            Użyj chmurowych środowisk deweloperskich — pobierają dane bezpośrednio z GitHuba, więc nie ściągasz ich do siebie:
+
+            - **Google Colab** — `!git clone https://github.com/x-cmd/x-cmd.git` (przede wszystkim Python)
+            - **GitHub Codespaces** — VS Code w przeglądarce, kliknij Code → Codespaces
+            - **Gitpod** — otwartoźródłowa alternatywa z darmowym planem
+            - **Runnery GitHub Actions** — klonowanie w YAML workflow
+
+            Ruch sieciowy obciąża CDN GitHuba, a **NIE** Twój limit API — nie przechodzi przez `api.github.com`.
+          pt-br: |
+            Use ambientes de desenvolvimento na nuvem — eles recebem os dados direto do GitHub, e você não baixa nada:
+
+            - **Google Colab** — `!git clone https://github.com/x-cmd/x-cmd.git` (foco em Python)
+            - **GitHub Codespaces** — VS Code no navegador, clique em Code → Codespaces
+            - **Gitpod** — alternativa open source, com plano gratuito
+            - **Runners do GitHub Actions** — clone no YAML do workflow
+
+            O tráfego de rede conta na CDN do GitHub, **NÃO** na sua cota de API — não passa pelo `api.github.com`.
+          pt-pt: |
+            Usa ambientes de desenvolvimento na cloud — obtêm os dados diretamente do GitHub, sem que tu descarregues nada:
+
+            - **Google Colab** — `!git clone https://github.com/x-cmd/x-cmd.git` (centrado em Python)
+            - **GitHub Codespaces** — VS Code no browser, clica em Code → Codespaces
+            - **Gitpod** — alternativa open source, com plano gratuito
+            - **Runners do GitHub Actions** — clona no YAML do workflow
+
+            O tráfego de rede conta para a CDN do GitHub, **NÃO** para a tua quota da API — não passa por `api.github.com`.
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -435,6 +1541,13 @@ data:
         question:
           cn: "x eget 怎么处理 GitHub 下载问题？"
           en: "How does x eget handle GitHub downloads?"
+          de: 'Wie behandelt x eget Downloads von GitHub?'
+          es: '¿Cómo gestiona x eget las descargas de GitHub?'
+          ja: 'x eget は GitHub のダウンロードをどう処理しますか？'
+          ko: 'x eget은 GitHub 다운로드를 어떻게 처리합니까?'
+          pl: 'Jak x eget obsługuje pobieranie z GitHuba?'
+          pt-br: 'Como o x eget lida com downloads do GitHub?'
+          pt-pt: 'Como é que o x eget trata os descarregamentos do GitHub?'
         answer:
           cn: |
             `x eget`（代码在 `x-cmd/x-cmd/mod/eget/lib/api`）是 GitHub 下载问题的参考实现——不是脚本，是一个**根据情况选对下载方式的决策树**：
@@ -462,6 +1575,97 @@ data:
             **Key invariant**: **only step 3 counts**. Steps 5/6 are CDN-backed.
 
             See `___x_cmd_eget_api_*` functions for the actual code.
+          de: |
+            `x eget` (Code unter `x-cmd/x-cmd/mod/eget/lib/api`) ist die Referenzimplementierung – kein Skript, sondern ein **Entscheidungsbaum, der die richtige Schnittstelle wählt**:
+
+            1. **URL → Forge-Dispatch** — github / gitlab / codeberg anhand der URL erkennen
+            2. **Rate-Limit-Vorprüfung** — `https://api.github.com/rate_limit` aufrufen; API überspringen, wenn erschöpft
+            3. **Auflistung über die Releases API** — `/repos/<o>/<r>/releases/expanded_assets/<tag>` — **der einzige Schritt, der auf das Kontingent zählt**
+            4. **Fallback per HTML-Scraping** — wenn die API erschöpft ist, `github.com/<o>/<r>/releases/tag/<tag>` scrapen (DOM fragil, aber separates Limit)
+            5. **CDN-Download** — Fastly CDN, keine API-Kosten
+            6. **Mirror-Fallback** — `curl --speed-limit 50000 --speed-time 5` erkennt Stockungen und wechselt auf den ghproxy-Mirror; API-Metadaten bleiben direkt
+
+            **Zentrale Invariante**: **nur Schritt 3 zählt**. Die Schritte 5/6 laufen über CDNs.
+
+            Den tatsächlichen Code findest du in den Funktionen `___x_cmd_eget_api_*`.
+          es: |
+            `x eget` (código en `x-cmd/x-cmd/mod/eget/lib/api`) es la implementación de referencia: no es un simple script, sino un **árbol de decisión que elige la vía adecuada**:
+
+            1. **URL → selección de forge** — detecta github / gitlab / codeberg a partir de la URL
+            2. **Comprobación previa del rate limit** — llama a `https://api.github.com/rate_limit`; si la cuota está agotada, omite la API
+            3. **Listado con la Releases API** — `/repos/<o>/<r>/releases/expanded_assets/<tag>` — **único paso que cuenta para la cuota**
+            4. **Fallback con scraping de HTML** — si la API está agotada, hace scraping de `github.com/<o>/<r>/releases/tag/<tag>` (el DOM es frágil, pero el límite es independiente)
+            5. **Descarga por CDN** — Fastly CDN, sin coste de API
+            6. **Fallback a mirror** — `curl --speed-limit 50000 --speed-time 5` detecta atascos y cambia al mirror ghproxy; los metadatos de la API siguen yendo directos
+
+            **Invariante clave**: **solo cuenta el paso 3**. Los pasos 5/6 se apoyan en CDN.
+
+            Consulta las funciones `___x_cmd_eget_api_*` para ver el código real.
+          ja: |
+            `x eget`（コードは `x-cmd/x-cmd/mod/eget/lib/api`）はリファレンス実装です。単なるスクリプトではなく、**適切な経路を選ぶ決定木**です。
+
+            1. **URL → forge の振り分け** — URL から github / gitlab / codeberg を判別します
+            2. **rate limit の事前チェック** — `https://api.github.com/rate_limit` を呼び出し、使い切っていれば API をスキップします
+            3. **Releases API で一覧取得** — `/repos/<o>/<r>/releases/expanded_assets/<tag>` — **クォータを消費する唯一のステップです**
+            4. **HTML スクレイピングへのフォールバック** — API を使い切った場合は `github.com/<o>/<r>/releases/tag/<tag>` をスクレイピングします（DOM は壊れやすいですが、制限は別枠です）
+            5. **CDN ダウンロード** — Fastly CDN で、API コストはかかりません
+            6. **ミラーへのフォールバック** — `curl --speed-limit 50000 --speed-time 5` で停滞を検知し、ghproxy ミラーに切り替えます。API のメタデータは直接接続のままです
+
+            **重要な不変条件**：**クォータを消費するのはステップ 3 だけです**。ステップ 5/6 は CDN 経由です。
+
+            実際のコードは `___x_cmd_eget_api_*` 関数を参照してください。
+          ko: |
+            `x eget` (코드는 `x-cmd/x-cmd/mod/eget/lib/api`)은 참조 구현입니다. 단순한 스크립트가 아니라 **적절한 접근 경로를 고르는 의사 결정 트리**입니다:
+
+            1. **URL → forge 분기** — URL에서 github / gitlab / codeberg를 감지합니다
+            2. **Rate limit 사전 확인** — `https://api.github.com/rate_limit`을 호출하고, 소진되었으면 API를 건너뜁니다
+            3. **Releases API 목록 조회** — `/repos/<o>/<r>/releases/expanded_assets/<tag>` — **할당량에 포함되는 유일한 단계입니다**
+            4. **HTML 스크래핑 폴백** — API가 소진되면 `github.com/<o>/<r>/releases/tag/<tag>`를 스크래핑합니다 (DOM 변경에 취약하지만 제한은 별도)
+            5. **CDN 다운로드** — Fastly CDN, API 비용 없음
+            6. **미러 폴백** — `curl --speed-limit 50000 --speed-time 5`로 정체를 감지하면 ghproxy 미러로 전환하며, API 메타데이터는 직접 연결을 유지합니다
+
+            **핵심 불변 조건**: **3단계만 할당량에 포함됩니다**. 5/6단계는 CDN을 사용합니다.
+
+            실제 코드는 `___x_cmd_eget_api_*` 함수를 참조합니다.
+          pl: |
+            `x eget` (kod w `x-cmd/x-cmd/mod/eget/lib/api`) to implementacja referencyjna — nie skrypt, lecz **drzewo decyzyjne wybierające właściwy sposób dostępu**:
+
+            1. **Wybór forge na podstawie URL** — wykrywa github / gitlab / codeberg z adresu URL
+            2. **Wstępne sprawdzenie rate limit** — wywołuje `https://api.github.com/rate_limit`; pomija API, jeśli limit jest wyczerpany
+            3. **Lista z Releases API** — `/repos/<o>/<r>/releases/expanded_assets/<tag>` — **jedyny krok liczący się do limitu**
+            4. **Fallback na scraping HTML** — gdy limit API jest wyczerpany, scrapuje `github.com/<o>/<r>/releases/tag/<tag>` (kruche ze względu na DOM, ale z osobnym limitem)
+            5. **Pobieranie z CDN** — CDN Fastly, bez kosztu API
+            6. **Fallback na mirror** — `curl --speed-limit 50000 --speed-time 5` wykrywa zastoje i przełącza na mirror ghproxy; metadane API nadal są pobierane bezpośrednio
+
+            **Kluczowy niezmiennik**: **liczy się tylko krok 3**. Kroki 5/6 korzystają z CDN.
+
+            Właściwy kod znajdziesz w funkcjach `___x_cmd_eget_api_*`.
+          pt-br: |
+            O `x eget` (código em `x-cmd/x-cmd/mod/eget/lib/api`) é a implementação de referência — não é um script, mas uma **árvore de decisão que escolhe a superfície certa**:
+
+            1. **URL → despacho por forge** — detecta github / gitlab / codeberg a partir da URL
+            2. **Pré-verificação do rate limit** — chama `https://api.github.com/rate_limit`; pula a API se a cota estiver esgotada
+            3. **Listagem pela Releases API** — `/repos/<o>/<r>/releases/expanded_assets/<tag>` — **única etapa que conta na cota**
+            4. **Fallback por scraping de HTML** — com a API esgotada, faz scraping de `github.com/<o>/<r>/releases/tag/<tag>` (o DOM é frágil, mas o limite é separado)
+            5. **Download via CDN** — CDN Fastly, sem custo de API
+            6. **Fallback para mirror** — `curl --speed-limit 50000 --speed-time 5` detecta travamentos e troca para o mirror ghproxy; os metadados da API continuam vindo direto
+
+            **Invariante principal**: **só a etapa 3 conta**. As etapas 5/6 são servidas por CDN.
+
+            Veja as funções `___x_cmd_eget_api_*` para conferir o código real.
+          pt-pt: |
+            O `x eget` (código em `x-cmd/x-cmd/mod/eget/lib/api`) é a implementação de referência — não é um script, mas sim uma **árvore de decisão que escolhe a via certa**:
+
+            1. **URL → encaminhamento por forge** — deteta github / gitlab / codeberg a partir do URL
+            2. **Verificação prévia do rate limit** — chama `https://api.github.com/rate_limit`; ignora a API se a quota estiver esgotada
+            3. **Listagem pela Releases API** — `/repos/<o>/<r>/releases/expanded_assets/<tag>` — **o único passo que conta para a quota**
+            4. **Fallback por scraping de HTML** — com a API esgotada, faz scraping de `github.com/<o>/<r>/releases/tag/<tag>` (o DOM é frágil, mas o limite é separado)
+            5. **Descarregamento via CDN** — CDN da Fastly, sem custo de API
+            6. **Fallback para mirror** — `curl --speed-limit 50000 --speed-time 5` deteta bloqueios na transferência e muda para o mirror ghproxy; os metadados da API continuam a ser obtidos diretamente
+
+            **Invariante principal**: **só o passo 3 conta**. Os passos 5/6 assentam em CDN.
+
+            Consulta as funções `___x_cmd_eget_api_*` para veres o código.
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -470,11 +1674,25 @@ data:
   - name:
       en: cheat sheets
       cn: 速查
+      de: 'Spickzettel'
+      es: 'chuletas'
+      ja: 'チートシート'
+      ko: '치트 시트'
+      pl: 'ściągawki'
+      pt-br: 'colas rápidas'
+      pt-pt: 'folhas de consulta rápida'
     qa:
       - id: github-clone-minimal
         question:
           cn: "GitHub 怎么 clone 仓库最小化下载？"
           en: "How to clone a GitHub repo with minimal download?"
+          de: 'Wie klont man ein GitHub-Repo mit minimalem Download?'
+          es: '¿Cómo clonar un repositorio de GitHub descargando lo mínimo?'
+          ja: 'ダウンロード量を最小限にして GitHub リポジトリを clone するにはどうすればよいですか？'
+          ko: '최소한의 다운로드로 GitHub 리포지토리를 clone하려면 어떻게 해야 합니까?'
+          pl: 'Jak sklonować repozytorium GitHub, pobierając jak najmniej danych?'
+          pt-br: 'Como clonar um repositório do GitHub baixando o mínimo possível?'
+          pt-pt: 'Como clonar um repositório do GitHub descarregando o mínimo?'
         answer:
           cn: |
             ```sh
@@ -503,6 +1721,97 @@ data:
             - `--sparse`: checkout only specified paths
 
             No API quota (git protocol, not `api.github.com`), no LFS unless explicitly fetched.
+          de: |
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            - `--depth=1`: Historie verwerfen
+            - `--filter=blob:none`: Blob-Abruf überspringen (nur Tree)
+            - `--sparse`: nur die angegebenen Pfade auschecken
+
+            Kein API-Kontingent (Git-Protokoll, nicht `api.github.com`), kein LFS, sofern nicht explizit abgerufen.
+          es: |
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            - `--depth=1`: descarta el historial
+            - `--filter=blob:none`: omite la descarga de blobs (solo el árbol)
+            - `--sparse`: hace checkout únicamente de las rutas especificadas
+
+            No consume cuota de la API (usa el protocolo git, no `api.github.com`) ni descarga archivos LFS salvo que se pidan explícitamente.
+          ja: |
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            - `--depth=1`: 履歴を取得しません
+            - `--filter=blob:none`: blob の取得を省略します（tree のみ）
+            - `--sparse`: 指定したパスのみをチェックアウトします
+
+            API クォータは消費せず（`api.github.com` ではなく git プロトコルを使用）、LFS も明示的に取得しない限りダウンロードされません。
+          ko: |
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            - `--depth=1`: 히스토리를 제외합니다
+            - `--filter=blob:none`: blob 가져오기를 건너뜁니다(tree만 가져옵니다)
+            - `--sparse`: 지정한 경로만 checkout합니다
+
+            API 할당량을 사용하지 않으며(`api.github.com`이 아닌 git 프로토콜), 명시적으로 가져오지 않는 한 LFS도 내려받지 않습니다.
+          pl: |
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            - `--depth=1`: pomija historię
+            - `--filter=blob:none`: nie pobiera blobów (tylko drzewo)
+            - `--sparse`: wykonuje checkout tylko wskazanych ścieżek
+
+            Nie zużywa limitu API (protokół git, nie `api.github.com`), bez LFS, o ile nie pobierzesz go jawnie.
+          pt-br: |
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            - `--depth=1`: descarta o histórico
+            - `--filter=blob:none`: não baixa os blobs (apenas a árvore)
+            - `--sparse`: faz checkout somente dos caminhos especificados
+
+            Não consome cota de API (usa o protocolo git, não `api.github.com`) nem baixa LFS, a menos que você peça explicitamente.
+          pt-pt: |
+            ```sh
+            git clone --depth=1 --filter=blob:none --sparse \
+                 https://github.com/x-cmd/x-cmd.git
+            cd x-cmd
+            git sparse-checkout set install.d docs
+            ```
+
+            - `--depth=1`: descarta o histórico
+            - `--filter=blob:none`: não transfere os blobs (apenas a árvore)
+            - `--sparse`: faz checkout apenas dos caminhos especificados
+
+            Não consome quota da API (usa o protocolo git, não `api.github.com`), nem LFS, a menos que o obtenhas explicitamente.
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -511,6 +1820,13 @@ data:
         question:
           cn: "npm 包怎么从 CDN 拿特定版本？"
           en: "How to get a specific npm package version via CDN?"
+          de: 'Wie bezieht man eine bestimmte Version eines npm-Pakets über ein CDN?'
+          es: '¿Cómo obtener una versión concreta de un paquete npm vía CDN?'
+          ja: 'CDN 経由で特定バージョンの npm パッケージを取得するにはどうすればよいですか？'
+          ko: 'CDN을 통해 특정 버전의 npm 패키지를 받으려면 어떻게 해야 합니까?'
+          pl: 'Jak pobrać konkretną wersję pakietu npm przez CDN?'
+          pt-br: 'Como obter uma versão específica de um pacote npm via CDN?'
+          pt-pt: 'Como obter uma versão específica de um pacote npm via CDN?'
         answer:
           cn: |
             ```sh
@@ -544,6 +1860,118 @@ data:
             ```
 
             No auth, no npm/GitHub rate limit, ~50M requests/month free tier. Public packages only.
+          de: |
+            ```sh
+            # Specific version
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+
+            # Latest 4.x
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4/lodash.min.js
+
+            # Latest
+            curl -L https://cdn.jsdelivr.net/npm/lodash/lodash.min.js
+
+            # Combine multiple
+            curl -L 'https://cdn.jsdelivr.net/combine/npm/lodash@4.17.21/lodash.min.js,npm/jquery@3.7.1/dist/jquery.min.js'
+            ```
+
+            Keine Authentifizierung, kein Rate Limit von npm/GitHub, Free Tier mit ~50M Anfragen/Monat. Nur öffentliche Pakete.
+          es: |
+            ```sh
+            # Specific version
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+
+            # Latest 4.x
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4/lodash.min.js
+
+            # Latest
+            curl -L https://cdn.jsdelivr.net/npm/lodash/lodash.min.js
+
+            # Combine multiple
+            curl -L 'https://cdn.jsdelivr.net/combine/npm/lodash@4.17.21/lodash.min.js,npm/jquery@3.7.1/dist/jquery.min.js'
+            ```
+
+            Sin autenticación, sin rate limit de npm/GitHub y con un plan gratuito de unos 50M de peticiones al mes. Solo paquetes públicos.
+          ja: |
+            ```sh
+            # Specific version
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+
+            # Latest 4.x
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4/lodash.min.js
+
+            # Latest
+            curl -L https://cdn.jsdelivr.net/npm/lodash/lodash.min.js
+
+            # Combine multiple
+            curl -L 'https://cdn.jsdelivr.net/combine/npm/lodash@4.17.21/lodash.min.js,npm/jquery@3.7.1/dist/jquery.min.js'
+            ```
+
+            認証不要で、npm／GitHub の rate limit もかからず、無料枠は月約 50M リクエストです。公開パッケージのみ対応しています。
+          ko: |
+            ```sh
+            # Specific version
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+
+            # Latest 4.x
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4/lodash.min.js
+
+            # Latest
+            curl -L https://cdn.jsdelivr.net/npm/lodash/lodash.min.js
+
+            # Combine multiple
+            curl -L 'https://cdn.jsdelivr.net/combine/npm/lodash@4.17.21/lodash.min.js,npm/jquery@3.7.1/dist/jquery.min.js'
+            ```
+
+            인증이 필요 없고 npm/GitHub rate limit도 적용되지 않으며, 무료 티어는 월 약 50M 요청입니다. 공개 패키지만 지원합니다.
+          pl: |
+            ```sh
+            # Specific version
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+
+            # Latest 4.x
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4/lodash.min.js
+
+            # Latest
+            curl -L https://cdn.jsdelivr.net/npm/lodash/lodash.min.js
+
+            # Combine multiple
+            curl -L 'https://cdn.jsdelivr.net/combine/npm/lodash@4.17.21/lodash.min.js,npm/jquery@3.7.1/dist/jquery.min.js'
+            ```
+
+            Bez uwierzytelniania, bez rate limit npm/GitHuba, darmowy plan ~50M żądań miesięcznie. Tylko publiczne pakiety.
+          pt-br: |
+            ```sh
+            # Specific version
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+
+            # Latest 4.x
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4/lodash.min.js
+
+            # Latest
+            curl -L https://cdn.jsdelivr.net/npm/lodash/lodash.min.js
+
+            # Combine multiple
+            curl -L 'https://cdn.jsdelivr.net/combine/npm/lodash@4.17.21/lodash.min.js,npm/jquery@3.7.1/dist/jquery.min.js'
+            ```
+
+            Sem autenticação, sem rate limit do npm/GitHub, plano gratuito de ~50M requisições/mês. Somente pacotes públicos.
+          pt-pt: |
+            ```sh
+            # Specific version
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js
+
+            # Latest 4.x
+            curl -L https://cdn.jsdelivr.net/npm/lodash@4/lodash.min.js
+
+            # Latest
+            curl -L https://cdn.jsdelivr.net/npm/lodash/lodash.min.js
+
+            # Combine multiple
+            curl -L 'https://cdn.jsdelivr.net/combine/npm/lodash@4.17.21/lodash.min.js,npm/jquery@3.7.1/dist/jquery.min.js'
+            ```
+
+            Sem autenticação, sem rate limit do npm/GitHub, plano gratuito de ~50M pedidos/mês. Apenas pacotes públicos.
         confidence: 9
         reference:
           - docs/2-github.en.md
@@ -551,11 +1979,25 @@ data:
   - name:
       en: not covered here (separate features)
       cn: 不在本文（独立功能）
+      de: 'hier nicht behandelt (eigene Funktionen)'
+      es: 'no se trata aquí (funciones independientes)'
+      ja: '本ドキュメントの対象外（別機能）'
+      ko: '여기에서 다루지 않는 내용 (별도 기능)'
+      pl: 'nieomówione tutaj (osobne funkcje)'
+      pt-br: 'não abordado aqui (recursos separados)'
+      pt-pt: 'não abordado aqui (funcionalidades à parte)'
     qa:
       - id: github-not-covered-apps-higher-quota
         question:
           cn: "GitHub Apps 怎么申请更高的 API 配额？"
           en: "How to request higher API quota for GitHub Apps?"
+          de: 'Wie beantragt man ein höheres API-Kontingent für GitHub Apps?'
+          es: '¿Cómo solicitar una cuota de API mayor para GitHub Apps?'
+          ja: 'GitHub Apps でより高い API クォータを申請するにはどうすればよいですか？'
+          ko: 'GitHub Apps의 API 할당량 상향을 요청하려면 어떻게 해야 합니까?'
+          pl: 'Jak poprosić o wyższy limit API dla GitHub Apps?'
+          pt-br: 'Como solicitar uma cota de API maior para GitHub Apps?'
+          pt-pt: 'Como pedir uma quota de API mais alta para GitHub Apps?'
         answer:
           cn: |
             GitHub Apps 可通过 `increasing-api-quota-for-github-apps` 表单申请比默认 5000/h 更高的配额。
@@ -579,6 +2021,83 @@ data:
             Application form and process: [Increasing API quota for GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app)
 
             Most workflows don't need this; 5000/hr is enough.
+          de: |
+            GitHub Apps können über das Formular `increasing-api-quota-for-github-apps` mehr als die standardmäßigen 5000/hr beantragen.
+
+            Voraussetzungen:
+            - Es muss eine GitHub App sein (kein PAT/OAuth)
+            - Nachvollziehbarer Anwendungsfall
+            - In der Regel ist eine Prüfung durch GitHub erforderlich
+
+            Antragsformular und Ablauf: [Increasing API quota for GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app)
+
+            Die meisten Workflows brauchen das nicht; 5000/hr reichen aus.
+          es: |
+            Las GitHub Apps pueden solicitar más que las 5000/hr predeterminadas mediante el formulario `increasing-api-quota-for-github-apps`.
+
+            Condiciones:
+            - Debe ser una GitHub App (no PAT/OAuth)
+            - Caso de uso razonable
+            - Normalmente requiere revisión por parte de GitHub
+
+            Formulario de solicitud y proceso: [Increasing API quota for GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app)
+
+            La mayoría de los flujos de trabajo no lo necesitan; 5000/hr es suficiente.
+          ja: |
+            GitHub Apps は、`increasing-api-quota-for-github-apps` フォームからデフォルトの 5000/hr を超えるクォータを申請できます。
+
+            条件：
+            - GitHub App であること（PAT/OAuth は不可）
+            - 妥当なユースケースがあること
+            - 通常は GitHub の審査が必要です
+
+            申請フォームと手続き：[Increasing API quota for GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app)
+
+            ほとんどのワークフローでは不要で、5000/hr で十分です。
+          ko: |
+            GitHub Apps는 `increasing-api-quota-for-github-apps` 양식을 통해 기본값인 5000/hr보다 높은 할당량을 요청할 수 있습니다.
+
+            조건:
+            - GitHub App이어야 합니다 (PAT/OAuth 불가)
+            - 합리적인 사용 사례가 있어야 합니다
+            - 일반적으로 GitHub의 검토가 필요합니다
+
+            신청 양식과 절차: [Increasing API quota for GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app)
+
+            대부분의 워크플로에는 필요하지 않으며 5000/hr로 충분합니다.
+          pl: |
+            GitHub Apps mogą poprosić o limit wyższy niż domyślne 5000/godz. za pomocą formularza `increasing-api-quota-for-github-apps`.
+
+            Warunki:
+            - Musi to być GitHub App (nie PAT/OAuth)
+            - Uzasadnione zastosowanie
+            - Zwykle wymagana jest weryfikacja przez GitHuba
+
+            Formularz i procedura: [Zwiększanie limitu API dla GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app)
+
+            Większość workflow tego nie potrzebuje; 5000/godz. wystarcza.
+          pt-br: |
+            GitHub Apps podem solicitar uma cota acima do padrão de 5000/h pelo formulário `increasing-api-quota-for-github-apps`.
+
+            Condições:
+            - Precisa ser um GitHub App (não PAT/OAuth)
+            - Caso de uso razoável
+            - Normalmente exige análise do GitHub
+
+            Formulário e processo de solicitação: [Aumentar a cota de API para GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app)
+
+            A maioria dos workflows não precisa disso; 5000/h é suficiente.
+          pt-pt: |
+            As GitHub Apps podem pedir um limite superior aos 5000/hr predefinidos através do formulário `increasing-api-quota-for-github-apps`.
+
+            Condições:
+            - Tem de ser uma GitHub App (não PAT/OAuth)
+            - Caso de utilização razoável
+            - Normalmente exige análise por parte do GitHub
+
+            Formulário de candidatura e processo: [Aumentar a quota da API para GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app)
+
+            A maioria dos workflows não precisa disto; 5000/hr chegam.
         confidence: 9
         reference:
           - https://docs.github.com/en/apps/creating-github-apps/setting-up-a-github-app/about-choosing-a-github-app
@@ -587,6 +2106,13 @@ data:
         question:
           cn: "GitHub GraphQL 各字段的成本表？"
           en: "GitHub GraphQL field cost table?"
+          de: 'Kostentabelle für GitHub-GraphQL-Felder?'
+          es: '¿Hay una tabla de costes por campo de GitHub GraphQL?'
+          ja: 'GitHub GraphQL のフィールドコスト表はありますか？'
+          ko: 'GitHub GraphQL 필드 비용표는 어디에 있습니까?'
+          pl: 'Tabela kosztów pól w GraphQL API GitHuba?'
+          pt-br: 'Tabela de custo dos campos do GitHub GraphQL?'
+          pt-pt: 'Tabela de custos dos campos da GraphQL API do GitHub?'
         answer:
           cn: |
             GitHub 官方文档列了每个 GraphQL 字段的成本（1-10 点）：
@@ -616,6 +2142,104 @@ data:
             - Check `rateLimit { cost }` field for actual cost
 
             Full field cost table: [GraphQL resource limitations](https://docs.github.com/en/graphql/overview/resource-limitations)
+          de: |
+            Die offizielle GitHub-Dokumentation führt die Kosten für jedes GraphQL-Feld auf (1-10 Punkte):
+
+            - **Connection-Felder** (z. B. `issues.first`, `comments.first`): 1-10 Punkte
+            - **Aggregationsfelder** (z. B. `reactions.groupBy`): teurer
+            - **Objektfelder** (z. B. `repository.name`): 1 Punkt
+
+            Tipps zur Optimierung:
+            - Verschachtelungstiefe reduzieren
+            - Explizite Paginierung (mit Cursor) statt eines tiefen `first` verwenden
+            - Nicht zu viele Connections in einer Query abrufen
+            - Die tatsächlichen Kosten im Feld `rateLimit { cost }` prüfen
+
+            Vollständige Tabelle der Feldkosten: [GraphQL resource limitations](https://docs.github.com/en/graphql/overview/resource-limitations)
+          es: |
+            La documentación oficial de GitHub indica el coste de cada campo de GraphQL (1-10 puntos):
+
+            - **Campos de conexión** (p. ej., `issues.first`, `comments.first`): 1-10 puntos
+            - **Campos de agregación** (p. ej., `reactions.groupBy`): más caros
+            - **Campos de objeto** (p. ej., `repository.name`): 1 punto
+
+            Consejos de optimización:
+            - Reduce la profundidad de anidamiento
+            - Usa paginación explícita (con cursor) en lugar de un `first` profundo
+            - Evita obtener demasiadas conexiones en una sola consulta
+            - Comprueba el campo `rateLimit { cost }` para ver el coste real
+
+            Tabla completa de costes por campo: [GraphQL resource limitations](https://docs.github.com/en/graphql/overview/resource-limitations)
+          ja: |
+            GitHub の公式ドキュメントには、各 GraphQL フィールドのコスト（1〜10 ポイント）が記載されています。
+
+            - **コネクションフィールド**（例：`issues.first`、`comments.first`）：1〜10 ポイント
+            - **集計フィールド**（例：`reactions.groupBy`）：よりコストが高い
+            - **オブジェクトフィールド**（例：`repository.name`）：1 ポイント
+
+            最適化のヒント：
+            - ネストの深さを減らします
+            - 大きな `first` ではなく、明示的なページネーション（cursor）を使います
+            - 1 つのクエリでコネクションを取得しすぎないようにします
+            - 実際のコストは `rateLimit { cost }` フィールドで確認します
+
+            フィールドコストの完全な表：[GraphQL resource limitations](https://docs.github.com/en/graphql/overview/resource-limitations)
+          ko: |
+            GitHub 공식 문서에는 각 GraphQL 필드의 비용(1-10 포인트)이 정리되어 있습니다:
+
+            - **Connection 필드** (예: `issues.first`, `comments.first`): 1-10 포인트
+            - **Aggregation 필드** (예: `reactions.groupBy`): 더 비쌉니다
+            - **Object 필드** (예: `repository.name`): 1 포인트
+
+            최적화 팁:
+            - 중첩 깊이를 줄입니다
+            - 큰 `first` 값 대신 (cursor를 사용한) 명시적 페이지네이션을 사용합니다
+            - 한 쿼리에서 너무 많은 connection을 가져오지 않습니다
+            - `rateLimit { cost }` 필드로 실제 비용을 확인합니다
+
+            전체 필드 비용표: [GraphQL resource limitations](https://docs.github.com/en/graphql/overview/resource-limitations)
+          pl: |
+            Oficjalna dokumentacja GitHuba podaje koszt każdego pola GraphQL (1-10 punktów):
+
+            - **Pola connection** (np. `issues.first`, `comments.first`): 1-10 punktów
+            - **Pola agregujące** (np. `reactions.groupBy`): droższe
+            - **Pola obiektów** (np. `repository.name`): 1 punkt
+
+            Wskazówki dotyczące optymalizacji:
+            - Ogranicz głębokość zagnieżdżenia
+            - Stosuj jawną paginację (z kursorem) zamiast dużych wartości `first`
+            - Nie pobieraj zbyt wielu connection w jednym zapytaniu
+            - Sprawdzaj pole `rateLimit { cost }`, aby poznać rzeczywisty koszt
+
+            Pełna tabela kosztów pól: [Ograniczenia zasobów GraphQL](https://docs.github.com/en/graphql/overview/resource-limitations)
+          pt-br: |
+            A documentação oficial do GitHub lista o custo de cada campo GraphQL (1-10 pontos):
+
+            - **Campos de conexão** (ex.: `issues.first`, `comments.first`): 1-10 pontos
+            - **Campos de agregação** (ex.: `reactions.groupBy`): mais caros
+            - **Campos de objeto** (ex.: `repository.name`): 1 ponto
+
+            Dicas de otimização:
+            - Reduza a profundidade de aninhamento
+            - Use paginação explícita (com cursor) em vez de um `first` muito grande
+            - Evite buscar conexões demais em uma única query
+            - Consulte o campo `rateLimit { cost }` para ver o custo real
+
+            Tabela completa de custo dos campos: [Limitações de recursos do GraphQL](https://docs.github.com/en/graphql/overview/resource-limitations)
+          pt-pt: |
+            A documentação oficial do GitHub indica o custo de cada campo GraphQL (1-10 pontos):
+
+            - **Campos de ligação** (ex.: `issues.first`, `comments.first`): 1-10 pontos
+            - **Campos de agregação** (ex.: `reactions.groupBy`): mais caros
+            - **Campos de objeto** (ex.: `repository.name`): 1 ponto
+
+            Dicas de otimização:
+            - Reduz a profundidade de aninhamento
+            - Usa paginação explícita (com cursor) em vez de um `first` profundo
+            - Evita obter demasiadas ligações numa só query
+            - Verifica o campo `rateLimit { cost }` para saberes o custo real
+
+            Tabela completa de custos dos campos: [Limitações de recursos do GraphQL](https://docs.github.com/en/graphql/overview/resource-limitations)
         confidence: 9
         reference:
           - https://docs.github.com/en/graphql/overview/resource-limitations

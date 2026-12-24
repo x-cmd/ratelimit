@@ -4,11 +4,25 @@ data:
   - name:
       en: vercel
       cn: vercel
+      de: 'Vercel'
+      es: 'vercel'
+      ja: 'vercel'
+      ko: 'vercel'
+      pl: 'vercel'
+      pt-br: 'vercel'
+      pt-pt: 'vercel'
     qa:
       - id: vercel-gb-hours-formula
         question:
           en: How is the Vercel GB-hours quota calculated?
           cn: Vercel GB-hours 配额怎么算？
+          de: 'Wie wird das GB-Stunden-Kontingent von Vercel berechnet?'
+          es: '¿Cómo se calcula la cuota de GB-hours de Vercel?'
+          ja: 'Vercel の GB-hours クォータはどのように計算されますか？'
+          ko: 'Vercel의 GB-hours 쿼터는 어떻게 계산합니까?'
+          pl: 'Jak obliczany jest limit GB-hours w Vercel?'
+          pt-br: 'Como é calculada a cota de GB-hours da Vercel?'
+          pt-pt: 'Como é calculada a quota de GB-hours da Vercel?'
         answer:
           cn: |
             **GB-hours = (内存 GB) × (执行时间 小时) × (调用次数)**。
@@ -29,6 +43,13 @@ data:
             100 GB-hr/month; Pro is 1000 GB-hr/month. Lower memory
             = lower per-invocation cost but higher OOM risk on
             memory-intensive paths.
+          de: 'GB-Stunden = (Speicher in GB) × (Ausführungszeit in Stunden) × (Anzahl der Aufrufe). Beispiel: Funktion mit 256 MB, 100k Aufrufe/Monat, durchschnittlich je 2 Sekunden = 0.256 × (2/3600) × 100000 ≈ 14.2 GB-Stunden. Hobby bietet 100 GB-hr/Monat, Pro 1000 GB-hr/Monat. Weniger Speicher = geringere Kosten pro Aufruf, aber höheres OOM-Risiko in speicherintensiven Codepfaden.'
+          es: 'GB-hours = (memoria en GB) × (tiempo de ejecución en horas) × (número de invocaciones). Ejemplo: función de 256 MB, 100k invocaciones al mes, 2 segundos de media cada una = 0.256 × (2/3600) × 100000 ≈ 14.2 GB-hours. Hobby incluye 100 GB-hr al mes; Pro, 1000 GB-hr al mes. Menos memoria = menor coste por invocación, pero mayor riesgo de OOM en las rutas que consumen mucha memoria.'
+          ja: 'GB-hours = （メモリ量 GB）×（実行時間 時間）×（呼び出し回数）です。例：256 MB の関数を月 100k 回呼び出し、平均実行時間が 2 秒の場合、0.256 × (2/3600) × 100000 ≈ 14.2 GB-hours になります。Hobby は月 100 GB-hr、Pro は月 1000 GB-hr です。メモリを少なくすると呼び出しあたりのコストは下がりますが、メモリを多く使う処理では OOM のリスクが高くなります。'
+          ko: 'GB-hours = (GB 단위 메모리) × (시간 단위 실행 시간) × (호출 횟수). 예: 256 MB 함수, 월 100k회 호출, 회당 평균 2초 = 0.256 × (2/3600) × 100000 ≈ 14.2 GB-hours. Hobby는 100 GB-hr/month, Pro는 1000 GB-hr/month입니다. 메모리를 낮추면 호출당 비용은 줄지만 메모리를 많이 쓰는 경로에서 OOM 위험이 커집니다.'
+          pl: 'GB-hours = (pamięć w GB) × (czas wykonania w godzinach) × (liczba wywołań). Przykład: funkcja 256 MB, 100k wywołań/miesiąc, średnio po 2 sekundy = 0.256 × (2/3600) × 100000 ≈ 14.2 GB-hours. Hobby to 100 GB-hr/miesiąc; Pro to 1000 GB-hr/miesiąc. Mniej pamięci = niższy koszt wywołania, ale większe ryzyko OOM na ścieżkach intensywnie korzystających z pamięci.'
+          pt-br: 'GB-hours = (memória em GB) × (tempo de execução em horas) × (número de invocações). Exemplo: função de 256 MB, 100k invocações/mês, média de 2 segundos cada = 0.256 × (2/3600) × 100000 ≈ 14.2 GB-hours. O Hobby tem 100 GB-hr/mês; o Pro tem 1000 GB-hr/mês. Menos memória = menor custo por invocação, mas maior risco de OOM em trechos que usam muita memória.'
+          pt-pt: 'GB-hours = (memória em GB) × (tempo de execução em horas) × (número de invocações). Exemplo: uma função de 256 MB, 100k invocações/mês, 2 segundos em média cada = 0.256 × (2/3600) × 100000 ≈ 14.2 GB-hours. O Hobby inclui 100 GB-hr/mês; o Pro, 1000 GB-hr/mês. Menos memória = menor custo por invocação, mas maior risco de OOM em caminhos que consomem muita memória.'
         confidence: 9
         reference:
           - docs/6-vercel.en.md
@@ -38,6 +59,13 @@ data:
         question:
           en: How do I distinguish a Vercel plan-cap from a code error?
           cn: 怎么区分 Vercel 的套餐上限和代码错误？
+          de: 'Wie unterscheide ich eine Plan-Obergrenze bei Vercel von einem Codefehler?'
+          es: '¿Cómo distingo un límite del plan de Vercel de un error de código?'
+          ja: 'Vercel のプラン上限超過とコードのエラーはどう見分けますか？'
+          ko: 'Vercel의 플랜 한도 초과와 코드 오류는 어떻게 구분합니까?'
+          pl: 'Jak odróżnić przekroczenie limitu planu Vercel od błędu w kodzie?'
+          pt-br: 'Como diferenciar um limite de plano da Vercel de um erro de código?'
+          pt-pt: 'Como distingo um limite de plano da Vercel de um erro de código?'
         answer:
           cn: |
             - **HTTP 402** —— 套餐上限到顶（Hobby 100 GB-hours/月 或 Pro 1000 GB-hours/月）
@@ -57,6 +85,13 @@ data:
             growth team (capacity issue), 500 should page on-call
             (code bug), 504 should page on-call but indicates a
             perf issue rather than correctness.
+          de: 'HTTP 402 = Plan-Obergrenze überschritten (100 GB-hr/mo bei Hobby oder 1000 GB-hr/mo bei Pro). HTTP 500 = Codefehler in deiner Funktion. HTTP 504 = Timeout der Funktion. Diese Fälle brauchen unterschiedliches Alert-Routing: 402 sollte das Billing- / Growth-Team benachrichtigen (Kapazitätsproblem), 500 den On-Call (Code-Bug), 504 ebenfalls den On-Call, weist aber eher auf ein Performance-Problem als auf einen Korrektheitsfehler hin.'
+          es: 'HTTP 402 = se ha superado el límite del plan (100 GB-hr/mo de Hobby o 1000 GB-hr/mo de Pro). HTTP 500 = error de código en tu función. HTTP 504 = timeout de la función. Cada uno requiere enrutar la alerta de forma distinta: el 402 debe avisar al equipo de facturación / growth (problema de capacidad), el 500 debe avisar a la persona de guardia (bug en el código) y el 504 debe avisar a la guardia, pero indica un problema de rendimiento más que de corrección.'
+          ja: 'HTTP 402 = プラン上限の超過（Hobby の 100 GB-hr/mo または Pro の 1000 GB-hr/mo）。HTTP 500 = 関数内のコードエラー。HTTP 504 = 関数のタイムアウト。それぞれアラートの通知先を分ける必要があります：402 は請求／グロースチーム（キャパシティの問題）、500 はオンコール担当（コードのバグ）、504 もオンコール担当に通知しますが、これは正しさではなくパフォーマンスの問題を示します。'
+          ko: 'HTTP 402 = 플랜 한도 초과(Hobby의 100 GB-hr/mo 또는 Pro의 1000 GB-hr/mo). HTTP 500 = 함수의 코드 오류. HTTP 504 = 함수 타임아웃. 이들은 알림 라우팅을 다르게 해야 합니다. 402는 빌링 / 그로스 팀을 호출해야 하고(용량 문제), 500은 on-call을 호출해야 하며(코드 버그), 504도 on-call을 호출해야 하지만 정확성보다는 성능 문제를 나타냅니다.'
+          pl: 'HTTP 402 = przekroczony limit planu (100 GB-hr/mies. w Hobby lub 1000 GB-hr/mies. w Pro). HTTP 500 = błąd w kodzie Twojej funkcji. HTTP 504 = timeout funkcji. Wymagają różnego kierowania alertów: 402 powinien trafiać do zespołu ds. rozliczeń / wzrostu (problem z pojemnością), 500 do on-call (bug w kodzie), a 504 do on-call, przy czym wskazuje na problem z wydajnością, a nie z poprawnością.'
+          pt-br: 'HTTP 402 = limite do plano excedido (100 GB-hr/mês no Hobby ou 1000 GB-hr/mês no Pro). HTTP 500 = erro de código na sua função. HTTP 504 = timeout da função. Cada um exige um roteamento de alertas diferente: o 402 deve acionar o time de faturamento / growth (problema de capacidade), o 500 deve acionar o plantão (bug no código), e o 504 deve acionar o plantão, mas indica um problema de desempenho, e não de correção do código.'
+          pt-pt: 'HTTP 402 = limite do plano excedido (100 GB-hr/mês do Hobby ou 1000 GB-hr/mês do Pro). HTTP 500 = erro de código na tua função. HTTP 504 = timeout da função. Cada um precisa de um encaminhamento de alertas diferente: o 402 deve alertar a equipa de faturação / crescimento (problema de capacidade), o 500 deve alertar quem está de prevenção (bug no código), o 504 deve alertar quem está de prevenção, mas indica um problema de desempenho e não de correção.'
         confidence: 9
         reference:
           - docs/6-vercel.en.md
@@ -66,6 +101,13 @@ data:
         question:
           en: When should I use Edge Functions vs Serverless Functions?
           cn: 什么时候用 Edge Functions，什么时候用 Serverless Functions？
+          de: 'Wann sollte ich Edge Functions statt Serverless Functions verwenden?'
+          es: '¿Cuándo debo usar Edge Functions y cuándo Serverless Functions?'
+          ja: 'Edge Functions と Serverless Functions はどう使い分けますか？'
+          ko: 'Edge Functions와 Serverless Functions는 각각 언제 사용해야 합니까?'
+          pl: 'Kiedy używać Edge Functions, a kiedy Serverless Functions?'
+          pt-br: 'Quando usar Edge Functions em vez de Serverless Functions?'
+          pt-pt: 'Quando devo usar Edge Functions em vez de Serverless Functions?'
         answer:
           cn: |
             **Edge Functions**：V8 隔离、单次调用成本低、代码硬上限 1 MB、冷启动快。
@@ -88,6 +130,13 @@ data:
             processing, PDF generation, anything CPU-intensive
             or library-heavy. They have separate quotas on the
             same plan.
+          de: 'Edge Functions: V8-Isolates, niedrige Kosten pro Aufruf, hartes Limit von 1MB Codegröße, schneller Cold Start. Für Middleware zur Request-Zeit – Auth-Prüfungen, Zuordnung zu A/B-Tests, Routing-Entscheidungen, standortbasierte Redirects. Serverless Functions: vollständige Node.js- / Python- / Go-Runtime, höhere Kosten pro Aufruf, höhere Obergrenze. Für rechenintensive Pfade – Bildverarbeitung, PDF-Erzeugung, alles, was CPU-lastig ist oder viele Bibliotheken braucht. Beide haben im selben Plan separate Kontingente.'
+          es: 'Edge Functions: V8 isolates, bajo coste por invocación, límite estricto de 1MB de código, arranque en frío rápido. Úsalas para middleware en tiempo de petición: comprobaciones de autenticación, asignación de tests A/B, decisiones de enrutamiento, redirecciones por geolocalización. Serverless Functions: runtime completo de Node.js / Python / Go, mayor coste por invocación, techo más alto. Úsalas para rutas de cálculo intensivo: procesamiento de imágenes, generación de PDF, cualquier cosa que consuma mucha CPU o dependa de librerías pesadas. Tienen cuotas separadas dentro del mismo plan.'
+          ja: 'Edge Functions：V8 isolate、呼び出しあたりのコストが低く、コードサイズは 1MB の固定上限があり、コールドスタートが高速です。認証チェック、A/B テストの割り当て、ルーティングの判定、地理位置に基づくリダイレクトなど、リクエスト時のミドルウェアに使います。Serverless Functions：完全な Node.js / Python / Go ランタイムで、呼び出しあたりのコストは高いものの、上限も高くなっています。画像処理、PDF 生成など、CPU 負荷が高い処理やライブラリに大きく依存する処理といった、計算量の多い経路に使います。同じプラン内でも、クォータはそれぞれ別です。'
+          ko: 'Edge Functions: V8 isolate, 낮은 호출당 비용, 코드 크기 1MB의 엄격한 제한, 빠른 cold start. 인증 확인, A/B 테스트 할당, 라우팅 결정, 지역 기반 리디렉션 같은 요청 시점 미들웨어에 사용하시기 바랍니다. Serverless Functions: 완전한 Node.js / Python / Go 런타임, 더 높은 호출당 비용, 더 높은 상한. 이미지 처리, PDF 생성, CPU를 많이 쓰거나 라이브러리 의존도가 큰 작업 등 연산이 무거운 경로에 사용하시기 바랍니다. 같은 플랜 안에서도 두 함수의 쿼터는 별도입니다.'
+          pl: 'Edge Functions: izolaty V8, niski koszt wywołania, twardy limit 1MB rozmiaru kodu, szybki zimny start. Używaj ich jako middleware wykonywanego przy każdym żądaniu — sprawdzanie uwierzytelnienia, przydział do testów A/B, decyzje o routingu, przekierowania na podstawie geolokalizacji. Serverless Functions: pełny runtime Node.js / Python / Go, wyższy koszt wywołania, wyższy pułap. Używaj ich do ścieżek wymagających dużej mocy obliczeniowej — przetwarzanie obrazów, generowanie PDF, wszystko, co mocno obciąża CPU lub wymaga ciężkich bibliotek. W ramach tego samego planu mają osobne limity.'
+          pt-br: 'Edge Functions: isolates V8, baixo custo por invocação, limite rígido de 1MB de código, cold start rápido. Use para middleware executado no momento da requisição: verificações de autenticação, atribuição de testes A/B, decisões de roteamento, redirecionamentos por geolocalização. Serverless Functions: runtime completo de Node.js / Python / Go, maior custo por invocação, teto mais alto. Use para tarefas de computação pesada: processamento de imagens, geração de PDF, qualquer coisa que exija muita CPU ou muitas bibliotecas. No mesmo plano, cada uma tem cotas separadas.'
+          pt-pt: 'Edge Functions: isolates V8, baixo custo por invocação, limite rígido de 1MB de código, cold start rápido. Usa-as para middleware executado no momento do pedido: verificações de autenticação, atribuição em testes A/B, decisões de encaminhamento, redirecionamentos por geolocalização. Serverless Functions: runtime completo de Node.js / Python / Go, maior custo por invocação, limite máximo mais alto. Usa-as para caminhos de computação intensiva: processamento de imagens, geração de PDF, qualquer coisa que consuma muito CPU ou dependa de bibliotecas pesadas. Têm quotas separadas no mesmo plano.'
         confidence: 8
         reference:
           - docs/6-vercel.en.md
@@ -97,6 +146,13 @@ data:
         question:
           en: Vercel or Cloudflare Pages for frontend hosting?
           cn: 前端托管，选 Vercel 还是 Cloudflare Pages？
+          de: 'Vercel oder Cloudflare Pages für das Frontend-Hosting?'
+          es: '¿Vercel o Cloudflare Pages para alojar el frontend?'
+          ja: 'フロントエンドのホスティングには Vercel と Cloudflare Pages のどちらがよいですか？'
+          ko: '프런트엔드 호스팅에는 Vercel과 Cloudflare Pages 중 어느 것이 좋습니까?'
+          pl: 'Vercel czy Cloudflare Pages do hostingu frontendu?'
+          pt-br: 'Vercel ou Cloudflare Pages para hospedar o frontend?'
+          pt-pt: 'Vercel ou Cloudflare Pages para alojamento de frontend?'
         answer:
           cn: |
             两家都是静态 / JAMstack 前端的优秀选项；选哪个取决于**框架适配**和**总成本**。
@@ -142,6 +198,76 @@ data:
             **Hybrid pattern:** Vercel for the Next.js frontend,
             Cloudflare in front as the CDN/DNS/WAF layer. Common
             for production SaaS with non-trivial edge logic.
+          de: |
+            Beide eignen sich hervorragend für statische bzw. JAMstack-Frontends; die Wahl hängt davon ab, wie gut sie zum Framework passen und was sie insgesamt kosten.
+
+            **Vercel punktet bei der Next.js-DX.** Das Team hinter Next.js baut auch Vercel; Deployment per git-push, automatische Preview-Branches, integrierte Bildoptimierung. Am besten für: Next.js- / Astro- / SvelteKit-Projekte, bei denen die Framework-Integration zählt.
+
+            **Cloudflare Pages punktet bei Kosten und Integration.** Der Free-Tier umfasst unbegrenzt viele statische Sites; derselbe Cloudflare-Account bietet dir Workers (Edge Compute), KV (Key-Value), R2 (S3-kompatibler Speicher) und Images. Am besten für: statische Sites ohne Next.js und Projekte, bei denen du einen Anbieter für Edge und Frontend willst.
+
+            **Beim Rate Limiting** ist normaler Traffic bei beiden unbegrenzt. Vercel erlaubt in Hobby 100 Deployments/Tag; Cloudflare Pages unbegrenzt viele. Wenn du sehr oft am Tag deployst, ist Cloudflare Pages freundlicher.
+
+            **Hybrides Muster:** Vercel für das Next.js-Frontend, Cloudflare davor als CDN-/DNS-/WAF-Schicht. Üblich bei produktiven SaaS-Anwendungen mit nicht trivialer Edge-Logik.
+          es: |
+            Ambos son excelentes para frontends estáticos / JAMstack; la elección depende del encaje con el framework y del coste total.
+
+            **Vercel gana en experiencia de desarrollo con Next.js.** El equipo que está detrás de Next.js también desarrolla Vercel; se despliega con git push, las ramas de vista previa son automáticas y la optimización de imágenes viene integrada. Ideal para proyectos con Next.js / Astro / SvelteKit en los que importa la integración con el framework.
+
+            **Cloudflare Pages gana en coste e integración.** El plan gratuito incluye sitios estáticos ilimitados; con la misma cuenta de Cloudflare tienes Workers (edge compute), KV (clave-valor), R2 (almacenamiento compatible con S3) e Images. Ideal para sitios estáticos sin Next.js y proyectos en los que quieres un único proveedor para el edge y el frontend.
+
+            **En cuanto a rate limits**, ninguno de los dos mide el tráfico normal. Vercel permite 100 despliegues al día en Hobby; Cloudflare Pages, ilimitados. Si despliegas muchas veces al día, Cloudflare Pages es más cómodo.
+
+            **Patrón híbrido:** Vercel para el frontend en Next.js y Cloudflare por delante como capa de CDN/DNS/WAF. Es habitual en SaaS en producción con una lógica en el edge de cierta complejidad.
+          ja: |
+            どちらも静的サイト／JAMstack のフロントエンドに適しています。選択の基準はフレームワークとの相性と総コストです。
+
+            **Vercel は Next.js の DX で優れています。** Next.js を開発しているチームが Vercel も開発しています。git push でデプロイでき、プレビューブランチは自動で作成され、画像最適化も組み込まれています。適しているのは、フレームワークとの統合が重要な Next.js / Astro / SvelteKit のプロジェクトです。
+
+            **Cloudflare Pages はコストと統合で優れています。** 無料枠で静的サイトを無制限に利用でき、同じ Cloudflare アカウントで Workers（エッジコンピューティング）、KV（キーバリュー）、R2（S3 互換ストレージ）、Images も使えます。適しているのは、Next.js 以外の静的サイトや、エッジとフロントエンドを 1 社にまとめたいプロジェクトです。
+
+            **レート制限の面では**、通常のトラフィックはどちらも従量制限がありません。Vercel の Hobby は 1 日 100 デプロイまで、Cloudflare Pages は無制限です。1 日に何度もデプロイするなら、Cloudflare Pages のほうが使いやすいです。
+
+            **ハイブリッド構成：** Next.js のフロントエンドは Vercel に置き、その前段に CDN/DNS/WAF レイヤーとして Cloudflare を配置します。エッジのロジックがある程度複雑な本番 SaaS でよく使われる構成です。
+          ko: |
+            둘 다 정적 / JAMstack 프런트엔드에 탁월하며, 선택 기준은 프레임워크 적합성과 총비용입니다.
+
+            **Next.js DX는 Vercel이 우세합니다.** Next.js를 만드는 팀이 Vercel도 만듭니다. git push로 배포되고, 프리뷰 브랜치가 자동으로 생성되며, 이미지 최적화가 내장되어 있습니다. 적합한 경우: 프레임워크 통합이 중요한 Next.js / Astro / SvelteKit 프로젝트.
+
+            **비용과 통합은 Cloudflare Pages가 우세합니다.** 무료 플랜에 정적 사이트가 무제한 포함되며, 같은 Cloudflare 계정에서 Workers(엣지 컴퓨팅), KV(키-값), R2(S3 호환 스토리지), Images를 사용할 수 있습니다. 적합한 경우: Next.js가 아닌 정적 사이트, 엣지와 프런트엔드를 한 업체에서 해결하려는 프로젝트.
+
+            **rate limit 측면에서** 둘 다 일반 트래픽에는 제한이 없습니다. 배포 횟수는 Vercel Hobby가 하루 100회이고 Cloudflare Pages는 무제한입니다. 하루에 여러 번 배포한다면 Cloudflare Pages가 더 편리합니다.
+
+            **하이브리드 패턴:** Next.js 프런트엔드는 Vercel에 두고, 그 앞에 Cloudflare를 CDN/DNS/WAF 계층으로 배치합니다. 엣지 로직이 적지 않은 프로덕션 SaaS에서 흔히 쓰는 방식입니다.
+          pl: |
+            Oba świetnie nadają się do frontendów statycznych / JAMstack; wybór zależy od dopasowania do frameworka i całkowitego kosztu.
+
+            **Vercel wygrywa w DX dla Next.js.** Zespół stojący za Next.js tworzy też Vercel; wdrożenie to git push, podglądy gałęzi powstają automatycznie, optymalizacja obrazów jest wbudowana. Najlepszy dla: projektów Next.js / Astro / SvelteKit, w których liczy się integracja z frameworkiem.
+
+            **Cloudflare Pages wygrywa kosztem i integracją.** Darmowy plan obejmuje nielimitowaną liczbę statycznych stron; to samo konto Cloudflare daje Workers (edge compute), KV (key-value), R2 (storage zgodny z S3) i Images. Najlepszy dla: statycznych stron spoza Next.js oraz projektów, w których chcesz jednego dostawcy dla edge i frontendu.
+
+            **Pod względem rate limitów** oba nie mierzą zwykłego ruchu. Vercel ma limit 100 wdrożeń/dzień w Hobby; Cloudflare Pages nie ma limitu. Jeśli wdrażasz wiele razy dziennie, Cloudflare Pages będzie wygodniejszy.
+
+            **Wzorzec hybrydowy:** Vercel dla frontendu Next.js, a przed nim Cloudflare jako warstwa CDN/DNS/WAF. Częste w produkcyjnych SaaS z nietrywialną logiką na brzegu.
+          pt-br: |
+            As duas são excelentes para frontends estáticos / JAMstack; a escolha depende da compatibilidade com o framework e do custo total.
+
+            **A Vercel vence na DX com Next.js.** A equipe por trás do Next.js também desenvolve a Vercel; o deploy é por git push, os previews de branch são automáticos e a otimização de imagens é nativa. Ideal para: projetos em Next.js / Astro / SvelteKit em que a integração com o framework importa.
+
+            **O Cloudflare Pages vence em custo e integração.** O plano gratuito inclui sites estáticos ilimitados; a mesma conta da Cloudflare dá acesso a Workers (computação na edge), KV (chave-valor), R2 (armazenamento compatível com S3) e Images. Ideal para: sites estáticos que não usam Next.js e projetos em que você quer um único provedor para edge e frontend.
+
+            **Quanto ao rate limit**, nenhuma das duas faz cobrança medida para tráfego normal. A Vercel tem 100 deploys/dia no Hobby; o Cloudflare Pages não tem limite. Se você faz deploy muitas vezes por dia, o Cloudflare Pages é mais amigável.
+
+            **Padrão híbrido:** Vercel para o frontend Next.js, com a Cloudflare na frente como camada de CDN/DNS/WAF. É comum em SaaS em produção com lógica de edge não trivial.
+          pt-pt: |
+            Ambos são excelentes para frontends estáticos / JAMstack; a escolha depende da adequação à framework e do custo total.
+
+            **A Vercel ganha na DX com Next.js.** A equipa por trás do Next.js também desenvolve a Vercel; a implementação faz-se com git push, os previews de ramos são automáticos e a otimização de imagens está integrada. Ideal para: projetos Next.js / Astro / SvelteKit em que a integração com a framework é importante.
+
+            **O Cloudflare Pages ganha no custo e na integração.** O plano gratuito inclui sites estáticos ilimitados; a mesma conta Cloudflare dá-te Workers (computação no edge), KV (chave-valor), R2 (armazenamento compatível com S3) e Images. Ideal para: sites estáticos sem Next.js e projetos em que queres um único fornecedor para o edge e o frontend.
+
+            **Em termos de rate limit**, nenhum dos dois contabiliza o tráfego normal. A Vercel permite 100 implementações/dia no Hobby; o Cloudflare Pages não tem limite. Se fazes muitas implementações por dia, o Cloudflare Pages é mais generoso.
+
+            **Padrão híbrido:** Vercel para o frontend Next.js e Cloudflare à frente como camada de CDN/DNS/WAF. É comum em SaaS em produção com lógica de edge não trivial.
         confidence: 8
         reference:
           - docs/6-vercel.en.md
@@ -151,6 +277,13 @@ data:
         question:
           en: Vercel vs Cloudflare Pages vs AWS Amplify for frontend hosting?
           cn: 前端托管，三家 Vercel / Cloudflare Pages / AWS Amplify 怎么选？
+          de: 'Vercel, Cloudflare Pages oder AWS Amplify für das Frontend-Hosting?'
+          es: '¿Vercel, Cloudflare Pages o AWS Amplify para alojar el frontend?'
+          ja: 'フロントエンドのホスティングは、Vercel・Cloudflare Pages・AWS Amplify のどれがよいですか？'
+          ko: '프런트엔드 호스팅에서 Vercel, Cloudflare Pages, AWS Amplify는 어떻게 다릅니까?'
+          pl: 'Vercel, Cloudflare Pages czy AWS Amplify do hostingu frontendu?'
+          pt-br: 'Vercel, Cloudflare Pages ou AWS Amplify para hospedar o frontend?'
+          pt-pt: 'Vercel, Cloudflare Pages ou AWS Amplify para alojamento de frontend?'
         answer:
           cn: |
             三个都靠谱，生态不同。
@@ -191,6 +324,76 @@ data:
             per account. If your bottleneck is build minutes or
             deployment frequency, Cloudflare Pages is most
             generous.
+          de: |
+            Drei sinnvolle Optionen mit unterschiedlichen Ökosystemen.
+
+            **Vercel:** beste DX für Next.js, Plattform mit klaren Vorgaben. Am besten kalkulierbare Kosten. Ideal, wenn Next.js das Framework ist.
+
+            **Cloudflare Pages:** bei großem Umfang am günstigsten (der Free-Tier umfasst unbegrenzt viele statische Sites), engste Edge-Integration mit Workers / KV / R2. Ideal, wenn Cloudflare bereits dein Edge-Anbieter ist.
+
+            **AWS Amplify:** native Integration mit AWS-Diensten (Cognito, AppSync, Lambda usw.). Das Hosting ist solide; der Mehrwert liegt in der Anbindung an den AWS-Stack. Ideal, wenn der restliche Stack auf AWS läuft.
+
+            **Beim Rate Limiting:** Bei allen dreien ist der Traffic unbegrenzt. Die Deploy-Limits unterscheiden sich: Vercel Hobby 100/Tag, Cloudflare Pages unbegrenzt, AWS Amplify Build-Minuten pro Account. Sind Build-Minuten oder Deployment-Häufigkeit dein Engpass, ist Cloudflare Pages am großzügigsten.
+          es: |
+            Son tres opciones razonables, con ecosistemas distintos.
+
+            **Vercel:** la mejor experiencia de desarrollo para Next.js, plataforma con convenciones marcadas. El coste más predecible. La mejor opción cuando el framework es Next.js.
+
+            **Cloudflare Pages:** el más barato a escala (el plan gratuito incluye sitios estáticos ilimitados) y la integración más estrecha en el edge con Workers / KV / R2. La mejor opción cuando Cloudflare ya es tu proveedor de edge.
+
+            **AWS Amplify:** integración nativa con los servicios de AWS (Cognito, AppSync, Lambda, etc.). El alojamiento cumple; el valor añadido es que sirve de nexo con el stack de AWS. La mejor opción cuando el resto del stack está en AWS.
+
+            **En cuanto a rate limits:** ninguno de los tres mide el tráfico. Los límites de despliegue difieren: Vercel Hobby, 100 al día; Cloudflare Pages, ilimitados; AWS Amplify, minutos de build por cuenta. Si tu cuello de botella son los minutos de build o la frecuencia de despliegue, Cloudflare Pages es el más generoso.
+          ja: |
+            いずれも妥当な選択肢ですが、エコシステムが異なります。
+
+            **Vercel：** Next.js の DX が最も優れた、方針が明確なプラットフォームです。コストも最も予測しやすいです。フレームワークが Next.js の場合に最適です。
+
+            **Cloudflare Pages：** 大規模でも最も安価で（無料枠で静的サイトを無制限に利用可能）、Workers / KV / R2 とのエッジ統合が最も緊密です。すでに Cloudflare をエッジプロバイダーとして使っている場合に最適です。
+
+            **AWS Amplify：** AWS のサービス（Cognito、AppSync、Lambda など）とネイティブに統合できます。ホスティング機能は十分で、付加価値は AWS スタックとの連携にあります。スタックの残りが AWS 上にある場合に最適です。
+
+            **レート制限の面では：** 3 つともトラフィックの従量制限はありません。デプロイの上限は異なり、Vercel Hobby は 1 日 100 回、Cloudflare Pages は無制限、AWS Amplify はアカウントごとのビルド時間（分）です。ビルド時間やデプロイ頻度がボトルネックなら、Cloudflare Pages が最も余裕があります。
+          ko: |
+            세 가지 모두 합리적인 선택이며 생태계가 서로 다릅니다.
+
+            **Vercel:** Next.js에 가장 좋은 DX를 제공하는, 방향성이 뚜렷한 플랫폼입니다. 비용 예측이 가장 쉽습니다. 프레임워크가 Next.js일 때 가장 적합합니다.
+
+            **Cloudflare Pages:** 규모가 커질수록 가장 저렴하며(무료 플랜에 정적 사이트 무제한 포함), Workers / KV / R2와의 엣지 통합이 가장 긴밀합니다. 이미 Cloudflare를 엣지 제공업체로 쓰고 있을 때 가장 적합합니다.
+
+            **AWS Amplify:** AWS 서비스(Cognito, AppSync, Lambda 등)와 네이티브로 통합됩니다. 호스팅 자체는 무난하며, 부가 가치는 AWS 스택을 연결해 주는 데 있습니다. 나머지 스택이 AWS에 있을 때 가장 적합합니다.
+
+            **rate limit 측면:** 세 가지 모두 트래픽에는 제한이 없습니다. 배포 제한은 서로 다릅니다. Vercel Hobby는 하루 100회, Cloudflare Pages는 무제한, AWS Amplify는 계정별 빌드 시간(분)입니다. 빌드 시간이나 배포 빈도가 병목이라면 Cloudflare Pages가 가장 넉넉합니다.
+          pl: |
+            Trzy rozsądne opcje z różnymi ekosystemami.
+
+            **Vercel:** najlepszy DX dla Next.js, platforma z narzuconymi konwencjami. Najbardziej przewidywalne koszty. Najlepszy, gdy frameworkiem jest Next.js.
+
+            **Cloudflare Pages:** najtańszy przy dużej skali (darmowy plan obejmuje nielimitowaną liczbę statycznych stron), najściślejsza integracja na brzegu z Workers / KV / R2. Najlepszy, gdy Cloudflare jest już Twoim dostawcą edge.
+
+            **AWS Amplify:** natywna integracja z usługami AWS (Cognito, AppSync, Lambda itd.). Sam hosting jest w porządku; wartością dodaną jest spięcie ze stosem AWS. Najlepszy, gdy reszta stosu działa na AWS.
+
+            **Pod względem rate limitów:** żaden z trzech nie mierzy ruchu. Różnią się limity wdrożeń: Vercel Hobby 100/dzień, Cloudflare Pages bez limitu, AWS Amplify minuty buildów na konto. Jeśli Twoim wąskim gardłem są minuty buildów lub częstotliwość wdrożeń, najhojniejszy jest Cloudflare Pages.
+          pt-br: |
+            Três escolhas razoáveis, com ecossistemas diferentes.
+
+            **Vercel:** melhor DX para Next.js, plataforma opinativa. Custo mais previsível. Melhor quando o framework é o Next.js.
+
+            **Cloudflare Pages:** o mais barato em escala (o plano gratuito inclui sites estáticos ilimitados), integração de edge mais estreita com Workers / KV / R2. Melhor quando a Cloudflare já é seu provedor de edge.
+
+            **AWS Amplify:** integração nativa com os serviços da AWS (Cognito, AppSync, Lambda etc.). A hospedagem é boa; o diferencial está em conectar a stack da AWS. Melhor quando o restante da stack está na AWS.
+
+            **Quanto ao rate limit:** nenhuma das três faz cobrança medida de tráfego. Os limites de deploy variam: Vercel Hobby 100/dia, Cloudflare Pages ilimitado, AWS Amplify por minutos de build por conta. Se o seu gargalo são os minutos de build ou a frequência de deploys, o Cloudflare Pages é o mais generoso.
+          pt-pt: |
+            São três escolhas razoáveis, com ecossistemas diferentes.
+
+            **Vercel:** a melhor DX para Next.js, plataforma opinativa. Custos mais previsíveis. A melhor opção quando a framework é Next.js.
+
+            **Cloudflare Pages:** o mais barato em grande escala (o plano gratuito inclui sites estáticos ilimitados), a integração de edge mais estreita com Workers / KV / R2. A melhor opção quando a Cloudflare já é o teu fornecedor de edge.
+
+            **AWS Amplify:** integração nativa com os serviços AWS (Cognito, AppSync, Lambda, etc.). O alojamento é razoável; o valor acrescentado é a ligação à stack AWS. A melhor opção quando o resto da stack está na AWS.
+
+            **Em termos de rate limit:** nenhum dos três contabiliza o tráfego. Os limites de implementação diferem: Vercel Hobby 100/dia, Cloudflare Pages sem limite, AWS Amplify com minutos de build por conta. Se o teu estrangulamento são os minutos de build ou a frequência das implementações, o Cloudflare Pages é o mais generoso.
         confidence: 8
         reference:
           - docs/6-vercel.en.md
